@@ -205,3 +205,97 @@ test('centralized Quick View store manages open/closed state, quantity clamping,
   assert.equal(store.getState().productId, 'WB-001');
   assert.equal(events.length, countBeforeUnsub, 'Unsubscribed listener must not receive further updates');
 });
+
+test('ensureDistinctProductColors assigns unique color names and hex values when a product appears 2+ times', () => {
+  const duplicates = [
+    { id: 'D1', productGroup: 'Complete Makeup Kit', name: 'Kit A', colorName: 'Blush Ivory', colorHex: '#E8B7C2' },
+    { id: 'D2', productGroup: 'Complete Makeup Kit', name: 'Kit B', colorName: 'Blush Ivory', colorHex: '#E8B7C2' },
+    { id: 'D3', productGroup: 'Complete Makeup Kit', name: 'Kit C' },
+    { id: 'S1', productGroup: 'Single Item', name: 'Unique Item', colorName: 'Rose Gold', colorHex: '#D6A49B' }
+  ];
+
+  Logic.ensureDistinctProductColors(duplicates);
+
+  const kitColors = duplicates.slice(0, 3).map((d) => `${d.colorName}|${d.colorHex}`);
+  assert.equal(new Set(kitColors).size, 3, 'All 3 instances of the same product group must have distinct colors');
+  assert.equal(duplicates[3].colorName, 'Rose Gold', 'Single-instance items keep their color untouched');
+});
+
+test('estimateOrderDelivery computes realistic ETAs and progress across order lifecycle stages', () => {
+  const nowIso = '2026-12-05T10:00:00.000Z';
+
+  const processingEta = Logic.estimateOrderDelivery(
+    { id: 'O-1', status: 'Processing', createdAt: '2026-12-03T10:00:00.000Z' },
+    nowIso
+  );
+  assert.equal(processingEta.isDelivered, false);
+  assert.equal(processingEta.isCancelled, false);
+  assert.equal(processingEta.daysRemaining, 4);
+  assert.equal(processingEta.windowText, '3–4 business days');
+  assert.ok(processingEta.progressPercent > 20 && processingEta.progressPercent < 60);
+
+  const cpdEta = Logic.estimateOrderDelivery(
+    { id: 'O-2', status: 'Reached CPD Center', createdAt: '2026-12-02T10:00:00.000Z' },
+    nowIso
+  );
+  assert.equal(cpdEta.daysRemaining, 2);
+  assert.equal(cpdEta.windowText, '1–2 business days');
+
+  const outEta = Logic.estimateOrderDelivery(
+    { id: 'O-3', status: 'Out for Delivery', createdAt: '2026-12-01T10:00:00.000Z' },
+    nowIso
+  );
+  assert.equal(outEta.daysRemaining, 0);
+  assert.equal(outEta.windowText, 'Arriving today by 8:00 PM');
+
+  const deliveredEta = Logic.estimateOrderDelivery(
+    {
+      id: 'O-4',
+      status: 'Delivered',
+      createdAt: '2026-11-20T10:00:00.000Z',
+      statusHistory: { Delivered: '2026-11-23T14:30:00.000Z' }
+    },
+    nowIso
+  );
+  assert.equal(deliveredEta.isDelivered, true);
+  assert.equal(deliveredEta.progressPercent, 100);
+  assert.equal(deliveredEta.estimatedDate, '2026-11-23T14:30:00.000Z');
+
+  const cancelledEta = Logic.estimateOrderDelivery(
+    {
+      id: 'O-5',
+      status: 'Cancelled',
+      createdAt: '2026-11-20T10:00:00.000Z',
+      statusHistory: { Cancelled: '2026-11-20T12:00:00.000Z' }
+    },
+    nowIso
+  );
+  assert.equal(cancelledEta.isCancelled, true);
+  assert.equal(cancelledEta.progressPercent, 0);
+});
+
+test('lookupOrderByIdAndEmail validates inputs and securely matches Order ID + Email case-insensitively', () => {
+  const sampleOrders = [
+    {
+      id: 'NZ-ORD-8524',
+      status: 'Processing',
+      createdAt: '2026-11-28T10:15:00.000Z',
+      customer: { name: 'Ananya Sharma', email: 'ananya@example.com', city: 'Mumbai', state: 'Maharashtra', pin: '400050' },
+      items: [{ productId: 'NZP-208', name: 'Palette', price: 1899, quantity: 1, lineTotal: 1899 }],
+      total: 1899
+    }
+  ];
+
+  assert.equal(Logic.lookupOrderByIdAndEmail('', 'ananya@example.com', sampleOrders).code, 'MISSING_ORDER_ID');
+  assert.equal(Logic.lookupOrderByIdAndEmail('NZ-ORD-8524', '', sampleOrders).code, 'MISSING_EMAIL');
+  assert.equal(Logic.lookupOrderByIdAndEmail('NZ-ORD-8524', 'not-an-email', sampleOrders).code, 'INVALID_EMAIL');
+  assert.equal(Logic.lookupOrderByIdAndEmail('NZ-ORD-8524', 'wrong@example.com', sampleOrders).code, 'NOT_FOUND');
+  assert.equal(Logic.lookupOrderByIdAndEmail('NZ-ORD-9999', 'ananya@example.com', sampleOrders).code, 'NOT_FOUND');
+
+  const found = Logic.lookupOrderByIdAndEmail('  nz-ord-8524 ', ' ANANYA@EXAMPLE.COM ', sampleOrders, '2026-12-05T10:00:00.000Z');
+  assert.equal(found.ok, true);
+  assert.equal(found.order.id, 'NZ-ORD-8524');
+  assert.equal(found.estimatedDelivery.status, 'Processing');
+  assert.equal(found.currentStageIndex, 2);
+  assert.equal(found.stages.length, 7);
+});

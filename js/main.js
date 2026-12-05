@@ -287,6 +287,7 @@
                 '<li><a href="contact.html">Contact</a></li>' +
                 '<li><a href="faq.html">FAQ</a></li>' +
                 '<li><a href="return-policy.html">Shipping &amp; Returns</a></li>' +
+                '<li><a href="my-orders.html#orderStatusLookup">Track Order Status</a></li>' +
                 '<li><a href="my-orders.html">My Orders</a></li>' +
                 '<li><a href="account.html">My Account</a></li>' +
               '</ul>' +
@@ -660,6 +661,21 @@
     if (pageType === 'order-success') window.NayzoraOrders.renderOrderSuccessPage();
     if (pageType === 'my-orders') window.NayzoraOrders.renderMyOrdersPage();
     if (pageType === 'order-details') window.NayzoraOrders.renderOrderDetailsPage();
+    if (window.NayzoraOrders && window.NayzoraOrders.initOrderStatusLookup) {
+      if (document.getElementById('orderStatusLookupMount')) {
+        window.NayzoraOrders.initOrderStatusLookup('orderStatusLookupMount', {
+          idPrefix: 'ordersPageLookup'
+        });
+      }
+      if (document.getElementById('homeOrderStatusLookup')) {
+        window.NayzoraOrders.initOrderStatusLookup('homeOrderStatusLookup', {
+          idPrefix: 'homeOrderLookup',
+          compact: true,
+          heading: 'Track Your Recent Purchase',
+          subtitle: 'Enter your Order ID and email address to check real-time status and estimated delivery right here.'
+        });
+      }
+    }
     if (pageType === 'signup') window.NayzoraAuth.initSignupPage();
     if (pageType === 'login') window.NayzoraAuth.initLoginPage();
     if (pageType === 'account') window.NayzoraAuth.initAccountPage();

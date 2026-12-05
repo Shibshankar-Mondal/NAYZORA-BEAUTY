@@ -304,6 +304,253 @@
       '</div>';
   }
 
+  function formatEtaRange(eta) {
+    if (!eta) return 'Calculating...';
+    if (eta.isDelivered) {
+      return eta.estimatedDate ? 'Delivered on ' + formatDateTime(eta.estimatedDate) : 'Delivered';
+    }
+    if (eta.isCancelled) {
+      return eta.estimatedDate ? 'Cancelled on ' + formatDateTime(eta.estimatedDate) : 'Order Cancelled';
+    }
+    if (eta.daysRemaining === 0) {
+      return 'Today · ' + formatDate(eta.etaRangeEnd);
+    }
+    var startStr = formatDate(eta.etaRangeStart);
+    var endStr = formatDate(eta.etaRangeEnd);
+    return startStr === endStr ? endStr : startStr + ' – ' + endStr;
+  }
+
+  function renderOrderLookupResult(result, esc, formatPrice, checkedAtIso) {
+    var order = result.order;
+    var history = result.history;
+    var eta = result.estimatedDelivery;
+    var steps = result.stages;
+    var currentIdx = result.currentStageIndex;
+    var isCancelled = order.status === 'Cancelled';
+    var isDelivered = order.status === 'Delivered';
+    var statusSlug = order.status.toLowerCase().replace(/\s+/g, '-');
+    var descriptions = Logic.ORDER_STAGE_DESCRIPTIONS || {};
+    var etaStateClass = isDelivered ? 'delivered' : (isCancelled ? 'cancelled' : 'in-transit');
+    var etaHeadline = isDelivered
+      ? 'Delivered to Your Doorstep'
+      : (isCancelled ? 'Order Cancelled' : 'Estimated Delivery');
+
+    var progressBarHTML = isCancelled
+      ? ''
+      : '<div class="order-eta-progress" role="progressbar" aria-valuenow="' + eta.progressPercent + '" aria-valuemin="0" aria-valuemax="100" aria-label="Order fulfillment progress">' +
+          '<div class="order-eta-progress-fill" style="width:' + eta.progressPercent + '%"></div>' +
+        '</div>';
+
+    var timelineHTML = isCancelled
+      ? '<div class="order-lookup-cancelled-note">This order was cancelled' + (history['Cancelled'] ? ' on ' + esc(formatDateTime(history['Cancelled'])) : '') + '. Contact our concierge if you need assistance.</div>'
+      : '<div class="order-lookup-timeline" aria-label="Order fulfillment milestones">' +
+          steps.map(function (stage, idx) {
+            var stateCls = idx < currentIdx ? 'done' : (idx === currentIdx ? 'current' : 'upcoming');
+            var stageTs = history[stage];
+            return (
+              '<div class="lookup-step ' + stateCls + '" title="' + esc(descriptions[stage] || stage) + '">' +
+                '<div class="lookup-step-dot" aria-hidden="true">' + (idx <= currentIdx ? '✓' : (idx + 1)) + '</div>' +
+                '<div class="lookup-step-label">' + esc(stage) + '</div>' +
+                '<div class="lookup-step-date tabular-nums">' + (stageTs ? esc(formatDate(stageTs)) : 'Upcoming') + '</div>' +
+                (stageTs ? '<div class="lookup-step-time tabular-nums">' + esc(formatTime(stageTs)) + '</div>' : '') +
+              '</div>'
+            );
+          }).join('') +
+        '</div>';
+
+    var itemsHTML = (order.items || []).map(function (it) {
+      return (
+        '<div class="order-lookup-item">' +
+          '<div class="order-lookup-item-left">' +
+            '<img src="' + esc(it.image) + '" alt="' + esc(it.name) + '" onerror="window.NayzoraApp && window.NayzoraApp.handleImgError(this)">' +
+            '<div>' +
+              '<a href="product-details.html?id=' + encodeURIComponent(it.productId) + '" class="order-lookup-item-name">' + esc(it.name) + '</a>' +
+              '<div class="order-lookup-item-meta">Qty ' + it.quantity + ' · ' + formatPrice(it.price) + ' each</div>' +
+            '</div>' +
+          '</div>' +
+          '<strong class="tabular-nums">' + formatPrice(it.lineTotal) + '</strong>' +
+        '</div>'
+      );
+    }).join('');
+
+    return (
+      '<div class="order-lookup-result" data-order-id="' + esc(order.id) + '" data-order-status="' + esc(order.status) + '">' +
+        '<div class="order-lookup-result-head">' +
+          '<div>' +
+            '<span class="order-lookup-ref-label">Live Order Record</span>' +
+            '<div class="order-lookup-ref-row">' +
+              '<h3 class="tabular-nums">' + esc(order.id) + '</h3>' +
+              '<span class="status-label status-' + esc(statusSlug) + '">' + esc(order.status) + '</span>' +
+            '</div>' +
+            '<p class="order-lookup-placed">Placed on ' + esc(formatDateTime(order.createdAt)) + ' · Last synced ' + esc(formatTime(checkedAtIso)) + '</p>' +
+          '</div>' +
+          '<div class="order-lookup-head-actions">' +
+            '<button type="button" class="btn btn-outline btn-sm" data-lookup-refresh>Refresh Status</button>' +
+            '<a href="order-details.html?id=' + encodeURIComponent(order.id) + '" class="btn btn-primary btn-sm">Full Tracking &amp; Dates</a>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="order-eta-banner ' + etaStateClass + '">' +
+          '<div class="order-eta-main">' +
+            '<span class="order-eta-kicker">' + esc(etaHeadline) + '</span>' +
+            '<div class="order-eta-date tabular-nums">' + esc(formatEtaRange(eta)) + '</div>' +
+            '<p class="order-eta-note">' + esc(eta.currentLocationNote) + '</p>' +
+          '</div>' +
+          '<div class="order-eta-side">' +
+            '<div class="order-eta-window">' + esc(eta.windowText) + '</div>' +
+            '<div class="order-eta-dest">Destination: <strong>' + esc(order.customer.city) + ', ' + esc(order.customer.state) + ' — ' + esc(order.customer.pin) + '</strong></div>' +
+          '</div>' +
+          progressBarHTML +
+        '</div>' +
+
+        timelineHTML +
+
+        '<div class="order-lookup-summary-grid">' +
+          '<div class="order-lookup-items-box">' +
+            '<h4>Items in This Order (' + (order.items ? order.items.length : 0) + ')</h4>' +
+            '<div class="order-lookup-items-list">' + itemsHTML + '</div>' +
+          '</div>' +
+          '<div class="order-lookup-details-box">' +
+            '<h4>Delivery &amp; Payment</h4>' +
+            '<dl class="order-lookup-dl">' +
+              '<div><dt>Recipient</dt><dd>' + esc(order.customer.name) + '</dd></div>' +
+              '<div><dt>Address</dt><dd>' + esc(order.customer.address) + ', ' + esc(order.customer.city) + ' ' + esc(order.customer.pin) + '</dd></div>' +
+              '<div><dt>Payment</dt><dd>' + esc(order.paymentMethod) + '</dd></div>' +
+              '<div><dt>Total Paid</dt><dd class="tabular-nums"><strong>' + formatPrice(order.total) + '</strong></dd></div>' +
+            '</dl>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function initOrderStatusLookup(containerId, options) {
+    var mount = typeof containerId === 'string' ? document.getElementById(containerId) : containerId;
+    if (!mount) return;
+
+    var opts = options || {};
+    var esc = window.NayzoraProducts.escapeHtml;
+    var formatPrice = window.NayzoraProducts.formatPrice;
+    var uid = opts.idPrefix || (mount.id || 'orderLookup');
+    var idInputId = uid + '_orderId';
+    var emailInputId = uid + '_email';
+    var formId = uid + '_form';
+    var errorId = uid + '_error';
+    var resultId = uid + '_result';
+
+    var currentUser = window.NayzoraAuth ? window.NayzoraAuth.getCurrentUser() : null;
+    var params = new URLSearchParams(window.location.search);
+    var prefillId = params.get('lookupId') || '';
+    var prefillEmail = params.get('lookupEmail') || (currentUser ? currentUser.email : '');
+
+    // Surface up to 3 recent orders in local browser storage as convenient 1-click sample lookups
+    var recentOrders = getOrders().slice(0, 3);
+    var sampleChipsHTML = recentOrders.length
+      ? '<div class="order-lookup-samples">' +
+          '<span class="order-lookup-samples-label">Recent orders on this device:</span>' +
+          recentOrders.map(function (o) {
+            return (
+              '<button type="button" class="order-sample-btn" data-sample-id="' + esc(o.id) + '" data-sample-email="' + esc(o.customer && o.customer.email ? o.customer.email : '') + '">' +
+                '<span class="tabular-nums">' + esc(o.id) + '</span>' +
+                '<span class="order-sample-status">· ' + esc(o.status) + '</span>' +
+              '</button>'
+            );
+          }).join('') +
+        '</div>'
+      : '';
+
+    mount.innerHTML =
+      '<div class="order-lookup-card" data-testid="order-status-lookup">' +
+        '<div class="order-lookup-header">' +
+          '<div>' +
+            '<span class="section-kicker">Real-Time Order Concierge</span>' +
+            '<h2 class="order-lookup-title">' + esc(opts.heading || 'Check Your Order Status') + '</h2>' +
+            '<p class="order-lookup-subtitle">' + esc(opts.subtitle || 'Enter your Order ID and checkout email to view real-time fulfillment progress, milestone timestamps, and estimated delivery.') + '</p>' +
+          '</div>' +
+          (opts.compact ? '<a href="my-orders.html" class="link-arrow">View All Orders →</a>' : '') +
+        '</div>' +
+
+        '<form id="' + esc(formId) + '" class="order-lookup-form" novalidate>' +
+          '<div class="order-lookup-field">' +
+            '<label for="' + esc(idInputId) + '">Order ID</label>' +
+            '<input type="text" id="' + esc(idInputId) + '" name="orderId" class="form-control" placeholder="e.g. NZ-ORD-8524" value="' + esc(prefillId) + '" autocomplete="off" required>' +
+          '</div>' +
+          '<div class="order-lookup-field">' +
+            '<label for="' + esc(emailInputId) + '">Email Address</label>' +
+            '<input type="email" id="' + esc(emailInputId) + '" name="email" class="form-control" placeholder="e.g. ananya@example.com" value="' + esc(prefillEmail) + '" autocomplete="email" required>' +
+          '</div>' +
+          '<div class="order-lookup-submit">' +
+            '<button type="submit" class="btn btn-primary btn-full">Check Order Status</button>' +
+          '</div>' +
+        '</form>' +
+
+        sampleChipsHTML +
+
+        '<div id="' + esc(errorId) + '" class="order-lookup-error" role="alert" aria-live="assertive" hidden></div>' +
+        '<div id="' + esc(resultId) + '" class="order-lookup-result-wrap" aria-live="polite"></div>' +
+      '</div>';
+
+    var formEl = document.getElementById(formId);
+    var idInput = document.getElementById(idInputId);
+    var emailInput = document.getElementById(emailInputId);
+    var errorEl = document.getElementById(errorId);
+    var resultEl = document.getElementById(resultId);
+    var lastQuery = null;
+
+    function executeLookup(orderIdVal, emailVal, announceRefresh) {
+      var orders = getOrders();
+      var res = Logic.lookupOrderByIdAndEmail(orderIdVal, emailVal, orders);
+      if (!res.ok) {
+        errorEl.textContent = res.error;
+        errorEl.hidden = false;
+        resultEl.innerHTML = '';
+        lastQuery = null;
+        return;
+      }
+
+      errorEl.textContent = '';
+      errorEl.hidden = true;
+      lastQuery = { orderId: orderIdVal, email: emailVal };
+      resultEl.innerHTML = renderOrderLookupResult(res, esc, formatPrice, new Date().toISOString());
+
+      var refreshBtn = resultEl.querySelector('[data-lookup-refresh]');
+      if (refreshBtn) {
+        refreshBtn.addEventListener('click', function () {
+          executeLookup(orderIdVal, emailVal, true);
+        });
+      }
+      if (announceRefresh && window.NayzoraApp) {
+        window.NayzoraApp.showToast('Order ' + res.order.id + ' status refreshed: ' + res.order.status);
+      }
+    }
+
+    formEl.addEventListener('submit', function (e) {
+      e.preventDefault();
+      executeLookup(idInput.value, emailInput.value, false);
+    });
+
+    mount.querySelectorAll('.order-sample-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var sId = btn.getAttribute('data-sample-id') || '';
+        var sEmail = btn.getAttribute('data-sample-email') || '';
+        idInput.value = sId;
+        emailInput.value = sEmail;
+        executeLookup(sId, sEmail, false);
+      });
+    });
+
+    // Live sync if orders change in another tab (e.g. Admin updates status)
+    window.addEventListener('storage', function (e) {
+      if (e.key === Storage.KEYS.ORDERS && lastQuery) {
+        executeLookup(lastQuery.orderId, lastQuery.email, false);
+      }
+    });
+
+    if (prefillId && prefillEmail) {
+      executeLookup(prefillId, prefillEmail, false);
+    }
+  }
+
   window.NayzoraOrders = {
     getOrders: getOrders,
     getOrderById: getOrderById,
@@ -312,6 +559,7 @@
     formatDateTime: formatDateTime,
     renderOrderSuccessPage: renderOrderSuccessPage,
     renderMyOrdersPage: renderMyOrdersPage,
-    renderOrderDetailsPage: renderOrderDetailsPage
+    renderOrderDetailsPage: renderOrderDetailsPage,
+    initOrderStatusLookup: initOrderStatusLookup
   };
 })(window);

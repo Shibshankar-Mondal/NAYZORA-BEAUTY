@@ -530,11 +530,216 @@
     };
   }
 
+  var COLOR_EDITION_PALETTE = [
+    { colorName: 'Blush Ivory', colorHex: '#E8B7C2' },
+    { colorName: 'Magenta Noir', colorHex: '#B91C5C' },
+    { colorName: 'Champagne Gold', colorHex: '#D6B87A' },
+    { colorName: 'Rose Berry', colorHex: '#DE5D83' },
+    { colorName: 'Terracotta Sand', colorHex: '#C87A56' },
+    { colorName: 'Periwinkle Sky', colorHex: '#89A8E0' },
+    { colorName: 'Botanical Mint', colorHex: '#7BAE8F' },
+    { colorName: 'Sunlit Amber', colorHex: '#E59A38' },
+    { colorName: 'Lavender Mist', colorHex: '#B8A1D9' },
+    { colorName: 'Deep Maroon Wine', colorHex: '#7A1C33' },
+    { colorName: 'Crimson Ruby', colorHex: '#C62828' },
+    { colorName: 'Midnight Noir', colorHex: '#1E2329' },
+    { colorName: 'Hot Fuchsia', colorHex: '#E91E63' },
+    { colorName: 'Sky Azure', colorHex: '#3B82C4' },
+    { colorName: 'Soft Peach Nude', colorHex: '#EBB19A' },
+    { colorName: 'Alabaster Pearl', colorHex: '#ECEAE2' }
+  ];
+
+  function ensureDistinctProductColors(products) {
+    var list = Array.isArray(products) ? products : [];
+    var groups = {};
+
+    list.forEach(function (p) {
+      if (!p) return;
+      var groupKey = String(p.productGroup || p.subcategory || p.name || '').trim().toLowerCase();
+      if (!groupKey) return;
+      if (!groups[groupKey]) groups[groupKey] = [];
+      groups[groupKey].push(p);
+    });
+
+    Object.keys(groups).forEach(function (key) {
+      var items = groups[key];
+      if (items.length < 2) return;
+      var usedHex = {};
+      var usedName = {};
+
+      items.forEach(function (p) {
+        var hex = String(p.colorHex || '').trim().toLowerCase();
+        var name = String(p.colorName || '').trim().toLowerCase();
+        if (hex && name && !usedHex[hex] && !usedName[name]) {
+          usedHex[hex] = true;
+          usedName[name] = true;
+          return;
+        }
+        var pick = null;
+        for (var i = 0; i < COLOR_EDITION_PALETTE.length; i++) {
+          var cand = COLOR_EDITION_PALETTE[i];
+          var cHex = cand.colorHex.toLowerCase();
+          var cName = cand.colorName.toLowerCase();
+          if (!usedHex[cHex] && !usedName[cName]) {
+            pick = cand;
+            break;
+          }
+        }
+        if (pick) {
+          p.colorName = pick.colorName;
+          p.colorHex = pick.colorHex;
+          usedHex[pick.colorHex.toLowerCase()] = true;
+          usedName[pick.colorName.toLowerCase()] = true;
+        }
+      });
+    });
+
+    return list;
+  }
+
+  function estimateOrderDelivery(order, nowIso) {
+    if (!order) return null;
+    var status = order.status || 'Pending';
+    var history = ensureOrderStatusHistory(order);
+    var flow = ORDER_STATUSES.filter(function (s) { return s !== 'Cancelled'; });
+    var stageIdx = flow.indexOf(status);
+    var note = ORDER_STAGE_DESCRIPTIONS[status] || 'Tracking update in progress';
+
+    if (status === 'Delivered') {
+      var deliveredIso = history['Delivered'] || order.createdAt || new Date().toISOString();
+      return {
+        status: 'Delivered',
+        isDelivered: true,
+        isCancelled: false,
+        estimatedDate: deliveredIso,
+        etaRangeStart: deliveredIso,
+        etaRangeEnd: deliveredIso,
+        windowText: 'Delivered',
+        daysRemaining: 0,
+        progressPercent: 100,
+        currentLocationNote: note
+      };
+    }
+
+    if (status === 'Cancelled') {
+      return {
+        status: 'Cancelled',
+        isDelivered: false,
+        isCancelled: true,
+        estimatedDate: history['Cancelled'] || null,
+        etaRangeStart: null,
+        etaRangeEnd: null,
+        windowText: 'Order Cancelled',
+        daysRemaining: null,
+        progressPercent: 0,
+        currentLocationNote: note
+      };
+    }
+
+    var stageEtaMap = {
+      'Pending': { minDays: 4, maxDays: 6, windowText: '4–6 business days' },
+      'Confirmed': { minDays: 4, maxDays: 5, windowText: '4–5 business days' },
+      'Processing': { minDays: 3, maxDays: 4, windowText: '3–4 business days' },
+      'Shipped': { minDays: 2, maxDays: 3, windowText: '2–3 business days' },
+      'Reached CPD Center': { minDays: 1, maxDays: 2, windowText: '1–2 business days' },
+      'Out for Delivery': { minDays: 0, maxDays: 0, windowText: 'Arriving today by 8:00 PM' }
+    };
+    var cfg = stageEtaMap[status] || stageEtaMap['Pending'];
+
+    var latestStageMs = new Date(history[status] || order.createdAt || Date.now()).getTime();
+    if (isNaN(latestStageMs)) latestStageMs = Date.now();
+    var refNowMs = nowIso ? new Date(nowIso).getTime() : Date.now();
+    if (isNaN(refNowMs)) refNowMs = Date.now();
+    var anchorMs = Math.max(latestStageMs, refNowMs);
+
+    var dayMs = 24 * 3600 * 1000;
+    var startIso = new Date(anchorMs + cfg.minDays * dayMs).toISOString();
+    var endIso = new Date(anchorMs + cfg.maxDays * dayMs).toISOString();
+    var progressPercent = stageIdx <= 0
+      ? 12
+      : Math.min(95, Math.round((stageIdx / (flow.length - 1)) * 100));
+
+    return {
+      status: status,
+      isDelivered: false,
+      isCancelled: false,
+      estimatedDate: endIso,
+      etaRangeStart: startIso,
+      etaRangeEnd: endIso,
+      windowText: cfg.windowText,
+      daysRemaining: cfg.maxDays,
+      progressPercent: progressPercent,
+      currentLocationNote: note
+    };
+  }
+
+  function lookupOrderByIdAndEmail(orderId, email, orders, nowIso) {
+    var rawId = String(orderId || '').trim();
+    var rawEmail = String(email || '').trim();
+
+    if (!rawId) {
+      return {
+        ok: false,
+        code: 'MISSING_ORDER_ID',
+        error: 'Please enter your Order ID (for example, NZ-ORD-8524).'
+      };
+    }
+    if (!rawEmail) {
+      return {
+        ok: false,
+        code: 'MISSING_EMAIL',
+        error: 'Please enter the email address used during checkout.'
+      };
+    }
+    if (!validateEmail(rawEmail)) {
+      return {
+        ok: false,
+        code: 'INVALID_EMAIL',
+        error: 'Please enter a valid email address.'
+      };
+    }
+
+    var normId = rawId.toUpperCase();
+    var normEmail = rawEmail.toLowerCase();
+    var list = Array.isArray(orders) ? orders : [];
+
+    var match = list.find(function (o) {
+      if (!o || !o.id || !o.customer || !o.customer.email) return false;
+      return (
+        String(o.id).trim().toUpperCase() === normId &&
+        String(o.customer.email).trim().toLowerCase() === normEmail
+      );
+    });
+
+    if (!match) {
+      return {
+        ok: false,
+        code: 'NOT_FOUND',
+        error: 'No order matched that Order ID and email address. Please verify both details and try again.'
+      };
+    }
+
+    var flow = ORDER_STATUSES.filter(function (s) { return s !== 'Cancelled'; });
+    var history = ensureOrderStatusHistory(match);
+    var estimatedDelivery = estimateOrderDelivery(match, nowIso);
+    var currentStageIndex = flow.indexOf(match.status);
+
+    return {
+      ok: true,
+      order: match,
+      history: history,
+      estimatedDelivery: estimatedDelivery,
+      currentStageIndex: currentStageIndex,
+      stages: flow
+    };
+  }
+
   return {
     LOW_STOCK_THRESHOLD: LOW_STOCK_THRESHOLD,
     QUALITY_GRADES: QUALITY_GRADES,
     ORDER_STATUSES: ORDER_STATUSES,
     ORDER_STAGE_DESCRIPTIONS: ORDER_STAGE_DESCRIPTIONS,
+    COLOR_EDITION_PALETTE: COLOR_EDITION_PALETTE,
     getProductQualityGrade: getProductQualityGrade,
     formatCurrency: formatCurrency,
     getDiscountPercent: getDiscountPercent,
@@ -546,7 +751,10 @@
     calculateDashboardMetrics: calculateDashboardMetrics,
     ensureOrderStatusHistory: ensureOrderStatusHistory,
     buildOrderStatusHistory: buildOrderStatusHistory,
+    estimateOrderDelivery: estimateOrderDelivery,
+    lookupOrderByIdAndEmail: lookupOrderByIdAndEmail,
     createQuickViewStore: createQuickViewStore,
+    ensureDistinctProductColors: ensureDistinctProductColors,
     validateEmail: validateEmail,
     validatePhone: validatePhone,
     validatePinCode: validatePinCode

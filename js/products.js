@@ -84,6 +84,16 @@
       .replace(/'/g, '&#39;');
   }
 
+  function renderColorEditionHTML(product) {
+    if (!product || !product.colorName || !product.colorHex) return '';
+    return (
+      '<div class="product-color-edition" aria-label="Color edition ' + escapeHtml(product.colorName) + '">' +
+        '<span class="color-edition-dot" style="background-color:' + escapeHtml(product.colorHex) + '" aria-hidden="true"></span>' +
+        '<span class="color-edition-name">' + escapeHtml(product.colorName) + '</span>' +
+      '</div>'
+    );
+  }
+
   function createProductCardHTML(product) {
     var wishlist = Storage.getData(Storage.KEYS.WISHLIST, []);
     var inWish = wishlist.indexOf(product.id) !== -1;
@@ -95,6 +105,7 @@
 
     var qualityGrade = Logic.getProductQualityGrade ? Logic.getProductQualityGrade(product) : (product.qualityGrade || 'Botanical Reserve');
     var qualitySlug = qualityGrade.toLowerCase().replace(/\s+/g, '-');
+    var colorEditionHTML = renderColorEditionHTML(product);
 
     return (
       '<article class="product-card" data-product-id="' + escapeHtml(product.id) + '">' +
@@ -116,6 +127,7 @@
             '<span class="quality-badge quality-' + escapeHtml(qualitySlug) + '">' + escapeHtml(qualityGrade) + '</span>' +
           '</div>' +
           '<a class="product-card-title" href="product-details.html?id=' + encodeURIComponent(product.id) + '">' + escapeHtml(product.name) + '</a>' +
+          colorEditionHTML +
           '<div class="product-card-rating">' +
             '<span class="stars" aria-hidden="true">' + renderStars(product.rating) + '</span>' +
             '<span class="tabular-nums">' + Number(product.rating).toFixed(1) + ' (' + (product.reviewCount || 0) + ')</span>' +
@@ -303,6 +315,7 @@
         '<div class="quick-view-info">' +
           '<span class="section-kicker" style="margin-bottom:0">' + escapeHtml(product.brand || 'NAYZORA BEAUTY') + ' · ' + escapeHtml(product.wbCategory || product.category || 'Beauty') + ' · ' + escapeHtml(qualityGrade) + '</span>' +
           '<h2 class="quick-view-title">' + escapeHtml(product.name) + '</h2>' +
+          renderColorEditionHTML(product) +
           '<div class="product-card-rating" style="margin-bottom:2px">' +
             '<span class="stars" aria-hidden="true">' + renderStars(product.rating) + '</span>' +
             '<span class="tabular-nums">' + Number(product.rating || 4.8).toFixed(1) + ' (' + (product.reviewCount || 0) + ' reviews)</span>' +
@@ -593,6 +606,7 @@
         '<div class="pdp-info">' +
           '<div class="pdp-info-brand">' + escapeHtml(product.brand) + ' · ' + escapeHtml(product.category) + '</div>' +
           '<h1 class="pdp-title">' + escapeHtml(product.name) + '</h1>' +
+          renderColorEditionHTML(product) +
           '<div class="pdp-rating-row">' +
             '<span class="stars">' + renderStars(product.rating) + '</span>' +
             '<span class="tabular-nums">' + Number(product.rating).toFixed(1) + ' out of 5</span>' +
@@ -606,6 +620,7 @@
           '</div>' +
           '<p class="pdp-summary">' + escapeHtml(product.description) + '</p>' +
           '<div class="pdp-meta-list">' +
+            (product.colorName && product.colorHex ? '<div><strong>Color Edition</strong><span style="display:inline-flex;align-items:center;gap:7px"><span class="color-edition-dot" style="background-color:' + escapeHtml(product.colorHex) + '" aria-hidden="true"></span>' + escapeHtml(product.colorName) + '</span></div>' : '') +
             '<div><strong>Quality Grade</strong><span>' + escapeHtml(Logic.getProductQualityGrade ? Logic.getProductQualityGrade(product) : 'Botanical Reserve') + '</span></div>' +
             '<div><strong>Size / Volume</strong><span>' + escapeHtml(product.size || 'Standard') + '</span></div>' +
             '<div><strong>Availability</strong><span class="status-label ' + stockClass + '">' + stockStatus + (product.stock > 0 ? ' (' + product.stock + ' left)' : '') + '</span></div>' +
