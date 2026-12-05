@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Categories — NAYZORA BEAUTY Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-admin-page="categories" class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebarMount"></aside>
+    <div class="admin-main">
+      <header class="admin-topbar" id="adminTopbarMount"></header>
+      <main class="admin-content">
+        <div class="admin-card">
+          <div class="admin-card-head"><h2>Add / Edit Category</h2></div>
+          <form id="adminCategoryForm" novalidate>
+            <input type="hidden" id="catEditId">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="catName">Category Name *</label>
+                <input type="text" id="catName" class="form-control" placeholder="e.g. Skincare" required>
+              </div>
+              <div class="form-group">
+                <label for="catImage">Category Image Path / URL</label>
+                <input type="text" id="catImage" class="form-control" value="/src/assets/images/skincare_serum_photo_1796184487761.jpg">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="catDesc">Description</label>
+                <input type="text" id="catDesc" class="form-control" placeholder="Brief category summary...">
+              </div>
+              <div class="form-group">
+                <label for="catStatus">Status</label>
+                <select id="catStatus" class="form-control">
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px">
+              <button type="submit" class="btn btn-primary" id="catSubmitBtn">Add Category</button>
+              <button type="button" class="btn btn-outline" id="catCancelEditBtn" style="display:none">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-head"><h2>Storefront Categories</h2></div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Description</th>
+                  <th>Products</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminCategoriesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/core-logic.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/admin/admin.js"></script>
+  <script src="js/admin/categories.js"></script>
+</body>
+</html>

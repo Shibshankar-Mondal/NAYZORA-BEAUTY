@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="cvBg" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2F6F4"/>
+      <stop offset="100%" stop-color="#DCE6E0"/>
+    </linearGradient>
+    <linearGradient id="cvGlass" x1="150" y1="190" x2="350" y2="415" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#20453A"/>
+      <stop offset="100%" stop-color="#10241E"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#cvBg)"/>
+  <ellipse cx="250" cy="414" rx="110" ry="16" fill="#132B24" opacity="0.14"/>
+  <!-- Soft candle glow -->
+  <circle cx="250" cy="140" r="46" fill="#C49A5A" opacity="0.22"/>
+  <path d="M250 106 C262 126, 262 146, 250 156 C238 146, 238 126, 250 106 Z" fill="#E9B96E"/>
+  <rect x="248" y="156" width="4" height="20" fill="#132B24"/>
+  <ellipse cx="250" cy="186" rx="94" ry="14" fill="#FAF7F0"/>
+  <rect x="156" y="186" width="188" height="220" rx="18" fill="url(#cvGlass)" stroke="#C49A5A" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="192" y="242" width="116" height="106" rx="4" fill="#F5F7F5"/>
+  <text x="250" y="280" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="13" font-weight="600" letter-spacing="2.4" fill="#132B24">NAYZORA</text>
+  <line x1="224" y1="292" x2="276" y2="292" stroke="#C49A5A" stroke-width="1"/>
+  <text x="250" y="314" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" letter-spacing="1.6" fill="#39524A">ATELIER CANDLE</text>
+  <text x="250" y="332" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="7.5" fill="#6A7F78">240 G · SOY WAX</text>
+</svg>

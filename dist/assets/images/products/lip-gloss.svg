@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="lgBg" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F2F4"/>
+      <stop offset="100%" stop-color="#EADCE0"/>
+    </linearGradient>
+    <linearGradient id="lgTube" x1="210" y1="200" x2="290" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6A6B0"/>
+      <stop offset="55%" stop-color="#CC7D8B"/>
+      <stop offset="100%" stop-color="#9E5260"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#lgBg)"/>
+  <ellipse cx="250" cy="426" rx="68" ry="12" fill="#132B24" opacity="0.12"/>
+  <rect x="218" y="88" width="64" height="106" rx="10" fill="#132B24"/>
+  <rect x="218" y="182" width="64" height="16" fill="#C49A5A"/>
+  <rect x="212" y="198" width="76" height="220" rx="14" fill="#FFFFFF" fill-opacity="0.72" stroke="#132B24" stroke-opacity="0.12" stroke-width="1.5"/>
+  <rect x="220" y="208" width="60" height="198" rx="10" fill="url(#lgTube)"/>
+  <rect x="226" y="218" width="10" height="176" rx="5" fill="#FFFFFF" fill-opacity="0.28"/>
+  <text x="250" y="318" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="11" font-weight="600" letter-spacing="2.4" fill="#FAF7F2" transform="rotate(-90 250 318)">NAYZORA</text>
+</svg>

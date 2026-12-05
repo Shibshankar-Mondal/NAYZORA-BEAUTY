@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" fill="none">
+  <defs>
+    <linearGradient id="cFrBg" x1="0" y1="0" x2="600" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6EFE7"/>
+      <stop offset="100%" stop-color="#E4D2BF"/>
+    </linearGradient>
+    <linearGradient id="cFrGlass" x1="175" y1="210" x2="425" y2="510" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0D8B1"/>
+      <stop offset="55%" stop-color="#C9A26B"/>
+      <stop offset="100%" stop-color="#96703E"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="640" fill="url(#cFrBg)"/>
+  <circle cx="300" cy="310" r="185" fill="#FAF7F2" opacity="0.52"/>
+  <ellipse cx="300" cy="522" rx="135" ry="18" fill="#3D302B" opacity="0.11"/>
+  <rect x="258" y="122" width="84" height="68" rx="10" fill="#3D302B"/>
+  <rect x="280" y="190" width="40" height="24" fill="#C6A16B"/>
+  <rect x="176" y="214" width="248" height="296" rx="26" fill="url(#cFrGlass)" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2"/>
+  <rect x="224" y="286" width="152" height="150" rx="4" fill="#FAF7F2"/>
+  <text x="300" y="340" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="16" font-weight="600" letter-spacing="3" fill="#3D302B">NAYZORA</text>
+  <line x1="266" y1="356" x2="334" y2="356" stroke="#C6A16B" stroke-width="1"/>
+  <text x="300" y="382" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" letter-spacing="2" fill="#6E5D55">EAU DE PARFUM</text>
+  <text x="300" y="404" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="#9A887F">HAUTE PARFUMERIE</text>
+</svg>

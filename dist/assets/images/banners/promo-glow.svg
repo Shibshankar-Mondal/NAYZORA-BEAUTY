@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" fill="none">
+  <defs>
+    <linearGradient id="pgBg" x1="0" y1="0" x2="720" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E4237"/>
+      <stop offset="100%" stop-color="#0E211B"/>
+    </linearGradient>
+    <linearGradient id="pgGlass" x1="250" y1="150" x2="470" y2="415" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBD1A7"/>
+      <stop offset="55%" stop-color="#C49A5A"/>
+      <stop offset="100%" stop-color="#8A6638"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="520" fill="url(#pgBg)"/>
+  <circle cx="360" cy="260" r="195" fill="#C49A5A" opacity="0.14"/>
+  <circle cx="360" cy="260" r="150" stroke="#C49A5A" stroke-opacity="0.3" stroke-width="1"/>
+  <ellipse cx="360" cy="434" rx="135" ry="18" fill="#07120E" opacity="0.55"/>
+  <rect x="322" y="88" width="76" height="62" rx="8" fill="#C49A5A"/>
+  <rect x="342" y="150" width="36" height="24" fill="#E8CFA8"/>
+  <rect x="256" y="174" width="208" height="248" rx="22" fill="url(#pgGlass)" stroke="#F5F7F5" stroke-opacity="0.4" stroke-width="1.5"/>
+  <rect x="296" y="232" width="128" height="128" rx="4" fill="#F5F7F5"/>
+  <text x="360" y="276" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="16" font-weight="600" letter-spacing="3" fill="#132B24">NAYZORA</text>
+  <line x1="326" y1="292" x2="394" y2="292" stroke="#C49A5A" stroke-width="1"/>
+  <text x="360" y="316" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" letter-spacing="2" fill="#39524A">AMBRE DORÉ</text>
+  <text x="360" y="336" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="#6A7F78">EAU DE PARFUM · 100 ML</text>
+</svg>

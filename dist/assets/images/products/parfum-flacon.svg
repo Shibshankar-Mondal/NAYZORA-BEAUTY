@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="pfBg" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6EFE6"/>
+      <stop offset="100%" stop-color="#E3D2BE"/>
+    </linearGradient>
+    <linearGradient id="pfGlass" x1="168" y1="165" x2="332" y2="418" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7DFBE" stop-opacity="0.92"/>
+      <stop offset="60%" stop-color="#D7AF72" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#9E733B" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#pfBg)"/>
+  <ellipse cx="250" cy="422" rx="108" ry="16" fill="#3D302B" opacity="0.12"/>
+  <path d="M214 96 C214 82 286 82 286 96 L280 138 L220 138 Z" fill="#C6A16B"/>
+  <rect x="232" y="138" width="36" height="24" fill="#E4C697"/>
+  <rect x="164" y="162" width="172" height="252" rx="18" fill="url(#pfGlass)" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2"/>
+  <rect x="188" y="232" width="124" height="106" rx="2" fill="#FAF7F2" fill-opacity="0.92"/>
+  <text x="250" y="268" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="600" letter-spacing="2.4" fill="#3D302B">NAYZORA</text>
+  <line x1="224" y1="280" x2="276" y2="280" stroke="#C6A16B" stroke-width="1"/>
+  <text x="250" y="300" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" letter-spacing="1.6" fill="#6E5D55">EAU DE PARFUM</text>
+  <text x="250" y="318" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="7" fill="#9A887F">100 ML</text>
+</svg>

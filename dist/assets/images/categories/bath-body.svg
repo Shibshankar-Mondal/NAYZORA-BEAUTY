@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" fill="none">
+  <defs>
+    <linearGradient id="cBbBg" x1="0" y1="0" x2="600" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F2EC"/>
+      <stop offset="100%" stop-color="#E7DACD"/>
+    </linearGradient>
+    <linearGradient id="cBbJar" x1="165" y1="255" x2="435" y2="510" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="100%" stop-color="#DFCCB9"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="640" fill="url(#cBbBg)"/>
+  <circle cx="430" cy="180" r="145" fill="#D9A6A1" opacity="0.18"/>
+  <ellipse cx="300" cy="518" rx="145" ry="18" fill="#3D302B" opacity="0.1"/>
+  <rect x="190" y="210" width="220" height="46" rx="10" fill="#C6A16B"/>
+  <rect x="166" y="254" width="268" height="252" rx="34" fill="url(#cBbJar)" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="216" y="318" width="168" height="120" rx="6" fill="#FFFFFF" stroke="#E9DDD2"/>
+  <text x="300" y="366" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="16" letter-spacing="2.8" fill="#3D302B">NAYZORA</text>
+  <line x1="264" y1="380" x2="336" y2="380" stroke="#C6A16B" stroke-width="1"/>
+  <text x="300" y="406" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9.5" letter-spacing="1.8" fill="#8C6D46">BATH &amp; BODY</text>
+</svg>

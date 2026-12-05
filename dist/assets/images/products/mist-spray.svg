@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="msBg" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2F6F4"/>
+      <stop offset="100%" stop-color="#DCE7E1"/>
+    </linearGradient>
+    <linearGradient id="msBottle" x1="175" y1="155" x2="325" y2="415" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#E4EFE8" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#C6D9CE" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#msBg)"/>
+  <ellipse cx="250" cy="422" rx="84" ry="14" fill="#132B24" opacity="0.12"/>
+  <rect x="234" y="84" width="32" height="24" rx="5" fill="#132B24"/>
+  <circle cx="250" cy="96" r="3" fill="#C49A5A"/>
+  <rect x="224" y="108" width="52" height="32" rx="4" fill="#C49A5A"/>
+  <rect x="234" y="140" width="32" height="18" fill="#132B24"/>
+  <rect x="184" y="158" width="132" height="256" rx="22" fill="url(#msBottle)" stroke="#132B24" stroke-opacity="0.14" stroke-width="1.5"/>
+  <line x1="250" y1="158" x2="250" y2="396" stroke="#132B24" stroke-opacity="0.16" stroke-width="2"/>
+  <rect x="200" y="216" width="100" height="136" rx="4" fill="#FAFBF9" stroke="#C49A5A" stroke-opacity="0.35"/>
+  <text x="250" y="264" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="12" font-weight="600" letter-spacing="2.2" fill="#132B24">NAYZORA</text>
+  <line x1="226" y1="276" x2="274" y2="276" stroke="#C49A5A" stroke-width="1"/>
+  <text x="250" y="298" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" letter-spacing="1.6" fill="#39524A">BOTANICAL MIST</text>
+  <text x="250" y="318" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="7.5" fill="#6A7F78">100 ML</text>
+</svg>

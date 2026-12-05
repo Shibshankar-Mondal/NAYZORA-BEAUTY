@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop All — NAYZORA BEAUTY</title>
+  <meta name="description" content="Explore the full collection of skincare, makeup, haircare, bath & body, and fine fragrances at NAYZORA BEAUTY.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="shop">
+  <div id="siteHeaderMount"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Shop All</span></nav>
+        <h1>The Complete Collection</h1>
+        <p>Filter by category, brand, price, rating, and availability to find the essentials crafted for your skin and style.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="shop-layout">
+          <aside class="filter-sidebar" id="filterSidebar" aria-label="Product Filters">
+            <div class="filter-sidebar-header">
+              <h2>Filters</h2>
+              <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn">Reset</button>
+            </div>
+
+            <div class="filter-group">
+              <h3>Category</h3>
+              <div class="filter-options" id="filterCategories"></div>
+            </div>
+
+            <div class="filter-group">
+              <h3>Brand Line</h3>
+              <div class="filter-options" id="filterBrands"></div>
+            </div>
+
+            <div class="filter-group">
+              <h3>Product Quality Grade</h3>
+              <div class="filter-options" id="filterQuality">
+                <label class="filter-radio-label"><input type="radio" name="filterQuality" value="All" checked><span>All Quality Grades</span></label>
+                <label class="filter-radio-label"><input type="radio" name="filterQuality" value="Daily Essential"><span>Daily Essential</span></label>
+                <label class="filter-radio-label"><input type="radio" name="filterQuality" value="Botanical Reserve"><span>Botanical Reserve</span></label>
+                <label class="filter-radio-label"><input type="radio" name="filterQuality" value="Clinical Pro"><span>Clinical Pro</span></label>
+                <label class="filter-radio-label"><input type="radio" name="filterQuality" value="Couture Atelier"><span>Couture Atelier</span></label>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h3>Price Range (₹)</h3>
+              <div class="price-inputs">
+                <input type="number" id="filterMinPrice" placeholder="Min ₹" min="0" aria-label="Minimum price">
+                <input type="number" id="filterMaxPrice" placeholder="Max ₹" min="0" aria-label="Maximum price">
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h3>Customer Rating</h3>
+              <div class="filter-options">
+                <label class="filter-radio-label"><input type="radio" name="filterRating" value="0" checked><span>All Ratings</span></label>
+                <label class="filter-radio-label"><input type="radio" name="filterRating" value="4.8"><span>4.8★ &amp; above</span></label>
+                <label class="filter-radio-label"><input type="radio" name="filterRating" value="4.5"><span>4.5★ &amp; above</span></label>
+                <label class="filter-radio-label"><input type="radio" name="filterRating" value="4"><span>4.0★ &amp; above</span></label>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h3>Availability</h3>
+              <div class="filter-options">
+                <label class="filter-radio-label"><input type="radio" name="filterAvailability" value="all" checked><span>All Items</span></label>
+                <label class="filter-radio-label"><input type="radio" name="filterAvailability" value="in-stock"><span>In Stock Only</span></label>
+                <label class="filter-radio-label"><input type="radio" name="filterAvailability" value="low-stock"><span>Limited Stock (≤ 10)</span></label>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="shop-toolbar">
+              <div style="display:flex;align-items:center;gap:12px">
+                <button type="button" class="btn btn-outline btn-sm mobile-filter-toggle" id="mobileFilterToggle">Filters</button>
+                <span class="shop-results-count" id="shopResultsCount">Loading products...</span>
+              </div>
+              <div class="shop-toolbar-controls">
+                <div class="shop-search-inline">
+                  <input type="search" id="shopSearchInput" placeholder="Search products, ingredients..." aria-label="Filter products by keyword">
+                  <button type="button" id="shopClearSearch" class="btn btn-ghost btn-sm" style="display:none;padding:2px 6px" aria-label="Clear search">×</button>
+                </div>
+                <select id="shopSortSelect" class="shop-sort-select" aria-label="Sort products">
+                  <option value="popularity">Sort by: Popularity</option>
+                  <option value="newest">Sort by: Newest</option>
+                  <option value="rating">Sort by: Top Rated</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="shop-products-grid" id="shopProductsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="js/core-logic.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/coupons.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/reviews.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

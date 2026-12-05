@@ -1,0 +1,339 @@
+/* ==========================================================================
+   NAYZORA BEAUTY — Authentication & Customer Account Stylesheet
+   ========================================================================== */
+
+.auth-section {
+  padding: 64px 0 88px;
+}
+
+.auth-card {
+  max-width: 480px;
+  margin: 0 auto;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 42px 38px;
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-header h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.auth-header p {
+  font-size: 0.92rem;
+  color: var(--espresso-soft);
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--espresso-soft);
+}
+
+.auth-footer a {
+  color: var(--espresso);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 0.86rem;
+}
+
+.checkbox-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  accent-color: var(--espresso);
+}
+
+/* Customer Account Layout */
+.account-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.account-sidebar {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+}
+
+.account-user-box {
+  padding-bottom: 18px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.account-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--nude-beige);
+  color: var(--espresso);
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.account-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.account-nav button,
+.account-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: var(--radius-xs);
+  font-size: 0.9rem;
+  color: var(--espresso-soft);
+  transition: background-color 160ms, color 160ms;
+}
+
+.account-nav button:hover,
+.account-nav a:hover,
+.account-nav button.active {
+  background-color: var(--ivory-soft);
+  color: var(--espresso);
+  font-weight: 500;
+}
+
+.account-panel {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 32px;
+}
+
+.address-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.address-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 18px;
+  background-color: var(--ivory);
+}
+
+/* Buyer & Seller Account Type Selector */
+.account-type-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.account-type-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--ivory);
+  cursor: pointer;
+  transition: border-color 180ms, background-color 180ms, box-shadow 180ms;
+}
+
+.account-type-card input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.account-type-card:hover {
+  border-color: var(--gold);
+}
+
+.account-type-card.active {
+  border-color: var(--espresso);
+  background-color: var(--ivory-soft);
+  box-shadow: 0 0 0 2px rgba(19, 43, 36, 0.1);
+}
+
+.account-type-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--espresso);
+}
+
+.account-type-desc {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--espresso-soft);
+}
+
+.seller-signup-fields {
+  padding: 16px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--ivory-soft);
+}
+
+/* Role Badges & Demo Accounts Box */
+.account-role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.account-role-badge.buyer {
+  background-color: var(--nude-beige);
+  color: var(--espresso);
+}
+
+.account-role-badge.seller {
+  background-color: var(--espresso);
+  color: #F2DFB8;
+}
+
+.demo-accounts-box {
+  background-color: var(--ivory-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.demo-account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--espresso-soft);
+}
+
+.demo-account-row > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Seller Direct-Sell Studio */
+.seller-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.seller-kpi-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  background-color: var(--ivory);
+}
+
+.seller-kpi-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--espresso-muted);
+  margin-bottom: 6px;
+}
+
+.seller-kpi-value {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--espresso);
+}
+
+.seller-product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.seller-product-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--ivory);
+}
+
+.seller-product-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-xs);
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background-color: var(--white);
+}
+
+.seller-product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.seller-upgrade-banner {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  background-color: var(--ivory-soft);
+  margin-top: 24px;
+}
+
+.seller-img-preview {
+  width: 84px;
+  height: 84px;
+  border-radius: var(--radius-xs);
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background-color: var(--white);
+}
+

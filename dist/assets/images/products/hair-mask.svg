@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="hmBg" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2F6F4"/>
+      <stop offset="100%" stop-color="#DCE5DF"/>
+    </linearGradient>
+    <linearGradient id="hmTub" x1="130" y1="210" x2="370" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E7EEEA"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#hmBg)"/>
+  <ellipse cx="250" cy="408" rx="128" ry="18" fill="#132B24" opacity="0.13"/>
+  <rect x="136" y="168" width="228" height="42" rx="12" fill="#132B24"/>
+  <rect x="148" y="206" width="204" height="8" fill="#C49A5A"/>
+  <path d="M138 214 H362 L352 384 C351 395, 342 402, 330 402 H170 C158 402, 149 395, 148 384 Z" fill="url(#hmTub)" stroke="#132B24" stroke-opacity="0.12" stroke-width="1.5"/>
+  <rect x="176" y="248" width="148" height="114" rx="4" fill="#132B24"/>
+  <rect x="184" y="256" width="132" height="98" rx="2" stroke="#C49A5A" stroke-opacity="0.6" stroke-width="1"/>
+  <text x="250" y="294" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="13" font-weight="600" letter-spacing="2.4" fill="#F5F7F5">NAYZORA</text>
+  <line x1="224" y1="306" x2="276" y2="306" stroke="#C49A5A" stroke-width="1"/>
+  <text x="250" y="326" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" letter-spacing="1.6" fill="#DCE6E0">BOTANICAL MASK</text>
+  <text x="250" y="344" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="7.5" fill="#C49A5A">200 G</text>
+</svg>

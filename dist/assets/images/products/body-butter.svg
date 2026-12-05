@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="bbBg" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F1EB"/>
+      <stop offset="100%" stop-color="#E7D8CC"/>
+    </linearGradient>
+    <linearGradient id="bbJar" x1="145" y1="210" x2="355" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7ECE4"/>
+      <stop offset="100%" stop-color="#E3CFC2"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#bbBg)"/>
+  <ellipse cx="250" cy="414" rx="124" ry="18" fill="#3D302B" opacity="0.1"/>
+  <rect x="148" y="216" width="204" height="36" rx="10" fill="#C6A16B"/>
+  <rect x="140" y="250" width="220" height="158" rx="28" fill="url(#bbJar)" stroke="#D9C5B6" stroke-width="1.4"/>
+  <rect x="180" y="286" width="140" height="82" rx="2" fill="#FAF7F2" fill-opacity="0.92"/>
+  <text x="250" y="318" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="600" letter-spacing="2.2" fill="#3D302B">NAYZORA</text>
+  <line x1="224" y1="328" x2="276" y2="328" stroke="#C6A16B" stroke-width="1"/>
+  <text x="250" y="346" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" letter-spacing="1.4" fill="#6E5D55">WHIPPED BODY</text>
+</svg>

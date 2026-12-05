@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" fill="none">
+  <circle cx="28" cy="28" r="22" stroke="#C6A16B" stroke-width="1.2"/>
+  <path d="M28 13 C33 20, 35 28, 28 43 C21 28, 23 20, 28 13 Z" fill="#D9A6A1" opacity="0.85"/>
+  <circle cx="28" cy="28" r="3" fill="#3D302B"/>
+  <text x="64" y="29" font-family="Playfair Display, Georgia, serif" font-size="21" font-weight="600" letter-spacing="3.5" fill="#3D302B">NAYZORA</text>
+  <text x="65" y="44" font-family="DM Sans, sans-serif" font-size="9" font-weight="500" letter-spacing="4.2" fill="#8C6D46">BEAUTY ATELIER</text>
+</svg>

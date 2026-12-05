@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="clBg" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F1EA"/>
+      <stop offset="100%" stop-color="#E6DBD0"/>
+    </linearGradient>
+    <linearGradient id="clBot" x1="188" y1="160" x2="312" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#E2D7CB" stop-opacity="0.86"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#clBg)"/>
+  <ellipse cx="250" cy="424" rx="95" ry="16" fill="#3D302B" opacity="0.1"/>
+  <path d="M236 86 L284 86 L284 98 L258 98 L258 126 L242 126 L242 98 L236 98 Z" fill="#E6DACD"/>
+  <rect x="228" y="124" width="44" height="36" rx="5" fill="#DFD1C2"/>
+  <rect x="192" y="160" width="116" height="258" rx="34" fill="url(#clBot)" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="247" y="168" width="6" height="238" fill="#FFFFFF" opacity="0.7"/>
+  <rect x="206" y="232" width="88" height="114" rx="2" fill="#FAF7F2" fill-opacity="0.9"/>
+  <text x="250" y="274" text-anchor="middle" font-family="Playfair Display, serif" font-size="11.5" font-weight="600" letter-spacing="2" fill="#3D302B">NAYZORA</text>
+  <line x1="226" y1="286" x2="274" y2="286" stroke="#C6A16B" stroke-width="1"/>
+  <text x="250" y="306" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" letter-spacing="1.4" fill="#6E5D55">CLEANSING VEIL</text>
+  <text x="250" y="324" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="7" fill="#9A887F">150 ML</text>
+</svg>

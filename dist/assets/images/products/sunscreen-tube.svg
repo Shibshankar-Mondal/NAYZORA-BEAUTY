@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="tuBg" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF6F0"/>
+      <stop offset="100%" stop-color="#EADCD0"/>
+    </linearGradient>
+    <linearGradient id="tuBody" x1="180" y1="100" x2="320" y2="365" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7EDE4"/>
+      <stop offset="55%" stop-color="#EAD8C8"/>
+      <stop offset="100%" stop-color="#D7C0AC"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#tuBg)"/>
+  <ellipse cx="250" cy="422" rx="86" ry="15" fill="#3D302B" opacity="0.1"/>
+  <path d="M182 106 L318 106 L300 356 L200 356 Z" fill="url(#tuBody)" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.5"/>
+  <rect x="182" y="96" width="136" height="16" rx="2" fill="#DFCBB8"/>
+  <rect x="216" y="356" width="68" height="60" rx="8" fill="#C6A16B"/>
+  <text x="250" y="216" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="600" letter-spacing="2.4" fill="#3D302B">NAYZORA</text>
+  <line x1="224" y1="230" x2="276" y2="230" stroke="#C6A16B" stroke-width="1"/>
+  <text x="250" y="254" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8.5" letter-spacing="1.6" fill="#6E5D55">SILK SPF 50+</text>
+  <text x="250" y="274" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="7.5" fill="#9A887F">INVISIBLE FLUID</text>
+</svg>

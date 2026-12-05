@@ -1,0 +1,392 @@
+/* ==========================================================================
+   NAYZORA BEAUTY — Admin Panel Stylesheet
+   Clean Professional Workspace | Botanical Emerald & Porcelain Mist Editorial Palette
+   ========================================================================== */
+
+.admin-body {
+  background-color: #EEF2EF;
+  min-height: 100vh;
+}
+
+.admin-shell {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  background-color: var(--espresso);
+  color: rgba(250, 247, 242, 0.85);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.admin-brand {
+  padding: 4px 12px 22px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(250, 247, 242, 0.14);
+}
+
+.admin-brand a {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  letter-spacing: 0.14em;
+  color: var(--ivory);
+  display: block;
+}
+
+.admin-brand span {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.admin-nav a,
+.admin-nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-xs);
+  font-size: 0.88rem;
+  color: rgba(250, 247, 242, 0.76);
+  text-align: left;
+  width: 100%;
+  transition: background-color 160ms, color 160ms;
+}
+
+.admin-nav a:hover,
+.admin-nav button:hover {
+  background-color: rgba(250, 247, 242, 0.08);
+  color: var(--white);
+}
+
+.admin-nav a.active {
+  background-color: rgba(198, 161, 107, 0.22);
+  color: var(--ivory);
+  font-weight: 500;
+}
+
+.admin-sidebar-footer {
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid rgba(250, 247, 242, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.admin-topbar {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.admin-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-topbar h1 {
+  font-size: 1.45rem;
+}
+
+.admin-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-menu-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-content {
+  padding: 28px 32px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.kpi-card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 22px 24px;
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--espresso-muted);
+  margin-bottom: 8px;
+}
+
+.kpi-value {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 500;
+  color: var(--espresso);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-sub {
+  font-size: 0.8rem;
+  color: var(--espresso-soft);
+  margin-top: 6px;
+}
+
+/* Admin Cards & Tables */
+.admin-card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+}
+
+.admin-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-card-head h2 {
+  font-size: 1.2rem;
+}
+
+.admin-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-filters input,
+.admin-filters select {
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  font-size: 0.86rem;
+  background-color: var(--white);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.admin-table th {
+  text-align: left;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--espresso-muted);
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.admin-table tr:hover td {
+  background-color: #FCF9F5;
+}
+
+.table-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-xs);
+  object-fit: cover;
+  background-color: var(--ivory-soft);
+  border: 1px solid var(--border);
+}
+
+.table-product-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Pure CSS/JS Charts */
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 220px;
+  padding: 16px 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.chart-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.chart-bar-value {
+  font-size: 0.72rem;
+  color: var(--espresso-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 46px;
+  background-color: var(--gold);
+  border-radius: 4px 4px 0 0;
+  min-height: 6px;
+  transition: height 480ms var(--ease-out), background-color 180ms;
+}
+
+.chart-bar:hover {
+  background-color: var(--espresso);
+}
+
+.chart-bar-label {
+  font-size: 0.76rem;
+  color: var(--espresso-soft);
+  padding-top: 8px;
+}
+
+.h-bar-list {
+  display: grid;
+  gap: 14px;
+}
+
+.h-bar-row {
+  display: grid;
+  gap: 6px;
+}
+
+.h-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+}
+
+.h-bar-track {
+  height: 8px;
+  background-color: var(--ivory-soft);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.h-bar-fill {
+  height: 100%;
+  background-color: var(--espresso);
+  border-radius: 99px;
+  transition: width 450ms var(--ease-out);
+}
+
+.h-bar-fill.gold { background-color: var(--gold); }
+.h-bar-fill.rose { background-color: var(--dusty-rose-deep); }
+
+/* Admin Login Page */
+.admin-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: var(--espresso);
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--ivory);
+  border-radius: var(--radius-md);
+  padding: 44px 38px;
+  box-shadow: var(--shadow-lg);
+}
+
+.demo-cred-box {
+  background-color: var(--nude-beige);
+  border-radius: var(--radius-xs);
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  margin-bottom: 22px;
+  color: var(--espresso);
+}

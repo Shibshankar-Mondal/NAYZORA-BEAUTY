@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="fBg" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F1EA"/>
+      <stop offset="100%" stop-color="#E5D5C7"/>
+    </linearGradient>
+    <linearGradient id="fBot" x1="185" y1="168" x2="315" y2="418" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6C2A0"/>
+      <stop offset="60%" stop-color="#CBA07B"/>
+      <stop offset="100%" stop-color="#AD7E58"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#fBg)"/>
+  <ellipse cx="250" cy="422" rx="92" ry="15" fill="#3D302B" opacity="0.12"/>
+  <rect x="226" y="88" width="48" height="80" rx="8" fill="#C6A16B"/>
+  <rect x="192" y="168" width="116" height="248" rx="22" fill="url(#fBot)" stroke="#FFF8F1" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="250" y="286" text-anchor="middle" font-family="Playfair Display, serif" font-size="12.5" font-weight="600" letter-spacing="2.4" fill="#FAF7F2">NAYZORA</text>
+  <text x="250" y="308" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" letter-spacing="1.6" fill="#F5E5D5">LUMINOUS VEIL</text>
+</svg>

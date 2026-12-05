@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="bBg" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7EFEA"/>
+      <stop offset="100%" stop-color="#E7D4CC"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#bBg)"/>
+  <ellipse cx="250" cy="410" rx="135" ry="20" fill="#3D302B" opacity="0.12"/>
+  <!-- Upper Mirror Lid -->
+  <rect x="148" y="96" width="204" height="174" rx="34" fill="#C88E89" stroke="#EAD0CD" stroke-width="2"/>
+  <rect x="168" y="116" width="164" height="134" rx="22" fill="#F3EAE3"/>
+  <line x1="184" y1="226" x2="310" y2="132" stroke="#FFFFFF" stroke-width="8" stroke-opacity="0.6"/>
+  <!-- Lower Powder Pan -->
+  <rect x="136" y="264" width="228" height="138" rx="30" fill="#BA7F7A"/>
+  <rect x="158" y="282" width="184" height="102" rx="20" fill="#D9A6A1"/>
+  <ellipse cx="250" cy="333" rx="68" ry="30" fill="#C98F89" opacity="0.5"/>
+  <text x="250" y="338" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" letter-spacing="2.6" fill="#FAF7F2" opacity="0.85">NAYZORA</text>
+</svg>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAYZORA BEAUTY-</title>
+  <meta name="description" content="Discover luxury botanical skincare, velvet makeup, haircare, bath rituals, and fine fragrances at NAYZORA BEAUTY. Beauty That Feels Like You.">
+  <meta property="og:title" content="NAYZORA BEAUTY — Beauty That Feels Like You.">
+  <meta property="og:description" content="Elevate your everyday routine with beauty essentials designed to make you feel confident, radiant, and uniquely you.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/womens-beauty.css">
+</head>
+<body data-page="home">
+  <div id="siteHeaderMount"></div>
+
+  <main>
+    <!-- 1. Luxury Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-kicker animate-hero" id="heroKicker">Botanical Luxury Atelier</span>
+          <h1 class="hero-title animate-hero" id="heroHeading">Discover Your Beauty Ritual</h1>
+          <p class="hero-desc animate-hero-delay-1" id="heroDescription">Elevate your everyday routine with beauty essentials designed to make you feel confident, radiant, and uniquely you.</p>
+          <div class="hero-actions animate-hero-delay-2">
+            <a href="shop.html" class="btn btn-primary btn-lg">Shop Collection</a>
+            <a href="about.html" class="btn btn-outline btn-lg">Discover More</a>
+          </div>
+          <div class="hero-trust-strip animate-hero-delay-2">
+            <div class="hero-trust-item">
+              <strong>Clean Botanicals</strong>
+              <span>Dermatologically tested</span>
+            </div>
+            <div class="hero-trust-item">
+              <strong>Free Delivery</strong>
+              <span>On orders above ₹999</span>
+            </div>
+            <div class="hero-trust-item">
+              <strong>Cruelty-Free</strong>
+              <span>Small-batch crafted</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-media animate-hero-delay-1">
+          <img id="heroImage" src="/src/assets/images/skincare_serum_photo_1796184487761.jpg" alt="NAYZORA BEAUTY signature botanical elixir serum on polished travertine stone" referrerpolicy="no-referrer" onerror="window.NayzoraApp.handleImgError(this)">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Shop by Category -->
+    <section class="section section-alt reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Curated Departments</span>
+            <h2 class="section-title">Shop by Category</h2>
+          </div>
+          <a href="shop.html" class="link-arrow">Explore All Categories →</a>
+        </div>
+        <div class="categories-grid" id="homeCategoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. Featured Products -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Atelier Edit</span>
+            <h2 class="section-title">Featured Products</h2>
+          </div>
+          <a href="shop.html" class="link-arrow">View Full Shop →</a>
+        </div>
+        <div class="products-grid" id="homeFeaturedGrid"></div>
+      </div>
+    </section>
+
+    <!-- Women's Beauty & Personal Care Products Section -->
+    <section id="womensBeautySection" class="wb-section" aria-labelledby="wbSectionHeading">
+      <div id="womensBeautyMount"></div>
+    </section>
+
+    <!-- 4. Promotional Banner -->
+    <section class="section-sm reveal">
+      <div class="container">
+        <div class="promo-banner">
+          <div class="promo-banner-content">
+            <span class="section-kicker" id="promoKicker">The Signature Ritual Offer</span>
+            <h2 id="promoHeading">Complimentary Velvet Glow Savings</h2>
+            <p id="promoText">Enjoy 20% off curated beauty orders above ₹1,499 with code NAYZORA20 — plus complimentary shipping above ₹999.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <a href="shop.html" class="btn btn-gold">Shop Now</a>
+              <a href="fragrance.html" class="btn btn-outline" style="color:var(--ivory);border-color:rgba(250,247,242,0.35)">Explore Fragrances</a>
+            </div>
+          </div>
+          <div class="promo-banner-media">
+            <img src="/src/assets/images/fragrance_parfum_photo_1796184492773.jpg" alt="NAYZORA BEAUTY Limited Edition Ritual Fragrance" referrerpolicy="no-referrer" onerror="window.NayzoraApp.handleImgError(this)">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Best Sellers -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Most Loved</span>
+            <h2 class="section-title">Best Sellers</h2>
+          </div>
+          <a href="shop.html?sort=popularity" class="link-arrow">Shop Best Sellers →</a>
+        </div>
+        <div class="products-grid" id="homeBestSellersGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Beauty Collections Section -->
+    <section class="section section-alt reveal">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker">Seasonal Capsules</span>
+          <h2 class="section-title">Curated Beauty Collections</h2>
+          <p class="section-subtitle">Thoughtfully paired formulations designed to layer effortlessly from morning radiance to evening unwinding.</p>
+        </div>
+        <div class="collections-grid">
+          <article class="collection-card">
+            <img src="/src/assets/images/skincare_serum_photo_1796184487761.jpg" alt="Glass Skin Barrier Ritual" loading="lazy" referrerpolicy="no-referrer">
+            <div class="collection-card-body">
+              <h3>The Glass-Skin Edit</h3>
+              <p>Barrier-first ceramides, Kashmiri saffron hyaluronic elixir, and invisible SPF 50+.</p>
+              <a href="skincare.html" class="link-arrow">Explore Skincare →</a>
+            </div>
+          </article>
+          <article class="collection-card">
+            <img src="/src/assets/images/makeup_lipstick_photo_1796184487870.jpg" alt="Velvet Rose Color Edit" loading="lazy" referrerpolicy="no-referrer">
+            <div class="collection-card-body">
+              <h3>Velvet Rose Color</h3>
+              <p>Second-skin luminous foundation, cashmere dusty-rose lips, and silky peony blush.</p>
+              <a href="makeup.html" class="link-arrow">Explore Makeup →</a>
+            </div>
+          </article>
+          <article class="collection-card">
+            <img src="/src/assets/images/fragrance_parfum_photo_1796184492773.jpg" alt="Haute Parfumerie" loading="lazy" referrerpolicy="no-referrer">
+            <div class="collection-card-body">
+              <h3>Haute Parfumerie</h3>
+              <p>Intimate amber, Damask rose, and warm sandalwood accords crafted for lasting presence.</p>
+              <a href="fragrance.html" class="link-arrow">Explore Fragrance →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. New Arrivals -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Just Landed</span>
+            <h2 class="section-title">New Arrivals</h2>
+          </div>
+          <a href="shop.html?sort=newest" class="link-arrow">See What's New →</a>
+        </div>
+        <div class="products-grid" id="homeNewArrivalsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 8. Brand Story Section -->
+    <section class="section section-alt reveal">
+      <div class="container editorial-split">
+        <div class="editorial-media">
+          <img src="/src/assets/images/bath_body_butter_photo_1796184491091.jpg" alt="NAYZORA BEAUTY botanical formulation craftsmanship" loading="lazy" referrerpolicy="no-referrer">
+        </div>
+        <div>
+          <span class="section-kicker">Our Philosophy</span>
+          <h2 class="section-title">Beauty That Feels Like You.</h2>
+          <p style="color:var(--espresso-soft);margin-top:16px">Born from the quiet luxury of slow morning rituals, NAYZORA BEAUTY marries cold-pressed botanical actives with skin-loving clinical science. Every bottle is crafted to enhance your natural radiance—never mask it.</p>
+          <ul class="editorial-list">
+            <li><strong>01.</strong><span>Transparent, dermatologically vetted botanical formulas free from harsh sulfates and parabens.</span></li>
+            <li><strong>02.</strong><span>Tactile, minimalist glass and ceramic vessels designed to grace your vanity.</span></li>
+            <li><strong>03.</strong><span>100% cruelty-free, thoughtfully blended in small batches for peak freshness.</span></li>
+          </ul>
+          <a href="about.html" class="btn btn-primary">Read Our Story</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Customer Reviews -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker">Community Voices</span>
+          <h2 class="section-title">Loved by Our Ritual Community</h2>
+          <p class="section-subtitle">Real reflections from customers who made NAYZORA BEAUTY part of their daily routine.</p>
+        </div>
+        <div class="reviews-grid" id="homeReviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 10. Newsletter Subscription -->
+    <section class="section-sm reveal" style="padding-bottom:84px">
+      <div class="container">
+        <div class="newsletter-box">
+          <span class="section-kicker">Private Invitations</span>
+          <h2 class="section-title">Join the NAYZORA Circle</h2>
+          <p class="section-subtitle" style="margin:10px auto 0">Receive 10% off your first order, seasonal skincare notes, and early access to limited-edition launches.</p>
+          <form class="newsletter-form" id="homeNewsletterForm" novalidate>
+            <input type="email" id="homeNewsletterEmail" placeholder="Your email address" aria-label="Email address" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+          <p class="form-feedback" id="homeNewsletterFeedback"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="js/core-logic.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/coupons.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/reviews.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/womens-beauty-data.js"></script>
+  <script src="js/womens-beauty.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
