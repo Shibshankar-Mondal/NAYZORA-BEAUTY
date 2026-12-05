@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="sbBg" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF6F0"/>
+      <stop offset="100%" stop-color="#EBDDD0"/>
+    </linearGradient>
+    <linearGradient id="sbBody" x1="185" y1="160" x2="315" y2="415" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EAD2AD"/>
+      <stop offset="55%" stop-color="#C9A36B"/>
+      <stop offset="100%" stop-color="#9A7544"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#sbBg)"/>
+  <ellipse cx="250" cy="422" rx="80" ry="14" fill="#3D302B" opacity="0.1"/>
+  <rect x="234" y="84" width="32" height="48" rx="16" fill="#FFFFFF" stroke="#E2D5C8"/>
+  <rect x="220" y="128" width="60" height="36" rx="7" fill="#C6A16B"/>
+  <path d="M198 192 C198 172, 218 164, 250 164 C282 164, 302 172, 302 192 L308 404 C308 412, 301 418, 293 418 L207 418 C199 418, 192 412, 192 404 Z" fill="url(#sbBody)" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="210" y="236" width="80" height="122" rx="4" fill="#FAF7F2"/>
+  <text x="250" y="274" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="12" font-weight="600" letter-spacing="2.2" fill="#3D302B">NAYZORA</text>
+  <line x1="230" y1="286" x2="270" y2="286" stroke="#C6A16B" stroke-width="1"/>
+  <text x="250" y="308" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" letter-spacing="1.6" fill="#6E5D55">GLOW SERUM</text>
+  <text x="250" y="328" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="7.5" fill="#9A887F">30 ML</text>
+</svg>

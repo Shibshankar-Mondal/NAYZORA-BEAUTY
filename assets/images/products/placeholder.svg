@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <rect width="500" height="500" fill="#F3ECE4"/>
+  <rect x="44" y="44" width="412" height="412" rx="12" stroke="#D9C8B8" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="250" cy="215" r="46" stroke="#C6A16B" stroke-width="1.5"/>
+  <path d="M250 183 C238 202 238 228 250 247 C262 228 262 202 250 183 Z" fill="#D9A6A1" opacity="0.8"/>
+  <text x="250" y="304" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="600" letter-spacing="4" fill="#3D302B">NAYZORA</text>
+  <text x="250" y="328" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" letter-spacing="2.4" fill="#8C776E">BEAUTY EDITION</text>
+</svg>

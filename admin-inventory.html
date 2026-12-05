@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory — NAYZORA BEAUTY Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-admin-page="inventory" class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebarMount"></aside>
+    <div class="admin-main">
+      <header class="admin-topbar" id="adminTopbarMount"></header>
+      <main class="admin-content">
+        <section class="kpi-grid" id="inventorySummaryKpis"></section>
+
+        <div class="admin-card">
+          <div class="admin-toolbar">
+            <div class="admin-filters">
+              <input type="search" id="invSearch" placeholder="Search product or SKU..." aria-label="Search inventory">
+              <select id="invStatusFilter" aria-label="Filter inventory status">
+                <option value="All">All Stock Levels</option>
+                <option value="In Stock">In Stock</option>
+                <option value="Low Stock">Low Stock (≤ 10)</option>
+                <option value="Out of Stock">Out of Stock</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Product Name</th>
+                  <th>SKU</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Adjust Stock</th>
+                </tr>
+              </thead>
+              <tbody id="adminInventoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/core-logic.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/admin/admin.js"></script>
+  <script src="js/admin/inventory.js"></script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+/* ==========================================================================
+   NAYZORA BEAUTY — Product Details Stylesheet
+   ========================================================================== */
+
+.pdp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 54px;
+  align-items: start;
+}
+
+.pdp-gallery {
+  position: sticky;
+  top: 96px;
+}
+
+.pdp-main-image {
+  aspect-ratio: 1 / 1;
+  background-color: var(--ivory-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.pdp-main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms var(--ease-out);
+}
+
+.pdp-main-image:hover img {
+  transform: scale(1.04);
+}
+
+.pdp-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pdp-thumb {
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background-color: var(--ivory-soft);
+  opacity: 0.72;
+  transition: opacity 180ms, border-color 180ms;
+}
+
+.pdp-thumb.active,
+.pdp-thumb:hover {
+  opacity: 1;
+  border-color: var(--espresso);
+}
+
+.pdp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pdp-info-brand {
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 8px;
+}
+
+.pdp-title {
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  margin-bottom: 12px;
+}
+
+.pdp-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.88rem;
+  color: var(--espresso-soft);
+  margin-bottom: 20px;
+}
+
+.pdp-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.pdp-price-current {
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--espresso);
+  font-variant-numeric: tabular-nums;
+}
+
+.pdp-price-original {
+  font-size: 1.05rem;
+  color: var(--espresso-muted);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdp-discount {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--dusty-rose-deep);
+}
+
+.pdp-summary {
+  color: var(--espresso-soft);
+  margin-bottom: 22px;
+}
+
+.pdp-meta-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 24px;
+  font-size: 0.86rem;
+}
+
+.pdp-meta-list strong {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--espresso-muted);
+  margin-bottom: 2px;
+}
+
+.pdp-purchase-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background-color: var(--white);
+  height: 46px;
+}
+
+.qty-stepper button {
+  width: 40px;
+  height: 100%;
+  font-size: 1.15rem;
+  color: var(--espresso);
+}
+
+.qty-stepper button:hover {
+  background-color: var(--ivory-soft);
+}
+
+.qty-stepper input {
+  width: 48px;
+  text-align: center;
+  border: none;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.pdp-actions-stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Product Tabs */
+.pdp-tabs-section {
+  margin-top: 68px;
+}
+
+.tabs-nav {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 30px;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  padding: 13px 22px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--espresso-muted);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 180ms, border-color 180ms;
+}
+
+.tab-btn:hover {
+  color: var(--espresso);
+}
+
+.tab-btn.active {
+  color: var(--espresso);
+  border-bottom-color: var(--gold);
+}
+
+.tab-panel {
+  display: none;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 34px;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: fadeIn 220ms var(--ease-out);
+}
+
+.tab-panel h3 {
+  font-size: 1.35rem;
+  margin-bottom: 14px;
+}
+
+.benefits-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.benefits-list li {
+  padding-left: 18px;
+  position: relative;
+  color: var(--espresso-soft);
+}
+
+.benefits-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--gold);
+}
+
+/* Reviews Section inside PDP */
+.reviews-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+}
+
+.review-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.review-item:last-child {
+  border-bottom: none;
+}
+
+.review-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.review-item-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.review-form-box {
+  background-color: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+}
+
+.star-picker {
+  display: inline-flex;
+  gap: 6px;
+  margin: 4px 0 8px;
+}
+
+.star-picker button {
+  font-size: 1.5rem;
+  color: var(--nude-beige-deep);
+  transition: color 150ms, transform 150ms;
+}
+
+.star-picker button.selected,
+.star-picker button:hover {
+  color: var(--gold);
+  transform: scale(1.1);
+}

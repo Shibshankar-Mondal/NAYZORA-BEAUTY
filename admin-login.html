@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — NAYZORA BEAUTY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-admin-page="login" class="admin-login-page">
+  <main class="admin-login-card animate-hero">
+    <div style="text-align:center;margin-bottom:24px">
+      <span class="section-kicker">Admin Atelier</span>
+      <h1 style="font-size:1.85rem;margin-bottom:6px">NAYZORA BEAUTY</h1>
+      <p style="font-size:0.88rem;color:var(--espresso-soft)">Sign in to manage products, orders, inventory, and storefront content.</p>
+    </div>
+
+    <div class="demo-cred-box">
+      <strong>Demo Credentials (Frontend Demo Auth):</strong><br>
+      Email: <strong>admin@nayzora.com</strong> · Password: <strong>admin123</strong>
+    </div>
+
+    <form id="adminLoginForm" novalidate>
+      <div class="form-group">
+        <label for="adminEmail">Admin Email</label>
+        <input type="email" id="adminEmail" class="form-control" value="admin@nayzora.com" required>
+      </div>
+      <div class="form-group">
+        <label for="adminPassword">Password</label>
+        <input type="password" id="adminPassword" class="form-control" value="admin123" required>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;font-size:0.84rem">
+        <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="adminRemember" checked><span>Keep admin session active</span></label>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg btn-full">Sign In to Dashboard</button>
+      <p class="form-feedback" id="adminLoginFeedback"></p>
+    </form>
+
+    <div style="text-align:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--border);font-size:0.85rem">
+      <a href="index.html" class="link-arrow">← Return to Customer Storefront</a>
+    </div>
+  </main>
+
+  <script src="js/core-logic.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/admin/admin.js"></script>
+</body>
+</html>

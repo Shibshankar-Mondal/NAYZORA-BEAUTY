@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Content — NAYZORA BEAUTY Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-admin-page="content" class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebarMount"></aside>
+    <div class="admin-main">
+      <header class="admin-topbar" id="adminTopbarMount"></header>
+      <main class="admin-content">
+        <div class="admin-card">
+          <div class="admin-card-head"><h2>Homepage Hero &amp; Promotional Banner</h2></div>
+          <form id="adminContentForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cntHeroKicker">Hero Eyebrow Label</label>
+                <input type="text" id="cntHeroKicker" class="form-control">
+              </div>
+              <div class="form-group">
+                <label for="cntHeroHeading">Hero Headline</label>
+                <input type="text" id="cntHeroHeading" class="form-control">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cntHeroDesc">Hero Supporting Description</label>
+              <textarea id="cntHeroDesc" class="form-control" style="min-height:80px"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="cntHeroImage">Hero Image Path / URL</label>
+              <input type="text" id="cntHeroImage" class="form-control">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cntPromoKicker">Promo Banner Label</label>
+                <input type="text" id="cntPromoKicker" class="form-control">
+              </div>
+              <div class="form-group">
+                <label for="cntPromoHeading">Promo Banner Headline</label>
+                <input type="text" id="cntPromoHeading" class="form-control">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cntPromoText">Promo Banner Message</label>
+              <textarea id="cntPromoText" class="form-control" style="min-height:80px"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Homepage Content</button>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-head"><h2>Homepage Merchandising Sections</h2></div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Featured</th>
+                  <th>Best Seller</th>
+                  <th>New Arrival</th>
+                </tr>
+              </thead>
+              <tbody id="merchandisingBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/core-logic.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/admin/admin.js"></script>
+  <script src="js/admin/content.js"></script>
+</body>
+</html>

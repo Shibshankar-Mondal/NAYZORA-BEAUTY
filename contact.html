@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — NAYZORA BEAUTY</title>
+  <meta name="description" content="Connect with the NAYZORA BEAUTY Concierge for shade advice, skincare consultations, and order support.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="contact">
+  <div id="siteHeaderMount"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact</span></nav>
+        <h1>Beauty Concierge</h1>
+        <p>Questions about shade matching, ingredient routines, or an existing order? Our specialists are here to assist.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container contact-grid">
+        <aside class="contact-info-card">
+          <h2 style="font-size:1.55rem;margin-bottom:10px">Direct Channels</h2>
+          <p style="color:var(--espresso-soft);font-size:0.92rem;margin-bottom:16px">Available Monday through Saturday, 10:00 AM – 7:00 PM IST.</p>
+          <div class="contact-detail">
+            <span>Concierge Email</span>
+            <strong id="contactEmailDisplay">concierge@nayzorabeauty.com</strong>
+          </div>
+          <div class="contact-detail">
+            <span>Customer Care Phone</span>
+            <strong id="contactPhoneDisplay">+91 22 4890 7720</strong>
+          </div>
+          <div class="contact-detail">
+            <span>Atelier Studio</span>
+            <strong>Suite 14, Kala Ghoda Heritage Lane, Mumbai 400001</strong>
+          </div>
+          <div class="contact-detail">
+            <span>Follow Our Rituals</span>
+            <div style="display:flex;gap:16px;margin-top:6px;font-size:0.9rem">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="link-arrow">Instagram</a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="link-arrow">Facebook</a>
+              <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="link-arrow">Pinterest</a>
+            </div>
+          </div>
+        </aside>
+
+        <div class="contact-form-card">
+          <h2 style="font-size:1.55rem;margin-bottom:18px">Send a Message</h2>
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactName">Your Name *</label>
+                <input type="text" id="contactName" class="form-control" placeholder="Full Name" required>
+                <span class="field-error" id="errContactName"></span>
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email Address *</label>
+                <input type="email" id="contactEmail" class="form-control" placeholder="you@example.com" required>
+                <span class="field-error" id="errContactEmail"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contactSubject">Subject *</label>
+              <input type="text" id="contactSubject" class="form-control" placeholder="Order inquiry, shade advice, or partnership" required>
+              <span class="field-error" id="errContactSubject"></span>
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message *</label>
+              <textarea id="contactMessage" class="form-control" placeholder="Tell us how we can help..." required></textarea>
+              <span class="field-error" id="errContactMessage"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+            <p class="form-feedback" id="contactFeedback"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="js/core-logic.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/coupons.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/reviews.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

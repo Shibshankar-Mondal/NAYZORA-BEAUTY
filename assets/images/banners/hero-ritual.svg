@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" fill="none">
+  <defs>
+    <linearGradient id="hrBg" x1="0" y1="0" x2="900" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19392F"/>
+      <stop offset="55%" stop-color="#132B24"/>
+      <stop offset="100%" stop-color="#0D1F19"/>
+    </linearGradient>
+    <linearGradient id="hrSerum" x1="280" y1="220" x2="420" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBD1A5"/>
+      <stop offset="55%" stop-color="#C49A5A"/>
+      <stop offset="100%" stop-color="#8F6A34"/>
+    </linearGradient>
+    <linearGradient id="hrJar" x1="470" y1="390" x2="670" y2="575" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F8F6"/>
+      <stop offset="100%" stop-color="#D4E0D9"/>
+    </linearGradient>
+    <linearGradient id="hrLip" x1="165" y1="350" x2="245" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2A9B3"/>
+      <stop offset="100%" stop-color="#B36F7B"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="760" fill="url(#hrBg)"/>
+  <!-- Architectural Arch Aura -->
+  <path d="M160 660 L160 320 C160 160, 290 80, 450 80 C610 80, 740 160, 740 320 L740 660 Z" fill="#1F4438" opacity="0.58" stroke="#C49A5A" stroke-opacity="0.35" stroke-width="1.5"/>
+  <circle cx="660" cy="180" r="140" fill="#D89CA6" opacity="0.1"/>
+  <!-- Marble Plinth -->
+  <rect x="115" y="555" width="670" height="96" rx="12" fill="#E6EDE9" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.5"/>
+  <rect x="115" y="555" width="670" height="18" rx="6" fill="#F5F7F5" opacity="0.9"/>
+  <!-- Soft shadows -->
+  <ellipse cx="350" cy="560" rx="88" ry="14" fill="#0B1814" opacity="0.22"/>
+  <ellipse cx="570" cy="562" rx="108" ry="15" fill="#0B1814" opacity="0.18"/>
+  <ellipse cx="205" cy="560" rx="44" ry="9" fill="#0B1814" opacity="0.22"/>
+  <!-- Signature Elixir Serum Bottle -->
+  <rect x="330" y="138" width="40" height="58" rx="20" fill="#F5F7F5" stroke="#DDE6E0"/>
+  <rect x="316" y="190" width="68" height="44" rx="8" fill="#C49A5A"/>
+  <path d="M294 268 C294 244, 314 234, 350 234 C386 234, 406 244, 406 268 L412 544 C412 553, 404 560, 395 560 L305 560 C296 560, 288 553, 288 544 Z" fill="url(#hrSerum)" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="306" y="330" width="88" height="148" rx="4" fill="#F5F7F5"/>
+  <text x="350" y="376" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="13" font-weight="600" letter-spacing="2.4" fill="#132B24">NAYZORA</text>
+  <line x1="328" y1="390" x2="372" y2="390" stroke="#C49A5A" stroke-width="1"/>
+  <text x="350" y="416" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8.5" letter-spacing="1.8" fill="#39524A">BOTANICAL ELIXIR</text>
+  <text x="350" y="438" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="7.5" fill="#6A7F78">30 ML · 2% HA</text>
+  <!-- Silk Barrier Cream Jar -->
+  <rect x="488" y="394" width="164" height="40" rx="10" fill="#132B24"/>
+  <rect x="498" y="388" width="144" height="10" rx="5" fill="#C49A5A"/>
+  <rect x="476" y="434" width="188" height="126" rx="22" fill="url(#hrJar)" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="512" y="468" width="116" height="62" rx="4" fill="#FFFFFF" opacity="0.95"/>
+  <text x="570" y="495" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="12" font-weight="600" letter-spacing="2.2" fill="#132B24">NAYZORA</text>
+  <text x="570" y="514" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" letter-spacing="1.6" fill="#9A743B">EMERALD SILK CREAM</text>
+  <!-- Velvet Rose Lipstick -->
+  <path d="M188 380 C188 354, 222 332, 222 364 L222 430 L188 430 Z" fill="url(#hrLip)"/>
+  <rect x="180" y="430" width="50" height="44" rx="4" fill="#C49A5A"/>
+  <rect x="174" y="472" width="62" height="88" rx="6" fill="#132B24" stroke="#C49A5A" stroke-opacity="0.4"/>
+  <text x="205" y="522" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="8.5" letter-spacing="1.8" fill="#F5F7F5">NAYZORA</text>
+  <!-- Botanical leaf accent -->
+  <path d="M685 330 Q725 275 760 225" stroke="#C49A5A" stroke-width="1.4" opacity="0.65" fill="none"/>
+  <ellipse cx="722" cy="276" rx="22" ry="10" transform="rotate(-35 722 276)" fill="#D89CA6" opacity="0.45"/>
+  <ellipse cx="748" cy="248" rx="18" ry="8" transform="rotate(-20 748 248)" fill="#C49A5A" opacity="0.45"/>
+</svg>

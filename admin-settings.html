@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — NAYZORA BEAUTY Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-admin-page="settings" class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebarMount"></aside>
+    <div class="admin-main">
+      <header class="admin-topbar" id="adminTopbarMount"></header>
+      <main class="admin-content">
+        <div class="admin-card" style="max-width:840px">
+          <div class="admin-card-head"><h2>Storefront Branding &amp; Shipping Settings</h2></div>
+          <form id="adminSettingsForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="setBrandName">Brand Name</label>
+                <input type="text" id="setBrandName" class="form-control">
+              </div>
+              <div class="form-group">
+                <label for="setTagline">Brand Tagline</label>
+                <input type="text" id="setTagline" class="form-control">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="setLogo">Logo Path / URL</label>
+                <input type="text" id="setLogo" class="form-control">
+              </div>
+              <div class="form-group">
+                <label for="setCurrency">Currency Symbol</label>
+                <input type="text" id="setCurrency" class="form-control">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="setEmail">Contact Email</label>
+                <input type="email" id="setEmail" class="form-control">
+              </div>
+              <div class="form-group">
+                <label for="setPhone">Support Phone</label>
+                <input type="text" id="setPhone" class="form-control">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="setShippingCharge">Standard Shipping Charge (₹)</label>
+                <input type="number" id="setShippingCharge" class="form-control" min="0">
+              </div>
+              <div class="form-group">
+                <label for="setFreeThreshold">Free Shipping Threshold (₹)</label>
+                <input type="number" id="setFreeThreshold" class="form-control" min="0">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="setAnnouncement">Top Announcement Bar Text</label>
+              <input type="text" id="setAnnouncement" class="form-control">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="setInstagram">Instagram URL</label>
+                <input type="url" id="setInstagram" class="form-control">
+              </div>
+              <div class="form-group">
+                <label for="setFacebook">Facebook URL</label>
+                <input type="url" id="setFacebook" class="form-control">
+              </div>
+            </div>
+            <div class="form-group" style="max-width:410px">
+              <label for="setPinterest">Pinterest URL</label>
+              <input type="url" id="setPinterest" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Save Settings</button>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/core-logic.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/admin/admin.js"></script>
+  <script src="js/admin/settings.js"></script>
+</body>
+</html>

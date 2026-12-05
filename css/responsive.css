@@ -1,0 +1,300 @@
+/* ==========================================================================
+   NAYZORA BEAUTY — Responsive Breakpoints (Desktop · Laptop · Tablet · Mobile)
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .main-nav {
+    gap: 15px;
+  }
+  .header-search-wrap {
+    width: 170px;
+  }
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .categories-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .header-nav-bar,
+  .main-nav,
+  .header-search-wrap,
+  .brand-sublabel {
+    display: none;
+  }
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+  #siteHeader .brand-wordmark {
+    font-size: 1.18rem;
+    letter-spacing: 0.07em;
+  }
+  .hero-content {
+    padding: 36px 28px;
+  }
+  .order-dates-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .hero-grid,
+  .editorial-split,
+  .promo-banner,
+  .pdp-grid,
+  .cart-layout,
+  .checkout-layout,
+  .contact-grid,
+  .reviews-layout,
+  .account-layout,
+  .admin-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .pdp-gallery,
+  .summary-box,
+  .filter-sidebar {
+    position: static;
+  }
+  .shop-layout {
+    grid-template-columns: 1fr;
+  }
+  .mobile-filter-toggle {
+    display: inline-flex;
+  }
+  .filter-sidebar {
+    display: none;
+  }
+  .filter-sidebar.open {
+    display: block;
+    margin-bottom: 20px;
+  }
+  .shop-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .collections-grid,
+  .reviews-grid,
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quick-view-grid {
+    grid-template-columns: 1fr;
+  }
+  /* Responsive Admin Sidebar */
+  .admin-shell {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 260px;
+    z-index: 100;
+    transform: translateX(-100%);
+    transition: transform 240ms var(--ease-out);
+  }
+  .admin-sidebar.open {
+    transform: translateX(0);
+  }
+  .admin-menu-btn {
+    display: inline-flex;
+  }
+  .admin-topbar {
+    padding: 14px 20px;
+  }
+  .admin-content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    padding: 0 18px;
+  }
+  .section {
+    padding: 52px 0;
+  }
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .site-header.is-stuck {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    border-radius: 12px;
+  }
+  .site-header .container {
+    padding: 0 12px;
+  }
+  .header-main {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    min-height: 54px;
+    gap: 6px;
+  }
+  .header-actions {
+    gap: 2px;
+  }
+  .icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+  .icon-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+  .brand-masthead {
+    gap: 6px;
+    justify-content: center;
+    min-width: 0;
+  }
+  .brand-masthead-text {
+    min-width: 0;
+  }
+  .brand-logo-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+  }
+  .brand-wordmark,
+  #siteHeader .brand-wordmark {
+    font-size: clamp(0.74rem, 3.1vw, 0.92rem);
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+  }
+  .mobile-nav-drawer a {
+    font-size: 0.88rem;
+  }
+  .announcement-bar {
+    font-size: 0.72rem;
+    padding: 7px 12px;
+  }
+  .hero-section {
+    padding: 16px 0 38px;
+  }
+  .hero-grid {
+    width: calc(100% - 36px);
+  }
+  .hero-content {
+    padding: 30px 20px;
+  }
+  .hero-media {
+    min-height: 290px;
+  }
+  .order-dates-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero-trust-strip {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .products-grid,
+  .shop-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .product-card-body {
+    padding: 13px;
+  }
+  .product-card-meta {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .product-card-footer {
+    grid-template-columns: 1fr;
+  }
+  .product-quick-actions {
+    opacity: 1;
+    transform: none;
+  }
+  .collections-grid,
+  .reviews-grid,
+  .footer-grid,
+  .kpi-grid,
+  .form-row,
+  .address-grid,
+  .pdp-actions-stack,
+  .account-type-selector,
+  .seller-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .seller-product-row {
+    grid-template-columns: 60px minmax(0, 1fr);
+  }
+  .seller-product-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+  .promo-banner-content {
+    padding: 32px 24px;
+  }
+  .newsletter-box {
+    padding: 36px 20px;
+  }
+  .newsletter-form {
+    flex-direction: column;
+  }
+  .cart-item {
+    grid-template-columns: 74px minmax(0, 1fr);
+  }
+  .cart-item-img {
+    width: 74px;
+    height: 74px;
+  }
+  .cart-item-total {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+  .order-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .prose-card, .auth-card, .success-card {
+    padding: 28px 20px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .site-header .container {
+    padding: 0 10px;
+  }
+  .header-main {
+    gap: 4px;
+  }
+  .brand-masthead {
+    gap: 5px;
+  }
+  .brand-logo-mark {
+    width: 24px;
+    height: 24px;
+  }
+  .brand-wordmark,
+  #siteHeader .brand-wordmark {
+    font-size: clamp(0.66rem, 2.9vw, 0.78rem);
+    letter-spacing: 0.03em;
+  }
+  .icon-btn {
+    width: 28px;
+    height: 28px;
+  }
+  .icon-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+  .products-grid,
+  .shop-products-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Makeup — NAYZORA BEAUTY</title>
+  <meta name="description" content="Second-skin foundation, serum concealer, velvet matte lipstick, peptide lip gloss, mascara, blush, and luminous highlighters.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="category" data-category="Makeup">
+  <div id="siteHeaderMount"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><span>Makeup</span></nav>
+        <h1>Makeup Collection</h1>
+        <p>Skincare-infused luminous foundations, cashmere matte lipsticks, silky petal blushes, and candlelight highlighters.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="category-pills-bar" id="subcategoryTabs"></div>
+        <div class="shop-toolbar">
+          <span class="shop-results-count" id="shopResultsCount">Loading makeup...</span>
+          <div class="shop-toolbar-controls">
+            <div class="shop-search-inline">
+              <input type="search" id="shopSearchInput" placeholder="Search makeup..." aria-label="Search makeup">
+              <button type="button" id="shopClearSearch" class="btn btn-ghost btn-sm" style="display:none;padding:2px 6px" aria-label="Clear">×</button>
+            </div>
+            <select id="shopSortSelect" class="shop-sort-select" aria-label="Sort makeup">
+              <option value="popularity">Sort by: Popularity</option>
+              <option value="newest">Sort by: Newest</option>
+              <option value="rating">Sort by: Top Rated</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="products-grid" id="shopProductsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="js/core-logic.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/coupons.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/reviews.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

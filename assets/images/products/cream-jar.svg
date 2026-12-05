@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="cjBg" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF6F1"/>
+      <stop offset="100%" stop-color="#EADBD0"/>
+    </linearGradient>
+    <linearGradient id="cjBody" x1="150" y1="210" x2="350" y2="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#F2E7DC"/>
+      <stop offset="100%" stop-color="#DFCBB9"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#cjBg)"/>
+  <ellipse cx="250" cy="404" rx="108" ry="16" fill="#3D302B" opacity="0.1"/>
+  <rect x="166" y="190" width="168" height="44" rx="10" fill="#3D302B"/>
+  <rect x="176" y="182" width="148" height="10" rx="5" fill="#C6A16B"/>
+  <rect x="150" y="234" width="200" height="162" rx="26" fill="url(#cjBody)" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="190" y="274" width="120" height="78" rx="4" fill="#FAF7F2" stroke="#E8DDD2"/>
+  <text x="250" y="306" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="13" font-weight="600" letter-spacing="2.4" fill="#3D302B">NAYZORA</text>
+  <line x1="224" y1="316" x2="276" y2="316" stroke="#C6A16B" stroke-width="1"/>
+  <text x="250" y="336" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" letter-spacing="1.6" fill="#6E5D55">SILK CREAM · 50 ML</text>
+</svg>

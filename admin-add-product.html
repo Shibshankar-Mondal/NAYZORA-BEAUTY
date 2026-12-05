@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add / Edit Product — NAYZORA BEAUTY Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-admin-page="add-product" class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebarMount"></aside>
+    <div class="admin-main">
+      <header class="admin-topbar" id="adminTopbarMount"></header>
+      <main class="admin-content">
+        <div class="admin-card" style="max-width:860px">
+          <form id="adminProductForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prodName">Product Name *</label>
+                <input type="text" id="prodName" class="form-control" placeholder="e.g. Botanical Rose Glow Serum" required>
+              </div>
+              <div class="form-group">
+                <label for="prodBrand">Brand</label>
+                <input type="text" id="prodBrand" class="form-control" value="NAYZORA Atelier">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prodCategory">Category *</label>
+                <select id="prodCategory" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label for="prodSubcategory">Subcategory</label>
+                <input type="text" id="prodSubcategory" class="form-control" placeholder="e.g. Serum, Lipstick, Shampoo">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prodPrice">Selling Price (₹) *</label>
+                <input type="number" id="prodPrice" class="form-control" min="1" placeholder="999" required>
+              </div>
+              <div class="form-group">
+                <label for="prodOriginalPrice">Original Price (₹)</label>
+                <input type="number" id="prodOriginalPrice" class="form-control" min="1" placeholder="1199">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prodStock">Stock Units *</label>
+                <input type="number" id="prodStock" class="form-control" min="0" value="25" required>
+              </div>
+              <div class="form-group">
+                <label for="prodSize">Size / Volume</label>
+                <input type="text" id="prodSize" class="form-control" placeholder="e.g. 30 ml / 50 g">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prodImage">Product Image Path / URL</label>
+                <input type="text" id="prodImage" class="form-control" value="/src/assets/images/skincare_serum_photo_1796184487761.jpg">
+              </div>
+              <div class="form-group">
+                <label for="prodQualityGrade">Product Quality Grade</label>
+                <select id="prodQualityGrade" class="form-control">
+                  <option value="Daily Essential">Daily Essential (Everyday Care)</option>
+                  <option value="Botanical Reserve" selected>Botanical Reserve (Artisan Cold-Pressed)</option>
+                  <option value="Clinical Pro">Clinical Pro (Derm-Active Grade)</option>
+                  <option value="Couture Atelier">Couture Atelier (Reserve Luxury)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="prodStatus">Visibility Status</label>
+              <select id="prodStatus" class="form-control">
+                <option value="Active">Active (Visible on Storefront)</option>
+                <option value="Inactive">Inactive (Hidden)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="prodDescription">Product Description</label>
+              <textarea id="prodDescription" class="form-control" placeholder="Describe the texture, finish, and ritual..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="prodIngredients">Ingredients</label>
+              <textarea id="prodIngredients" class="form-control" style="min-height:80px" placeholder="Comma-separated botanical and clinical ingredients..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prodBenefits">Key Benefits (One per line)</label>
+                <textarea id="prodBenefits" class="form-control" placeholder="Hydrates for 72 hours&#10;Dermatologically tested"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="prodUsage">Usage Instructions</label>
+                <textarea id="prodUsage" class="form-control" placeholder="How and when to apply..."></textarea>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:24px;flex-wrap:wrap;margin:8px 0 22px">
+              <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="prodFeatured"><span>Mark as Featured</span></label>
+              <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="prodBestSeller"><span>Mark as Best Seller</span></label>
+              <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="prodNewArrival" checked><span>Mark as New Arrival</span></label>
+            </div>
+
+            <div style="display:flex;gap:12px">
+              <button type="submit" class="btn btn-primary btn-lg" id="saveProductSubmitBtn">Publish Product</button>
+              <a href="admin-products.html" class="btn btn-outline btn-lg">Cancel</a>
+            </div>
+            <p class="form-feedback" id="prodFormFeedback"></p>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/core-logic.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/admin/admin.js"></script>
+  <script src="js/admin/products.js"></script>
+</body>
+</html>

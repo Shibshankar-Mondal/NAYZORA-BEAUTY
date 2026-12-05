@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coupons — NAYZORA BEAUTY Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-admin-page="coupons" class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebarMount"></aside>
+    <div class="admin-main">
+      <header class="admin-topbar" id="adminTopbarMount"></header>
+      <main class="admin-content">
+        <div class="admin-card">
+          <div class="admin-card-head"><h2>Create / Edit Coupon</h2></div>
+          <form id="adminCouponForm" novalidate>
+            <input type="hidden" id="cpnEditId">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cpnCode">Coupon Code *</label>
+                <input type="text" id="cpnCode" class="form-control" placeholder="e.g. GLOW25" style="text-transform:uppercase" required>
+              </div>
+              <div class="form-group">
+                <label for="cpnType">Discount Type</label>
+                <select id="cpnType" class="form-control">
+                  <option value="percentage">Percentage (%)</option>
+                  <option value="fixed">Fixed Amount (₹)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cpnValue">Discount Value *</label>
+                <input type="number" id="cpnValue" class="form-control" min="1" placeholder="15" required>
+              </div>
+              <div class="form-group">
+                <label for="cpnMinOrder">Minimum Order Amount (₹)</label>
+                <input type="number" id="cpnMinOrder" class="form-control" min="0" value="499">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cpnMaxDiscount">Maximum Discount Cap (₹, 0 = none)</label>
+                <input type="number" id="cpnMaxDiscount" class="form-control" min="0" value="500">
+              </div>
+              <div class="form-group">
+                <label for="cpnExpiry">Expiry Date</label>
+                <input type="date" id="cpnExpiry" class="form-control" value="2027-12-31">
+              </div>
+            </div>
+            <div class="form-group" style="max-width:260px">
+              <label for="cpnStatus">Status</label>
+              <select id="cpnStatus" class="form-control">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:10px">
+              <button type="submit" class="btn btn-primary" id="cpnSubmitBtn">Create Coupon</button>
+              <button type="button" class="btn btn-outline" id="cpnCancelBtn" style="display:none">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-head"><h2>Active &amp; Archived Coupons</h2></div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Discount</th>
+                  <th>Min Order</th>
+                  <th>Max Discount</th>
+                  <th>Expiry</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminCouponsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/core-logic.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/admin/admin.js"></script>
+  <script src="js/admin/coupons.js"></script>
+</body>
+</html>

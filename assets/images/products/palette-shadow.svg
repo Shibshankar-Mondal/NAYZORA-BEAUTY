@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="plBg" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F2F4"/>
+      <stop offset="100%" stop-color="#E7DCE1"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#plBg)"/>
+  <ellipse cx="250" cy="412" rx="150" ry="18" fill="#132B24" opacity="0.12"/>
+  <rect x="92" y="138" width="316" height="252" rx="18" fill="#132B24" stroke="#C49A5A" stroke-width="2.5"/>
+  <rect x="114" y="160" width="272" height="208" rx="10" fill="#1D3A31"/>
+  <!-- 8 Couture Shadow Pans -->
+  <rect x="130" y="178" width="52" height="74" rx="6" fill="#EBD8C3"/>
+  <rect x="192" y="178" width="52" height="74" rx="6" fill="#D89CA6"/>
+  <rect x="254" y="178" width="52" height="74" rx="6" fill="#C49A5A"/>
+  <rect x="316" y="178" width="52" height="74" rx="6" fill="#A57268"/>
+  <rect x="130" y="266" width="52" height="74" rx="6" fill="#C6D4CC"/>
+  <rect x="192" y="266" width="52" height="74" rx="6" fill="#8C635A"/>
+  <rect x="254" y="266" width="52" height="74" rx="6" fill="#46685C"/>
+  <rect x="316" y="266" width="52" height="74" rx="6" fill="#2A1E24"/>
+  <text x="250" y="124" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="13" letter-spacing="3" fill="#132B24">NAYZORA PALETTE</text>
+</svg>

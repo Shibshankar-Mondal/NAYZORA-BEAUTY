@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="lipBg" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8F0EB"/>
+      <stop offset="100%" stop-color="#E7D4CC"/>
+    </linearGradient>
+    <linearGradient id="lipGold" x1="205" y1="210" x2="295" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EED5AC"/>
+      <stop offset="50%" stop-color="#C6A16B"/>
+      <stop offset="100%" stop-color="#96703D"/>
+    </linearGradient>
+    <linearGradient id="lipColor" x1="220" y1="90" x2="280" y2="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2A49E"/>
+      <stop offset="55%" stop-color="#C0746F"/>
+      <stop offset="100%" stop-color="#8F4C48"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#lipBg)"/>
+  <ellipse cx="250" cy="426" rx="84" ry="15" fill="#3D302B" opacity="0.12"/>
+  <path d="M224 216 L224 128 C224 98 258 84 276 116 L276 216 Z" fill="url(#lipColor)"/>
+  <path d="M234 122 C244 104 260 100 268 118" stroke="#F6CBC6" stroke-width="2.5" stroke-opacity="0.55" fill="none"/>
+  <rect x="214" y="216" width="72" height="54" rx="4" fill="#E6C999"/>
+  <rect x="206" y="268" width="88" height="150" rx="8" fill="url(#lipGold)"/>
+  <text x="250" y="346" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="600" letter-spacing="2.2" fill="#3D302B">NAYZORA</text>
+</svg>

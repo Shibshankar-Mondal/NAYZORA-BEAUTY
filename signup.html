@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — NAYZORA BEAUTY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="signup">
+  <div id="siteHeaderMount"></div>
+
+  <main>
+    <section class="auth-section">
+      <div class="container">
+        <div class="auth-card animate-hero">
+          <div class="auth-header">
+            <span class="section-kicker">Join the Atelier</span>
+            <h1>Create Account</h1>
+            <p>Choose a Buyer account to shop luxury rituals, or a Seller account to sell your own products directly.</p>
+          </div>
+          <form id="signupForm" novalidate>
+            <div class="form-group">
+              <label>Select Account Type</label>
+              <div class="account-type-selector" role="radiogroup" aria-label="Account Type">
+                <label class="account-type-card active" data-type-card="buyer">
+                  <input type="radio" name="signupAccountType" value="buyer" checked>
+                  <span class="account-type-title">Buyer Account</span>
+                  <span class="account-type-desc">Shop 100+ beauty rituals, wishlist &amp; track orders.</span>
+                </label>
+                <label class="account-type-card" data-type-card="seller">
+                  <input type="radio" name="signupAccountType" value="seller">
+                  <span class="account-type-title">Seller Account</span>
+                  <span class="account-type-desc">Directly list &amp; sell any product on NAYZORA BEAUTY.</span>
+                </label>
+              </div>
+            </div>
+            <div id="sellerSignupFields" class="seller-signup-fields" style="display:none">
+              <div class="form-group">
+                <label for="signupShopName">Seller Store / Brand Name</label>
+                <input type="text" id="signupShopName" class="form-control" placeholder="e.g. Diya Botanical Studio">
+                <span class="field-error" id="errSignupShopName"></span>
+              </div>
+              <div class="form-group">
+                <label for="signupShopBio">Store Specialty (Optional)</label>
+                <input type="text" id="signupShopBio" class="form-control" placeholder="e.g. Handmade herbal skincare, perfumes &amp; lip balms">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="signupName">Full Name</label>
+              <input type="text" id="signupName" class="form-control" placeholder="e.g. Diya Mehta" required>
+              <span class="field-error" id="errSignupName"></span>
+            </div>
+            <div class="form-group">
+              <label for="signupEmail">Email Address</label>
+              <input type="email" id="signupEmail" class="form-control" placeholder="you@example.com" required>
+              <span class="field-error" id="errSignupEmail"></span>
+            </div>
+            <div class="form-group">
+              <label for="signupPhone">Phone Number</label>
+              <input type="tel" id="signupPhone" class="form-control" placeholder="10-digit mobile number" required>
+              <span class="field-error" id="errSignupPhone"></span>
+            </div>
+            <div class="form-group">
+              <label for="signupPassword">Password</label>
+              <input type="password" id="signupPassword" class="form-control" placeholder="At least 6 characters" required>
+              <span class="field-error" id="errSignupPassword"></span>
+            </div>
+            <div class="form-group">
+              <label for="signupConfirm">Confirm Password</label>
+              <input type="password" id="signupConfirm" class="form-control" placeholder="Re-enter password" required>
+              <span class="field-error" id="errSignupConfirm"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-full" id="signupSubmitBtn">Create Buyer Account</button>
+            <p class="form-feedback" id="signupFeedback"></p>
+          </form>
+          <div class="auth-footer">
+            Already have an account? <a href="login.html">Sign In</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="js/core-logic.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/coupons.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/reviews.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

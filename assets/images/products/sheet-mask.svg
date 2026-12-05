@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="smBg" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F7F5"/>
+      <stop offset="100%" stop-color="#E2EAE5"/>
+    </linearGradient>
+    <linearGradient id="smPouch" x1="140" y1="90" x2="360" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E4035"/>
+      <stop offset="100%" stop-color="#132B24"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#smBg)"/>
+  <ellipse cx="250" cy="426" rx="116" ry="14" fill="#132B24" opacity="0.14"/>
+  <rect x="136" y="84" width="228" height="328" rx="12" fill="url(#smPouch)" stroke="#C49A5A" stroke-opacity="0.45" stroke-width="1.5"/>
+  <line x1="136" y1="118" x2="364" y2="118" stroke="#C49A5A" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="6 4"/>
+  <circle cx="136" cy="118" r="6" fill="#E2EAE5"/>
+  <circle cx="364" cy="118" r="6" fill="#E2EAE5"/>
+  <rect x="168" y="156" width="164" height="214" rx="82" fill="#F5F7F5" fill-opacity="0.96"/>
+  <text x="250" y="242" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="14" font-weight="600" letter-spacing="2.6" fill="#132B24">NAYZORA</text>
+  <line x1="220" y1="256" x2="280" y2="256" stroke="#C49A5A" stroke-width="1.2"/>
+  <text x="250" y="280" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8.5" letter-spacing="1.8" fill="#39524A">BIO-HYDROGEL</text>
+  <text x="250" y="298" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" letter-spacing="1.4" fill="#6A7F78">TREATMENT MASK</text>
+</svg>

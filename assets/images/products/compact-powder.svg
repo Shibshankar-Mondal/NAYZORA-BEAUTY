@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="cpBg" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F3EE"/>
+      <stop offset="100%" stop-color="#E4DDD3"/>
+    </linearGradient>
+    <radialGradient id="cpPan" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#F1DCC5"/>
+      <stop offset="65%" stop-color="#DFC1A3"/>
+      <stop offset="100%" stop-color="#C9A584"/>
+    </radialGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#cpBg)"/>
+  <ellipse cx="250" cy="404" rx="122" ry="18" fill="#132B24" opacity="0.13"/>
+  <circle cx="250" cy="252" r="142" fill="#132B24" stroke="#C49A5A" stroke-width="4"/>
+  <circle cx="250" cy="252" r="126" fill="#204036"/>
+  <circle cx="250" cy="252" r="110" fill="url(#cpPan)" stroke="#C49A5A" stroke-width="2"/>
+  <circle cx="250" cy="252" r="88" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="250" y="256" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="14" font-weight="600" letter-spacing="3" fill="#132B24" opacity="0.55">NAYZORA</text>
+  <rect x="228" y="384" width="44" height="10" rx="5" fill="#C49A5A"/>
+</svg>
