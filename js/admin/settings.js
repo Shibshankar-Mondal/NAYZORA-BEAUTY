@@ -14,7 +14,7 @@
     var s = Storage.getData(Storage.KEYS.SETTINGS, Storage.DEFAULTS.SETTINGS);
     document.getElementById('setBrandName').value = s.brandName || 'NAYZORA BEAUTY';
     document.getElementById('setTagline').value = s.tagline || 'Beauty That Feels Like You.';
-    document.getElementById('setLogo').value = s.logo || '/src/assets/images/nayzora_brand_logo_1796184485242.jpg';
+    document.getElementById('setLogo').value = s.logo || 'src/assets/images/nayzora_brand_logo_1796184485242.jpg';
     document.getElementById('setEmail').value = s.contactEmail || '';
     document.getElementById('setPhone').value = s.phone || '';
     document.getElementById('setCurrency').value = s.currency || '₹';
@@ -30,7 +30,7 @@
       var next = {
         brandName: document.getElementById('setBrandName').value.trim() || 'NAYZORA BEAUTY',
         tagline: document.getElementById('setTagline').value.trim() || 'Beauty That Feels Like You.',
-        logo: document.getElementById('setLogo').value.trim() || '/src/assets/images/nayzora_brand_logo_1796184485242.jpg',
+        logo: document.getElementById('setLogo').value.trim() || 'src/assets/images/nayzora_brand_logo_1796184485242.jpg',
         contactEmail: document.getElementById('setEmail').value.trim(),
         phone: document.getElementById('setPhone').value.trim(),
         currency: document.getElementById('setCurrency').value.trim() || '₹',

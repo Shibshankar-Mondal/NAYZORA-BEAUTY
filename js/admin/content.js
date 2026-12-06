@@ -26,7 +26,7 @@
         heroKicker: document.getElementById('cntHeroKicker').value.trim(),
         heroHeading: document.getElementById('cntHeroHeading').value.trim() || 'Discover Your Beauty Ritual',
         heroDescription: document.getElementById('cntHeroDesc').value.trim(),
-        heroImage: document.getElementById('cntHeroImage').value.trim() || '/src/assets/images/skincare_serum_photo_1796184487761.jpg',
+        heroImage: document.getElementById('cntHeroImage').value.trim() || 'src/assets/images/skincare_serum_photo_1796184487761.jpg',
         promoKicker: document.getElementById('cntPromoKicker').value.trim(),
         promoHeading: document.getElementById('cntPromoHeading').value.trim(),
         promoText: document.getElementById('cntPromoText').value.trim(),

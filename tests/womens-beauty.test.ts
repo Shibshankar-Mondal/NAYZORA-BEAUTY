@@ -27,8 +27,8 @@ test('all 100 products have valid pricing, discounts, studio images on disk, rat
     assert.ok(p.price > 0, `Invalid price for ${p.id}`);
     assert.ok(p.originalPrice >= p.price, `Original price below sale price for ${p.id}`);
     assert.ok(WB.getDiscountPercent(p.price, p.originalPrice) > 0, `Expected discount for ${p.id}`);
-    assert.ok(p.image.startsWith('/src/assets/images/') && p.image.endsWith('.jpg'), `Expected local studio JPG for ${p.id}`);
-    const diskPath = path.resolve(process.cwd(), p.image.replace(/^\//, ''));
+    assert.ok(p.image.startsWith('src/assets/images/') && p.image.endsWith('.jpg'), `Expected relative studio JPG for ${p.id}`);
+    const diskPath = path.resolve(process.cwd(), p.image);
     assert.ok(fs.existsSync(diskPath), `Missing image file on disk for ${p.id}: ${diskPath}`);
     assert.ok(p.rating >= 4.5 && p.rating <= 5.0);
     assert.ok(Array.isArray(p.reviews) && p.reviews.length >= 2);
@@ -68,4 +68,40 @@ test('category filtering, search, and all sort orders work accurately', () => {
 
   const byNewest = WB.filterAndSortWomensProducts(WB.PRODUCTS, { sort: 'newest' });
   assert.ok(byNewest[0].createdAt >= byNewest[byNewest.length - 1].createdAt);
+});
+
+test('all storefront HTML and JS image references use relative paths and exist on disk', () => {
+  const rootDir = process.cwd();
+  const filesToScan: string[] = [];
+
+  for (const entry of fs.readdirSync(rootDir)) {
+    if (entry.endsWith('.html')) filesToScan.push(path.join(rootDir, entry));
+  }
+  const walkJs = (dir: string) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walkJs(full);
+      else if (entry.name.endsWith('.js')) filesToScan.push(full);
+    }
+  };
+  walkJs(path.join(rootDir, 'js'));
+
+  const badLeadingSlash: string[] = [];
+  const missingFiles: string[] = [];
+
+  for (const filePath of filesToScan) {
+    const text = fs.readFileSync(filePath, 'utf8');
+    if (text.includes('/src/assets/images/')) {
+      badLeadingSlash.push(path.relative(rootDir, filePath));
+    }
+    const matches = text.match(/src\/assets\/images\/[a-zA-Z0-9_.-]+\.(?:jpg|jpeg|png|webp|svg)/g) || [];
+    for (const rel of matches) {
+      if (!fs.existsSync(path.join(rootDir, rel))) {
+        missingFiles.push(`${path.relative(rootDir, filePath)} -> ${rel}`);
+      }
+    }
+  }
+
+  assert.deepEqual(badLeadingSlash, [], `Found root-relative /src/assets/images/ paths in: ${badLeadingSlash.join(', ')}`);
+  assert.deepEqual(missingFiles, [], `Found missing studio image files: ${missingFiles.join(', ')}`);
 });

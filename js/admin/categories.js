@@ -48,7 +48,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = document.getElementById('catName').value.trim();
-      var image = document.getElementById('catImage').value.trim() || '/src/assets/images/skincare_serum_photo_1796184487761.jpg';
+      var image = document.getElementById('catImage').value.trim() || 'src/assets/images/skincare_serum_photo_1796184487761.jpg';
       var desc = document.getElementById('catDesc').value.trim();
       var status = document.getElementById('catStatus').value;
       var editId = editIdInput.value;

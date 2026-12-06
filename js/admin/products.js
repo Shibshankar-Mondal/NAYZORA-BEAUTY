@@ -168,7 +168,7 @@
         var originalPrice = Number(document.getElementById('prodOriginalPrice').value) || price;
         var stock = parseInt(document.getElementById('prodStock').value, 10);
         var size = document.getElementById('prodSize').value.trim() || 'Standard';
-        var image = document.getElementById('prodImage').value.trim() || '/src/assets/images/skincare_serum_photo_1796184487761.jpg';
+        var image = document.getElementById('prodImage').value.trim() || 'src/assets/images/skincare_serum_photo_1796184487761.jpg';
         var qualityGradeEl = document.getElementById('prodQualityGrade');
         var qualityGrade = qualityGradeEl ? qualityGradeEl.value : 'Botanical Reserve';
         var description = document.getElementById('prodDescription').value.trim();

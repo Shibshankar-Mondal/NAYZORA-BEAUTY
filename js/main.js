@@ -60,7 +60,7 @@
     var mount = document.getElementById('siteHeaderMount');
     if (!mount) return;
     var settings = getSettings();
-    ensureBrandFavicon(settings.logo || '/src/assets/images/nayzora_brand_logo_1796184485242.jpg');
+    ensureBrandFavicon(settings.logo || 'src/assets/images/nayzora_brand_logo_1796184485242.jpg');
     var currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
 
     var navItems = [
@@ -95,7 +95,7 @@
             '</div>' +
           '</div>' +
           '<a href="index.html" class="brand-masthead">' +
-            '<img class="brand-logo-mark" src="' + esc(settings.logo || '/src/assets/images/nayzora_brand_logo_1796184485242.jpg') + '" alt="' + esc(settings.brandName || 'NAYZORA BEAUTY') + ' Logo" referrerpolicy="no-referrer">' +
+            '<img class="brand-logo-mark" src="' + esc(settings.logo || 'src/assets/images/nayzora_brand_logo_1796184485242.jpg') + '" alt="' + esc(settings.brandName || 'NAYZORA BEAUTY') + ' Logo" referrerpolicy="no-referrer">' +
             '<span class="brand-masthead-text">' +
               '<span class="brand-wordmark">' + esc(settings.brandName || 'NAYZORA BEAUTY') + '</span>' +
               '<span class="brand-sublabel">Botanical Luxury Atelier</span>' +
@@ -130,7 +130,7 @@
         '<div class="mobile-nav-panel">' +
           '<div class="mobile-nav-header">' +
             '<span style="display:inline-flex;align-items:center;gap:10px">' +
-              '<img class="brand-logo-mark" style="width:32px;height:32px" src="' + esc(settings.logo || '/src/assets/images/nayzora_brand_logo_1796184485242.jpg') + '" alt="Logo" referrerpolicy="no-referrer">' +
+              '<img class="brand-logo-mark" style="width:32px;height:32px" src="' + esc(settings.logo || 'src/assets/images/nayzora_brand_logo_1796184485242.jpg') + '" alt="Logo" referrerpolicy="no-referrer">' +
               '<span class="brand-wordmark" style="font-size:1.05rem">' + esc(settings.brandName || 'NAYZORA BEAUTY') + '</span>' +
             '</span>' +
             '<button type="button" class="icon-btn" id="mobileMenuCloseBtn" aria-label="Close navigation menu">×</button>' +
@@ -264,7 +264,7 @@
           '<div class="footer-grid">' +
             '<div>' +
               '<a href="index.html" class="footer-brand-lockup">' +
-                '<img class="brand-logo-mark footer-logo-mark" src="' + esc(settings.logo || '/src/assets/images/nayzora_brand_logo_1796184485242.jpg') + '" alt="' + esc(settings.brandName || 'NAYZORA BEAUTY') + ' Logo" referrerpolicy="no-referrer">' +
+                '<img class="brand-logo-mark footer-logo-mark" src="' + esc(settings.logo || 'src/assets/images/nayzora_brand_logo_1796184485242.jpg') + '" alt="' + esc(settings.brandName || 'NAYZORA BEAUTY') + ' Logo" referrerpolicy="no-referrer">' +
                 '<span class="footer-brand">' + esc(settings.brandName || 'NAYZORA BEAUTY') + '</span>' +
               '</a>' +
               '<p class="footer-tagline">' + esc(settings.tagline || 'Beauty That Feels Like You.') + ' Thoughtfully formulated skincare, velvet cosmetics, and fine botanical fragrances.</p>' +

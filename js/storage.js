@@ -2883,8 +2883,8 @@
       subcategory: 'Serum',
       price: 1199,
       originalPrice: 1499,
-      image: '/src/assets/images/skincare_serum_photo_1796184487761.jpg',
-      gallery: ['/src/assets/images/skincare_serum_photo_1796184487761.jpg', '/src/assets/images/skincare_korean_set_1796442175234.jpg'],
+      image: 'src/assets/images/skincare_serum_photo_1796184487761.jpg',
+      gallery: ['src/assets/images/skincare_serum_photo_1796184487761.jpg', 'src/assets/images/skincare_korean_set_1796442175234.jpg'],
       rating: 4.9,
       reviewCount: 118,
       stock: 30,
@@ -2909,8 +2909,8 @@
       subcategory: 'Skincare Kit',
       price: 2199,
       originalPrice: 2799,
-      image: '/src/assets/images/skincare_korean_set_1796442175234.jpg',
-      gallery: ['/src/assets/images/skincare_korean_set_1796442175234.jpg', '/src/assets/images/skincare_moisturizer_jar_1796442174367.jpg'],
+      image: 'src/assets/images/skincare_korean_set_1796442175234.jpg',
+      gallery: ['src/assets/images/skincare_korean_set_1796442175234.jpg', 'src/assets/images/skincare_moisturizer_jar_1796442174367.jpg'],
       rating: 4.9,
       reviewCount: 146,
       stock: 20,
@@ -2935,8 +2935,8 @@
       subcategory: 'Face Wash',
       price: 699,
       originalPrice: 849,
-      image: '/src/assets/images/skincare_cleanser_pump_1796442172779.jpg',
-      gallery: ['/src/assets/images/skincare_cleanser_pump_1796442172779.jpg', '/src/assets/images/skincare_moisturizer_jar_1796442174367.jpg'],
+      image: 'src/assets/images/skincare_cleanser_pump_1796442172779.jpg',
+      gallery: ['src/assets/images/skincare_cleanser_pump_1796442172779.jpg', 'src/assets/images/skincare_moisturizer_jar_1796442174367.jpg'],
       rating: 4.8,
       reviewCount: 132,
       stock: 40,
@@ -2961,8 +2961,8 @@
       subcategory: 'Moisturizer',
       price: 1349,
       originalPrice: 1649,
-      image: '/src/assets/images/skincare_moisturizer_jar_1796442174367.jpg',
-      gallery: ['/src/assets/images/skincare_moisturizer_jar_1796442174367.jpg', '/src/assets/images/skincare_sunscreen_tube_1796442175580.jpg'],
+      image: 'src/assets/images/skincare_moisturizer_jar_1796442174367.jpg',
+      gallery: ['src/assets/images/skincare_moisturizer_jar_1796442174367.jpg', 'src/assets/images/skincare_sunscreen_tube_1796442175580.jpg'],
       rating: 4.9,
       reviewCount: 97,
       stock: 26,
@@ -2988,8 +2988,8 @@
       subcategory: 'Makeup Kit',
       price: 3899,
       originalPrice: 4999,
-      image: '/src/assets/images/makeup_bridal_kit_1796443489366.jpg',
-      gallery: ['/src/assets/images/makeup_bridal_kit_1796443489366.jpg', '/src/assets/images/makeup_vanity_case_1796443492417.jpg'],
+      image: 'src/assets/images/makeup_bridal_kit_1796443489366.jpg',
+      gallery: ['src/assets/images/makeup_bridal_kit_1796443489366.jpg', 'src/assets/images/makeup_vanity_case_1796443492417.jpg'],
       rating: 4.9,
       reviewCount: 164,
       stock: 18,
@@ -3014,8 +3014,8 @@
       subcategory: 'BB & CC Cream',
       price: 1699,
       originalPrice: 2199,
-      image: '/src/assets/images/makeup_bb_cc_primer_1796443490570.jpg',
-      gallery: ['/src/assets/images/makeup_bb_cc_primer_1796443490570.jpg', '/src/assets/images/women_face_makeup_1796414833473.jpg'],
+      image: 'src/assets/images/makeup_bb_cc_primer_1796443490570.jpg',
+      gallery: ['src/assets/images/makeup_bb_cc_primer_1796443490570.jpg', 'src/assets/images/women_face_makeup_1796414833473.jpg'],
       rating: 4.9,
       reviewCount: 118,
       stock: 32,
@@ -3040,8 +3040,8 @@
       subcategory: 'Setting Spray',
       price: 1549,
       originalPrice: 1949,
-      image: '/src/assets/images/makeup_fixer_spray_1796443489889.jpg',
-      gallery: ['/src/assets/images/makeup_fixer_spray_1796443489889.jpg', '/src/assets/images/makeup_blush_compact_1796442178828.jpg'],
+      image: 'src/assets/images/makeup_fixer_spray_1796443489889.jpg',
+      gallery: ['src/assets/images/makeup_fixer_spray_1796443489889.jpg', 'src/assets/images/makeup_blush_compact_1796442178828.jpg'],
       rating: 4.8,
       reviewCount: 142,
       stock: 29,
@@ -3066,8 +3066,8 @@
       subcategory: 'Liquid Lipstick',
       price: 1499,
       originalPrice: 1999,
-      image: '/src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg',
-      gallery: ['/src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg', '/src/assets/images/makeup_lipstick_photo_1796184487870.jpg'],
+      image: 'src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg',
+      gallery: ['src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg', 'src/assets/images/makeup_lipstick_photo_1796184487870.jpg'],
       rating: 4.9,
       reviewCount: 189,
       stock: 36,
@@ -3092,8 +3092,8 @@
       subcategory: 'Makeup Organizer',
       price: 1899,
       originalPrice: 2499,
-      image: '/src/assets/images/makeup_vanity_case_1796443492417.jpg',
-      gallery: ['/src/assets/images/makeup_vanity_case_1796443492417.jpg', '/src/assets/images/women_beauty_tools_1796414837847.jpg'],
+      image: 'src/assets/images/makeup_vanity_case_1796443492417.jpg',
+      gallery: ['src/assets/images/makeup_vanity_case_1796443492417.jpg', 'src/assets/images/women_beauty_tools_1796414837847.jpg'],
       rating: 4.9,
       reviewCount: 105,
       stock: 22,
@@ -3118,8 +3118,8 @@
       subcategory: 'False Eyelashes',
       price: 1299,
       originalPrice: 1649,
-      image: '/src/assets/images/makeup_lashes_contour_1796443494731.jpg',
-      gallery: ['/src/assets/images/makeup_lashes_contour_1796443494731.jpg', '/src/assets/images/women_eye_makeup_1796414836004.jpg'],
+      image: 'src/assets/images/makeup_lashes_contour_1796443494731.jpg',
+      gallery: ['src/assets/images/makeup_lashes_contour_1796443494731.jpg', 'src/assets/images/women_eye_makeup_1796414836004.jpg'],
       rating: 4.8,
       reviewCount: 131,
       stock: 30,
@@ -3148,8 +3148,8 @@
       colorHex: '#B91C5C',
       price: 2899,
       originalPrice: 3699,
-      image: '/src/assets/images/makeup_heart_giftbox_1796480998163.jpg',
-      gallery: ['/src/assets/images/makeup_heart_giftbox_1796480998163.jpg', '/src/assets/images/makeup_bridal_kit_1796443489366.jpg'],
+      image: 'src/assets/images/makeup_heart_giftbox_1796530069091.jpg',
+      gallery: ['src/assets/images/makeup_heart_giftbox_1796530069091.jpg', 'src/assets/images/makeup_bridal_kit_1796443489366.jpg'],
       rating: 4.9,
       reviewCount: 152,
       stock: 20,
@@ -3177,8 +3177,8 @@
       colorHex: '#D6B87A',
       price: 4299,
       originalPrice: 5499,
-      image: '/src/assets/images/makeup_bridal_kit_1796443489366.jpg',
-      gallery: ['/src/assets/images/makeup_bridal_kit_1796443489366.jpg', '/src/assets/images/makeup_heart_giftbox_1796480998163.jpg'],
+      image: 'src/assets/images/makeup_bridal_kit_1796443489366.jpg',
+      gallery: ['src/assets/images/makeup_bridal_kit_1796443489366.jpg', 'src/assets/images/makeup_heart_giftbox_1796530069091.jpg'],
       rating: 4.9,
       reviewCount: 128,
       stock: 15,
@@ -3206,8 +3206,8 @@
       colorHex: '#DE5D83',
       price: 2299,
       originalPrice: 2999,
-      image: '/src/assets/images/makeup_bridal_kit_1796443489366.jpg',
-      gallery: ['/src/assets/images/makeup_bridal_kit_1796443489366.jpg', '/src/assets/images/makeup_sponges_brushes_1796480997794.jpg'],
+      image: 'src/assets/images/makeup_bridal_kit_1796443489366.jpg',
+      gallery: ['src/assets/images/makeup_bridal_kit_1796443489366.jpg', 'src/assets/images/makeup_sponges_brushes_1796530069509.jpg'],
       rating: 4.8,
       reviewCount: 139,
       stock: 26,
@@ -3235,8 +3235,8 @@
       colorHex: '#C87A56',
       price: 1999,
       originalPrice: 2599,
-      image: '/src/assets/images/makeup_banana_compact_1796480999611.jpg',
-      gallery: ['/src/assets/images/makeup_banana_compact_1796480999611.jpg', '/src/assets/images/makeup_bridal_kit_1796443489366.jpg'],
+      image: 'src/assets/images/makeup_banana_compact_1796530070950.jpg',
+      gallery: ['src/assets/images/makeup_banana_compact_1796530070950.jpg', 'src/assets/images/makeup_bridal_kit_1796443489366.jpg'],
       rating: 4.8,
       reviewCount: 111,
       stock: 28,
@@ -3264,8 +3264,8 @@
       colorHex: '#E49EB0',
       price: 1299,
       originalPrice: 1649,
-      image: '/src/assets/images/women_eye_makeup_1796414836004.jpg',
-      gallery: ['/src/assets/images/women_eye_makeup_1796414836004.jpg', '/src/assets/images/makeup_heart_giftbox_1796480998163.jpg'],
+      image: 'src/assets/images/women_eye_makeup_1796414836004.jpg',
+      gallery: ['src/assets/images/women_eye_makeup_1796414836004.jpg', 'src/assets/images/makeup_heart_giftbox_1796530069091.jpg'],
       rating: 4.9,
       reviewCount: 144,
       stock: 34,
@@ -3293,8 +3293,8 @@
       colorHex: '#8B5A42',
       price: 1349,
       originalPrice: 1699,
-      image: '/src/assets/images/makeup_heart_giftbox_1796480998163.jpg',
-      gallery: ['/src/assets/images/makeup_heart_giftbox_1796480998163.jpg', '/src/assets/images/women_eye_makeup_1796414836004.jpg'],
+      image: 'src/assets/images/makeup_heart_giftbox_1796530069091.jpg',
+      gallery: ['src/assets/images/makeup_heart_giftbox_1796530069091.jpg', 'src/assets/images/women_eye_makeup_1796414836004.jpg'],
       rating: 4.9,
       reviewCount: 119,
       stock: 29,
@@ -3322,8 +3322,8 @@
       colorHex: '#6F2C5E',
       price: 1199,
       originalPrice: 1499,
-      image: '/src/assets/images/women_eye_makeup_1796414836004.jpg',
-      gallery: ['/src/assets/images/women_eye_makeup_1796414836004.jpg', '/src/assets/images/makeup_lashes_contour_1796443494731.jpg'],
+      image: 'src/assets/images/women_eye_makeup_1796414836004.jpg',
+      gallery: ['src/assets/images/women_eye_makeup_1796414836004.jpg', 'src/assets/images/makeup_lashes_contour_1796443494731.jpg'],
       rating: 4.8,
       reviewCount: 93,
       stock: 25,
@@ -3351,8 +3351,8 @@
       colorHex: '#7A1C33',
       price: 1149,
       originalPrice: 1499,
-      image: '/src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg',
-      gallery: ['/src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg', '/src/assets/images/makeup_lipstick_photo_1796184487870.jpg'],
+      image: 'src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg',
+      gallery: ['src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg', 'src/assets/images/makeup_lipstick_photo_1796184487870.jpg'],
       rating: 4.9,
       reviewCount: 158,
       stock: 38,
@@ -3380,8 +3380,8 @@
       colorHex: '#C62828',
       price: 1149,
       originalPrice: 1499,
-      image: '/src/assets/images/makeup_lipstick_photo_1796184487870.jpg',
-      gallery: ['/src/assets/images/makeup_lipstick_photo_1796184487870.jpg', '/src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg'],
+      image: 'src/assets/images/makeup_lipstick_photo_1796184487870.jpg',
+      gallery: ['src/assets/images/makeup_lipstick_photo_1796184487870.jpg', 'src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg'],
       rating: 4.9,
       reviewCount: 141,
       stock: 35,
@@ -3409,8 +3409,8 @@
       colorHex: '#B07D84',
       price: 899,
       originalPrice: 1199,
-      image: '/src/assets/images/women_lip_products_1796414835234.jpg',
-      gallery: ['/src/assets/images/women_lip_products_1796414835234.jpg', '/src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg'],
+      image: 'src/assets/images/women_lip_products_1796414835234.jpg',
+      gallery: ['src/assets/images/women_lip_products_1796414835234.jpg', 'src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg'],
       rating: 4.8,
       reviewCount: 122,
       stock: 44,
@@ -3438,8 +3438,8 @@
       colorHex: '#D59560',
       price: 649,
       originalPrice: 849,
-      image: '/src/assets/images/makeup_bb_cc_primer_1796443490570.jpg',
-      gallery: ['/src/assets/images/makeup_bb_cc_primer_1796443490570.jpg', '/src/assets/images/women_face_makeup_1796414833473.jpg'],
+      image: 'src/assets/images/makeup_bb_cc_primer_1796443490570.jpg',
+      gallery: ['src/assets/images/makeup_bb_cc_primer_1796443490570.jpg', 'src/assets/images/women_face_makeup_1796414833473.jpg'],
       rating: 4.8,
       reviewCount: 134,
       stock: 42,
@@ -3467,8 +3467,8 @@
       colorHex: '#B8255F',
       price: 749,
       originalPrice: 949,
-      image: '/src/assets/images/makeup_bb_cc_primer_1796443490570.jpg',
-      gallery: ['/src/assets/images/makeup_bb_cc_primer_1796443490570.jpg', '/src/assets/images/makeup_blush_compact_1796442178828.jpg'],
+      image: 'src/assets/images/makeup_bb_cc_primer_1796443490570.jpg',
+      gallery: ['src/assets/images/makeup_bb_cc_primer_1796443490570.jpg', 'src/assets/images/makeup_blush_compact_1796442178828.jpg'],
       rating: 4.9,
       reviewCount: 117,
       stock: 36,
@@ -3496,8 +3496,8 @@
       colorHex: '#2D3238',
       price: 699,
       originalPrice: 899,
-      image: '/src/assets/images/makeup_banana_compact_1796480999611.jpg',
-      gallery: ['/src/assets/images/makeup_banana_compact_1796480999611.jpg', '/src/assets/images/makeup_bb_cc_primer_1796443490570.jpg'],
+      image: 'src/assets/images/makeup_banana_compact_1796530070950.jpg',
+      gallery: ['src/assets/images/makeup_banana_compact_1796530070950.jpg', 'src/assets/images/makeup_bb_cc_primer_1796443490570.jpg'],
       rating: 4.8,
       reviewCount: 109,
       stock: 39,
@@ -3525,8 +3525,8 @@
       colorHex: '#E9D6DC',
       price: 799,
       originalPrice: 999,
-      image: '/src/assets/images/makeup_fixer_spray_1796443489889.jpg',
-      gallery: ['/src/assets/images/makeup_fixer_spray_1796443489889.jpg', '/src/assets/images/makeup_bb_cc_primer_1796443490570.jpg'],
+      image: 'src/assets/images/makeup_fixer_spray_1796443489889.jpg',
+      gallery: ['src/assets/images/makeup_fixer_spray_1796443489889.jpg', 'src/assets/images/makeup_bb_cc_primer_1796443490570.jpg'],
       rating: 4.9,
       reviewCount: 126,
       stock: 33,
@@ -3554,8 +3554,8 @@
       colorHex: '#ECE3D6',
       price: 749,
       originalPrice: 949,
-      image: '/src/assets/images/makeup_bb_cc_primer_1796443490570.jpg',
-      gallery: ['/src/assets/images/makeup_bb_cc_primer_1796443490570.jpg', '/src/assets/images/makeup_banana_compact_1796480999611.jpg'],
+      image: 'src/assets/images/makeup_bb_cc_primer_1796443490570.jpg',
+      gallery: ['src/assets/images/makeup_bb_cc_primer_1796443490570.jpg', 'src/assets/images/makeup_banana_compact_1796530070950.jpg'],
       rating: 4.8,
       reviewCount: 102,
       stock: 37,
@@ -3583,8 +3583,8 @@
       colorHex: '#1E2329',
       price: 699,
       originalPrice: 899,
-      image: '/src/assets/images/makeup_banana_compact_1796480999611.jpg',
-      gallery: ['/src/assets/images/makeup_banana_compact_1796480999611.jpg', '/src/assets/images/makeup_fixer_spray_1796443489889.jpg'],
+      image: 'src/assets/images/makeup_banana_compact_1796530070950.jpg',
+      gallery: ['src/assets/images/makeup_banana_compact_1796530070950.jpg', 'src/assets/images/makeup_fixer_spray_1796443489889.jpg'],
       rating: 4.9,
       reviewCount: 168,
       stock: 45,
@@ -3612,8 +3612,8 @@
       colorHex: '#E78AA5',
       price: 749,
       originalPrice: 949,
-      image: '/src/assets/images/makeup_fixer_spray_1796443489889.jpg',
-      gallery: ['/src/assets/images/makeup_fixer_spray_1796443489889.jpg', '/src/assets/images/makeup_bridal_kit_1796443489366.jpg'],
+      image: 'src/assets/images/makeup_fixer_spray_1796443489889.jpg',
+      gallery: ['src/assets/images/makeup_fixer_spray_1796443489889.jpg', 'src/assets/images/makeup_bridal_kit_1796443489366.jpg'],
       rating: 4.8,
       reviewCount: 114,
       stock: 38,
@@ -3641,8 +3641,8 @@
       colorHex: '#E2BE92',
       price: 699,
       originalPrice: 899,
-      image: '/src/assets/images/makeup_banana_compact_1796480999611.jpg',
-      gallery: ['/src/assets/images/makeup_banana_compact_1796480999611.jpg', '/src/assets/images/makeup_blush_compact_1796442178828.jpg'],
+      image: 'src/assets/images/makeup_banana_compact_1796530070950.jpg',
+      gallery: ['src/assets/images/makeup_banana_compact_1796530070950.jpg', 'src/assets/images/makeup_blush_compact_1796442178828.jpg'],
       rating: 4.8,
       reviewCount: 132,
       stock: 40,
@@ -3670,8 +3670,8 @@
       colorHex: '#F0D388',
       price: 799,
       originalPrice: 999,
-      image: '/src/assets/images/makeup_banana_compact_1796480999611.jpg',
-      gallery: ['/src/assets/images/makeup_banana_compact_1796480999611.jpg', '/src/assets/images/makeup_fixer_spray_1796443489889.jpg'],
+      image: 'src/assets/images/makeup_banana_compact_1796530070950.jpg',
+      gallery: ['src/assets/images/makeup_banana_compact_1796530070950.jpg', 'src/assets/images/makeup_fixer_spray_1796443489889.jpg'],
       rating: 4.9,
       reviewCount: 147,
       stock: 35,
@@ -3699,8 +3699,8 @@
       colorHex: '#E91E63',
       price: 349,
       originalPrice: 449,
-      image: '/src/assets/images/makeup_sponges_brushes_1796480997794.jpg',
-      gallery: ['/src/assets/images/makeup_sponges_brushes_1796480997794.jpg', '/src/assets/images/women_beauty_tools_1796414837847.jpg'],
+      image: 'src/assets/images/makeup_sponges_brushes_1796530069509.jpg',
+      gallery: ['src/assets/images/makeup_sponges_brushes_1796530069509.jpg', 'src/assets/images/women_beauty_tools_1796414837847.jpg'],
       rating: 4.9,
       reviewCount: 175,
       stock: 60,
@@ -3728,8 +3728,8 @@
       colorHex: '#3B82C4',
       price: 349,
       originalPrice: 449,
-      image: '/src/assets/images/makeup_sponges_brushes_1796480997794.jpg',
-      gallery: ['/src/assets/images/makeup_sponges_brushes_1796480997794.jpg', '/src/assets/images/makeup_heart_giftbox_1796480998163.jpg'],
+      image: 'src/assets/images/makeup_sponges_brushes_1796530069509.jpg',
+      gallery: ['src/assets/images/makeup_sponges_brushes_1796530069509.jpg', 'src/assets/images/makeup_heart_giftbox_1796530069091.jpg'],
       rating: 4.8,
       reviewCount: 112,
       stock: 54,
@@ -3757,8 +3757,8 @@
       colorHex: '#EBB19A',
       price: 349,
       originalPrice: 449,
-      image: '/src/assets/images/makeup_sponges_brushes_1796480997794.jpg',
-      gallery: ['/src/assets/images/makeup_sponges_brushes_1796480997794.jpg', '/src/assets/images/makeup_bridal_kit_1796443489366.jpg'],
+      image: 'src/assets/images/makeup_sponges_brushes_1796530069509.jpg',
+      gallery: ['src/assets/images/makeup_sponges_brushes_1796530069509.jpg', 'src/assets/images/makeup_bridal_kit_1796443489366.jpg'],
       rating: 4.9,
       reviewCount: 129,
       stock: 58,
@@ -3786,8 +3786,8 @@
       colorHex: '#F2B5C4',
       price: 899,
       originalPrice: 1199,
-      image: '/src/assets/images/makeup_sponges_brushes_1796480997794.jpg',
-      gallery: ['/src/assets/images/makeup_sponges_brushes_1796480997794.jpg', '/src/assets/images/women_beauty_tools_1796414837847.jpg'],
+      image: 'src/assets/images/makeup_sponges_brushes_1796530069509.jpg',
+      gallery: ['src/assets/images/makeup_sponges_brushes_1796530069509.jpg', 'src/assets/images/women_beauty_tools_1796414837847.jpg'],
       rating: 4.9,
       reviewCount: 141,
       stock: 36,
@@ -3815,8 +3815,8 @@
       colorHex: '#C89B7B',
       price: 999,
       originalPrice: 1299,
-      image: '/src/assets/images/women_beauty_tools_1796414837847.jpg',
-      gallery: ['/src/assets/images/women_beauty_tools_1796414837847.jpg', '/src/assets/images/makeup_sponges_brushes_1796480997794.jpg'],
+      image: 'src/assets/images/women_beauty_tools_1796414837847.jpg',
+      gallery: ['src/assets/images/women_beauty_tools_1796414837847.jpg', 'src/assets/images/makeup_sponges_brushes_1796530069509.jpg'],
       rating: 4.9,
       reviewCount: 118,
       stock: 31,
@@ -3844,8 +3844,8 @@
       colorHex: '#E83E8C',
       price: 2499,
       originalPrice: 3199,
-      image: '/src/assets/images/makeup_polka_vanity_1796481000549.jpg',
-      gallery: ['/src/assets/images/makeup_polka_vanity_1796481000549.jpg', '/src/assets/images/makeup_vanity_case_1796443492417.jpg'],
+      image: 'src/assets/images/makeup_polka_vanity_1796530072011.jpg',
+      gallery: ['src/assets/images/makeup_polka_vanity_1796530072011.jpg', 'src/assets/images/makeup_vanity_case_1796443492417.jpg'],
       rating: 4.9,
       reviewCount: 136,
       stock: 19,
@@ -3873,8 +3873,8 @@
       colorHex: '#8E1B3A',
       price: 549,
       originalPrice: 699,
-      image: '/src/assets/images/makeup_sponges_brushes_1796480997794.jpg',
-      gallery: ['/src/assets/images/makeup_sponges_brushes_1796480997794.jpg', '/src/assets/images/women_nail_care_1796414836287.jpg'],
+      image: 'src/assets/images/makeup_sponges_brushes_1796530069509.jpg',
+      gallery: ['src/assets/images/makeup_sponges_brushes_1796530069509.jpg', 'src/assets/images/women_nail_care_1796414836287.jpg'],
       rating: 4.8,
       reviewCount: 98,
       stock: 46,
@@ -3902,8 +3902,8 @@
       colorHex: '#ECEAE2',
       price: 2399,
       originalPrice: 2999,
-      image: '/src/assets/images/skincare_white_4piece_1796481000936.jpg',
-      gallery: ['/src/assets/images/skincare_white_4piece_1796481000936.jpg', '/src/assets/images/skincare_korean_set_1796442175234.jpg'],
+      image: 'src/assets/images/skincare_white_4piece_1796530072036.jpg',
+      gallery: ['src/assets/images/skincare_white_4piece_1796530072036.jpg', 'src/assets/images/skincare_korean_set_1796442175234.jpg'],
       rating: 4.9,
       reviewCount: 154,
       stock: 24,
@@ -3931,8 +3931,8 @@
       colorHex: '#89A8E0',
       price: 1249,
       originalPrice: 1549,
-      image: '/src/assets/images/skincare_pastel_serums_1796481003991.jpg',
-      gallery: ['/src/assets/images/skincare_pastel_serums_1796481003991.jpg', '/src/assets/images/skincare_white_4piece_1796481000936.jpg'],
+      image: 'src/assets/images/skincare_pastel_serums_1796530075091.jpg',
+      gallery: ['src/assets/images/skincare_pastel_serums_1796530075091.jpg', 'src/assets/images/skincare_white_4piece_1796530072036.jpg'],
       rating: 4.9,
       reviewCount: 141,
       stock: 34,
@@ -3960,8 +3960,8 @@
       colorHex: '#E59A38',
       price: 1199,
       originalPrice: 1499,
-      image: '/src/assets/images/skincare_pastel_serums_1796481003991.jpg',
-      gallery: ['/src/assets/images/skincare_pastel_serums_1796481003991.jpg', '/src/assets/images/skincare_serum_photo_1796184487761.jpg'],
+      image: 'src/assets/images/skincare_pastel_serums_1796530075091.jpg',
+      gallery: ['src/assets/images/skincare_pastel_serums_1796530075091.jpg', 'src/assets/images/skincare_serum_photo_1796184487761.jpg'],
       rating: 4.8,
       reviewCount: 127,
       stock: 32,
@@ -3989,8 +3989,8 @@
       colorHex: '#B8A1D9',
       price: 1299,
       originalPrice: 1599,
-      image: '/src/assets/images/skincare_serum_photo_1796184487761.jpg',
-      gallery: ['/src/assets/images/skincare_serum_photo_1796184487761.jpg', '/src/assets/images/skincare_pastel_serums_1796481003991.jpg'],
+      image: 'src/assets/images/skincare_serum_photo_1796184487761.jpg',
+      gallery: ['src/assets/images/skincare_serum_photo_1796184487761.jpg', 'src/assets/images/skincare_pastel_serums_1796530075091.jpg'],
       rating: 4.9,
       reviewCount: 108,
       stock: 29,
@@ -4018,8 +4018,8 @@
       colorHex: '#7BAE8F',
       price: 649,
       originalPrice: 799,
-      image: '/src/assets/images/skincare_pastel_serums_1796481003991.jpg',
-      gallery: ['/src/assets/images/skincare_pastel_serums_1796481003991.jpg', '/src/assets/images/skincare_cleanser_pump_1796442172779.jpg'],
+      image: 'src/assets/images/skincare_pastel_serums_1796530075091.jpg',
+      gallery: ['src/assets/images/skincare_pastel_serums_1796530075091.jpg', 'src/assets/images/skincare_cleanser_pump_1796442172779.jpg'],
       rating: 4.8,
       reviewCount: 119,
       stock: 46,
@@ -4047,8 +4047,8 @@
       colorHex: '#4B3227',
       price: 1499,
       originalPrice: 1849,
-      image: '/src/assets/images/skincare_pastel_serums_1796481003991.jpg',
-      gallery: ['/src/assets/images/skincare_pastel_serums_1796481003991.jpg', '/src/assets/images/skincare_moisturizer_jar_1796442174367.jpg'],
+      image: 'src/assets/images/skincare_pastel_serums_1796530075091.jpg',
+      gallery: ['src/assets/images/skincare_pastel_serums_1796530075091.jpg', 'src/assets/images/skincare_moisturizer_jar_1796442174367.jpg'],
       rating: 4.9,
       reviewCount: 133,
       stock: 25,
@@ -4359,37 +4359,37 @@
     }
   ];
 
-  var BRAND_LOGO_URL = '/src/assets/images/nayzora_brand_logo_1796184485242.jpg';
+  var BRAND_LOGO_URL = 'src/assets/images/nayzora_brand_logo_1796184485242.jpg';
   var STUDIO_PHOTOS = {
-    cleanser: '/src/assets/images/skincare_cleanser_pump_1796442172779.jpg',
-    serum: '/src/assets/images/skincare_serum_photo_1796184487761.jpg',
-    moisturizer: '/src/assets/images/skincare_moisturizer_jar_1796442174367.jpg',
-    sunscreen: '/src/assets/images/skincare_sunscreen_tube_1796442175580.jpg',
-    koreanSet: '/src/assets/images/skincare_korean_set_1796442175234.jpg',
-    faceMakeup: '/src/assets/images/women_face_makeup_1796414833473.jpg',
-    blushCompact: '/src/assets/images/makeup_blush_compact_1796442178828.jpg',
-    lipstick: '/src/assets/images/makeup_lipstick_photo_1796184487870.jpg',
-    lipGloss: '/src/assets/images/women_lip_products_1796414835234.jpg',
-    eyeMakeup: '/src/assets/images/women_eye_makeup_1796414836004.jpg',
-    bridalKit: '/src/assets/images/makeup_bridal_kit_1796443489366.jpg',
-    bbCcPrimer: '/src/assets/images/makeup_bb_cc_primer_1796443490570.jpg',
-    fixerSpray: '/src/assets/images/makeup_fixer_spray_1796443489889.jpg',
-    liquidLipsticks: '/src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg',
-    vanityCase: '/src/assets/images/makeup_vanity_case_1796443492417.jpg',
-    lashesContour: '/src/assets/images/makeup_lashes_contour_1796443494731.jpg',
-    heartGiftBox: '/src/assets/images/makeup_heart_giftbox_1796480998163.jpg',
-    spongesBrushes: '/src/assets/images/makeup_sponges_brushes_1796480997794.jpg',
-    bananaCompact: '/src/assets/images/makeup_banana_compact_1796480999611.jpg',
-    polkaVanity: '/src/assets/images/makeup_polka_vanity_1796481000549.jpg',
-    white4PieceSkincare: '/src/assets/images/skincare_white_4piece_1796481000936.jpg',
-    pastelSerums: '/src/assets/images/skincare_pastel_serums_1796481003991.jpg',
-    shampoo: '/src/assets/images/haircare_shampoo_set_1796442177064.jpg',
-    hairElixir: '/src/assets/images/haircare_elixir_photo_1796184489600.jpg',
-    bodyButter: '/src/assets/images/bath_body_butter_photo_1796184491091.jpg',
-    nailCare: '/src/assets/images/women_nail_care_1796414836287.jpg',
-    fragrance: '/src/assets/images/fragrance_parfum_photo_1796184492773.jpg',
-    tools: '/src/assets/images/women_beauty_tools_1796414837847.jpg',
-    giftSet: '/src/assets/images/women_luxury_giftset_1796414838756.jpg'
+    cleanser: 'src/assets/images/skincare_cleanser_pump_1796442172779.jpg',
+    serum: 'src/assets/images/skincare_serum_photo_1796184487761.jpg',
+    moisturizer: 'src/assets/images/skincare_moisturizer_jar_1796442174367.jpg',
+    sunscreen: 'src/assets/images/skincare_sunscreen_tube_1796442175580.jpg',
+    koreanSet: 'src/assets/images/skincare_korean_set_1796442175234.jpg',
+    faceMakeup: 'src/assets/images/women_face_makeup_1796414833473.jpg',
+    blushCompact: 'src/assets/images/makeup_blush_compact_1796442178828.jpg',
+    lipstick: 'src/assets/images/makeup_lipstick_photo_1796184487870.jpg',
+    lipGloss: 'src/assets/images/women_lip_products_1796414835234.jpg',
+    eyeMakeup: 'src/assets/images/women_eye_makeup_1796414836004.jpg',
+    bridalKit: 'src/assets/images/makeup_bridal_kit_1796443489366.jpg',
+    bbCcPrimer: 'src/assets/images/makeup_bb_cc_primer_1796443490570.jpg',
+    fixerSpray: 'src/assets/images/makeup_fixer_spray_1796443489889.jpg',
+    liquidLipsticks: 'src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg',
+    vanityCase: 'src/assets/images/makeup_vanity_case_1796443492417.jpg',
+    lashesContour: 'src/assets/images/makeup_lashes_contour_1796443494731.jpg',
+    heartGiftBox: 'src/assets/images/makeup_heart_giftbox_1796530069091.jpg',
+    spongesBrushes: 'src/assets/images/makeup_sponges_brushes_1796530069509.jpg',
+    bananaCompact: 'src/assets/images/makeup_banana_compact_1796530070950.jpg',
+    polkaVanity: 'src/assets/images/makeup_polka_vanity_1796530072011.jpg',
+    white4PieceSkincare: 'src/assets/images/skincare_white_4piece_1796530072036.jpg',
+    pastelSerums: 'src/assets/images/skincare_pastel_serums_1796530075091.jpg',
+    shampoo: 'src/assets/images/haircare_shampoo_set_1796442177064.jpg',
+    hairElixir: 'src/assets/images/haircare_elixir_photo_1796184489600.jpg',
+    bodyButter: 'src/assets/images/bath_body_butter_photo_1796184491091.jpg',
+    nailCare: 'src/assets/images/women_nail_care_1796414836287.jpg',
+    fragrance: 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg',
+    tools: 'src/assets/images/women_beauty_tools_1796414837847.jpg',
+    giftSet: 'src/assets/images/women_luxury_giftset_1796414838756.jpg'
   };
 
   var STUDIO_PHOTO_VALUES = Object.keys(STUDIO_PHOTOS).map(function (k) { return STUDIO_PHOTOS[k]; });
@@ -4560,11 +4560,48 @@
     return [primary, secondary];
   }
 
+  var LEGACY_IMAGE_RENAMES = {
+    'makeup_heart_giftbox_1796480998163.jpg': 'makeup_heart_giftbox_1796530069091.jpg',
+    'makeup_sponges_brushes_1796480997794.jpg': 'makeup_sponges_brushes_1796530069509.jpg',
+    'makeup_banana_compact_1796480999611.jpg': 'makeup_banana_compact_1796530070950.jpg',
+    'makeup_polka_vanity_1796481000549.jpg': 'makeup_polka_vanity_1796530072011.jpg',
+    'skincare_white_4piece_1796481000936.jpg': 'skincare_white_4piece_1796530072036.jpg',
+    'skincare_pastel_serums_1796481003991.jpg': 'skincare_pastel_serums_1796530075091.jpg'
+  };
+
+  function normalizeAssetPath(src) {
+    if (typeof src !== 'string' || !src) return src;
+    if (src.indexOf('data:') === 0 || /^https?:\/\//i.test(src)) return src;
+    var next = src.replace(/^\.?\/src\/assets\//, 'src/assets/');
+    Object.keys(LEGACY_IMAGE_RENAMES).forEach(function (oldName) {
+      if (next.indexOf(oldName) !== -1) {
+        next = next.split(oldName).join(LEGACY_IMAGE_RENAMES[oldName]);
+      }
+    });
+    return next;
+  }
+
   function upgradeProductRecord(p) {
     var changed = false;
     var isCustomUpload = typeof p.image === 'string' && p.image.indexOf('data:') === 0;
     var isWbProduct = typeof p.id === 'string' && p.id.indexOf('WB-') === 0;
     var isExplicitCurated = typeof p.id === 'string' && p.id.indexOf('NZP-6') === 0;
+
+    if (typeof p.image === 'string' && !isCustomUpload) {
+      var normalizedImg = normalizeAssetPath(p.image);
+      if (normalizedImg !== p.image) {
+        p.image = normalizedImg;
+        changed = true;
+      }
+    }
+    if (Array.isArray(p.gallery) && p.gallery.length > 0) {
+      p.gallery = p.gallery.map(function (src) {
+        var norm = normalizeAssetPath(src);
+        if (norm !== src) changed = true;
+        return norm;
+      });
+    }
+
     var idealPhoto = getOriginalPhotoForProduct(p);
 
     if (!isCustomUpload && !isWbProduct && !isExplicitCurated) {
@@ -4640,9 +4677,15 @@
     } else {
       var catChanged = false;
       storedCategories.forEach(function (c) {
-        if (isLegacySvgPath(c.image)) {
+        if (isLegacySvgPath(c.image) || !c.image) {
           c.image = getOriginalPhotoForCategory(c.name);
           catChanged = true;
+        } else {
+          var normCatImg = normalizeAssetPath(c.image);
+          if (normCatImg !== c.image) {
+            c.image = normCatImg;
+            catChanged = true;
+          }
         }
       });
       if (catChanged) saveData(KEYS.CATEGORIES, storedCategories);
@@ -4701,10 +4744,16 @@
     function upgradeOrderItems(ord) {
       var changed = false;
       (ord.items || []).forEach(function (it) {
-        if (isLegacySvgPath(it.image)) {
+        if (isLegacySvgPath(it.image) || !it.image) {
           var match = prodCatalog.find(function (p) { return p.id === it.productId; });
           it.image = match ? match.image : ORIGINAL_PHOTOS['Skincare'];
           changed = true;
+        } else {
+          var normItemImg = normalizeAssetPath(it.image);
+          if (normItemImg !== it.image) {
+            it.image = normItemImg;
+            changed = true;
+          }
         }
       });
       return changed;
@@ -4732,9 +4781,15 @@
     var storedContent = getData(KEYS.CONTENT);
     if (!storedContent) {
       saveData(KEYS.CONTENT, DEFAULT_CONTENT);
-    } else if (isLegacySvgPath(storedContent.heroImage)) {
+    } else if (isLegacySvgPath(storedContent.heroImage) || !storedContent.heroImage) {
       storedContent.heroImage = DEFAULT_CONTENT.heroImage;
       saveData(KEYS.CONTENT, storedContent);
+    } else {
+      var normHero = normalizeAssetPath(storedContent.heroImage);
+      if (normHero !== storedContent.heroImage) {
+        storedContent.heroImage = normHero;
+        saveData(KEYS.CONTENT, storedContent);
+      }
     }
 
     var storedSettings = getData(KEYS.SETTINGS);
@@ -4743,6 +4798,12 @@
     } else if (isLegacySvgPath(storedSettings.logo) || !storedSettings.logo) {
       storedSettings.logo = BRAND_LOGO_URL;
       saveData(KEYS.SETTINGS, storedSettings);
+    } else {
+      var normLogo = normalizeAssetPath(storedSettings.logo);
+      if (normLogo !== storedSettings.logo) {
+        storedSettings.logo = normLogo;
+        saveData(KEYS.SETTINGS, storedSettings);
+      }
     }
 
     if (!getData(KEYS.CART)) saveData(KEYS.CART, []);

@@ -6,7 +6,7 @@ export default defineConfig(() => {
   const rootDir = process.cwd();
 
   return {
-    base: '/NAYZORA-BEAUTY/',
+    base: './',
 
     plugins: [
       {

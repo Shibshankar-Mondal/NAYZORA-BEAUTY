@@ -111,7 +111,7 @@
     if (sidebarMount) {
       sidebarMount.innerHTML =
         '<div class="admin-brand" style="display:flex;align-items:center;gap:12px">' +
-          '<img src="' + esc(settings.logo || '/src/assets/images/nayzora_brand_logo_1796184485242.jpg') + '" alt="NAYZORA Logo" referrerpolicy="no-referrer" style="width:42px;height:42px;border-radius:8px;object-fit:cover;border:1px solid rgba(196,154,90,0.45);flex-shrink:0">' +
+          '<img src="' + esc(settings.logo || 'src/assets/images/nayzora_brand_logo_1796184485242.jpg') + '" alt="NAYZORA Logo" referrerpolicy="no-referrer" style="width:42px;height:42px;border-radius:8px;object-fit:cover;border:1px solid rgba(196,154,90,0.45);flex-shrink:0">' +
           '<div>' +
             '<a href="admin-dashboard.html">' + esc(settings.brandName || 'NAYZORA BEAUTY') + '</a>' +
             '<span>Admin Atelier</span>' +
