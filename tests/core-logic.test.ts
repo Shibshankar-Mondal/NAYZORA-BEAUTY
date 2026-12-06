@@ -299,3 +299,38 @@ test('lookupOrderByIdAndEmail validates inputs and securely matches Order ID + E
   assert.equal(found.currentStageIndex, 2);
   assert.equal(found.stages.length, 7);
 });
+
+test('getDeliveryProcessGuide returns shipping tier, deterministic 3-5 day ETA window, and 5-step delivery roadmap', () => {
+  const nowIso = '2026-12-05T10:00:00.000Z';
+  const settings = { shippingCharge: 50, freeShippingThreshold: 999 };
+
+  const paidGuide = Logic.getDeliveryProcessGuide(749, settings, nowIso);
+  assert.equal(paidGuide.isFreeShipping, false);
+  assert.equal(paidGuide.shippingCost, 50);
+  assert.equal(paidGuide.remainingForFree, 251);
+  assert.equal(paidGuide.estimatedWindowLabel, '3–5 business days');
+  assert.equal(paidGuide.estimatedStartIso, '2026-12-08T10:00:00.000Z');
+  assert.equal(paidGuide.estimatedEndIso, '2026-12-10T10:00:00.000Z');
+  assert.equal(paidGuide.steps.length, 5);
+  assert.equal(paidGuide.steps[0].step, '01');
+  assert.equal(paidGuide.steps[4].step, '05');
+
+  const freeGuide = Logic.getDeliveryProcessGuide(1450, settings, nowIso);
+  assert.equal(freeGuide.isFreeShipping, true);
+  assert.equal(freeGuide.shippingCost, 0);
+  assert.equal(freeGuide.remainingForFree, 0);
+  assert.ok(freeGuide.shippingTierLabel.includes('Complimentary'));
+});
+
+test('calculateCartTotals preserves product category and distinct color edition metadata', () => {
+  const coloredCatalog = [
+    { id: 'C1', name: 'Matte Lip Kit', brand: 'NAYZORA Color', category: 'Makeup', size: '3 pcs', colorName: 'Rose Berry', colorHex: '#DE5D83', price: 1199, stock: 12, image: 'src/assets/images/lip.jpg' }
+  ];
+  const totals = Logic.calculateCartTotals([{ productId: 'C1', quantity: 2 }], coloredCatalog, null, { shippingCharge: 50, freeShippingThreshold: 999 });
+  assert.equal(totals.items.length, 1);
+  assert.equal(totals.items[0].category, 'Makeup');
+  assert.equal(totals.items[0].colorName, 'Rose Berry');
+  assert.equal(totals.items[0].colorHex, '#DE5D83');
+  assert.equal(totals.items[0].lineTotal, 2398);
+});
+

@@ -166,7 +166,10 @@
         productId: prod.id,
         name: prod.name,
         brand: prod.brand,
+        category: prod.category || '',
         size: prod.size || 'Standard',
+        colorName: prod.colorName || '',
+        colorHex: prod.colorHex || '',
         image: prod.image,
         price: price,
         stock: Number(prod.stock) || 0,
@@ -734,6 +737,77 @@
     };
   }
 
+  function getDeliveryProcessGuide(subtotal, settings, nowIso) {
+    var sub = roundMoney(Math.max(0, Number(subtotal) || 0));
+    var charge = settings && settings.shippingCharge !== undefined ? Number(settings.shippingCharge) : 50;
+    var threshold = settings && settings.freeShippingThreshold !== undefined ? Number(settings.freeShippingThreshold) : 999;
+    var shippingCost = sub > 0 ? calculateShipping(sub, settings) : charge;
+    var isFreeShipping = sub > threshold;
+    var remainingForFree = isFreeShipping ? 0 : roundMoney(Math.max(0, threshold - sub + 1));
+
+    var baseMs = nowIso ? new Date(nowIso).getTime() : Date.now();
+    if (isNaN(baseMs)) baseMs = Date.now();
+    var dayMs = 24 * 3600 * 1000;
+    var minDays = 3;
+    var maxDays = 5;
+    var estimatedStartIso = new Date(baseMs + minDays * dayMs).toISOString();
+    var estimatedEndIso = new Date(baseMs + maxDays * dayMs).toISOString();
+
+    return {
+      shippingCost: shippingCost,
+      freeShippingThreshold: threshold,
+      isFreeShipping: isFreeShipping,
+      remainingForFree: remainingForFree,
+      shippingTierLabel: isFreeShipping
+        ? 'Complimentary Express Atelier Delivery'
+        : 'Standard Tracked Courier (' + formatCurrency(charge) + ' — Free above ' + formatCurrency(threshold) + ')',
+      estimatedStartIso: estimatedStartIso,
+      estimatedEndIso: estimatedEndIso,
+      estimatedWindowLabel: '3–5 business days',
+      dispatchOrigin: 'Mumbai Botanical Atelier',
+      packagingNote: 'Every beauty item is freshly inspected, wrapped in cushioned temperature-safe eco-luxury packaging, and tamper-sealed.',
+      paymentOptionsSummary: 'Cash on Delivery (Cash or UPI at doorstep), UPI Demo, and Card Demo accepted.',
+      trackingNote: 'Track every stage live anytime using your Order ID and checkout email on the My Orders page.',
+      steps: [
+        {
+          step: '01',
+          stage: 'Confirmed',
+          title: 'Order Confirmation',
+          timing: 'Instant',
+          description: 'Receive your unique Order ID (NZ-ORD-XXXX) and digital order summary immediately upon checkout.'
+        },
+        {
+          step: '02',
+          stage: 'Processing',
+          title: 'Atelier Packing & Quality Check',
+          timing: 'Within 24 hrs',
+          description: 'Each item is verified for freshness, cushioned in protective botanical-luxury wrapping, and tamper-sealed.'
+        },
+        {
+          step: '03',
+          stage: 'Shipped',
+          title: 'Courier Dispatch',
+          timing: 'Day 1–2',
+          description: 'Handed over from our Mumbai Atelier to our tracked courier partner with live status updates.'
+        },
+        {
+          step: '04',
+          stage: 'Reached CPD Center',
+          title: 'CPD Regional Hub Scan',
+          timing: 'Day 2–3',
+          description: 'Parcel arrives at your Central Processing & Distribution (CPD) hub and is sorted for city dispatch.'
+        },
+        {
+          step: '05',
+          stage: 'Delivered',
+          title: 'Out for Delivery & Doorstep Handover',
+          timing: 'Day 3–5',
+          description: 'Our local delivery specialist calls before arrival for doorstep handover (COD cash/UPI or prepaid).'
+        }
+      ]
+    };
+  }
+
   return {
     LOW_STOCK_THRESHOLD: LOW_STOCK_THRESHOLD,
     QUALITY_GRADES: QUALITY_GRADES,
@@ -753,6 +827,7 @@
     buildOrderStatusHistory: buildOrderStatusHistory,
     estimateOrderDelivery: estimateOrderDelivery,
     lookupOrderByIdAndEmail: lookupOrderByIdAndEmail,
+    getDeliveryProcessGuide: getDeliveryProcessGuide,
     createQuickViewStore: createQuickViewStore,
     ensureDistinctProductColors: ensureDistinctProductColors,
     validateEmail: validateEmail,
