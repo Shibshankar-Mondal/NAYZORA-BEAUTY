@@ -737,6 +737,46 @@
     };
   }
 
+  function parseIngredientList(ingredients) {
+    if (Array.isArray(ingredients)) {
+      return ingredients
+        .map(function (item) { return String(item || '').trim(); })
+        .filter(function (item) { return item.length > 0; });
+    }
+    var raw = String(ingredients || '').trim();
+    if (!raw) return [];
+
+    // Split on commas or semicolons outside parentheses so notes like "Vitamin C (10%)" stay intact
+    var parts = [];
+    var current = '';
+    var depth = 0;
+    for (var i = 0; i < raw.length; i++) {
+      var ch = raw.charAt(i);
+      if (ch === '(') depth++;
+      else if (ch === ')' && depth > 0) depth--;
+
+      if ((ch === ',' || ch === ';') && depth === 0) {
+        if (current.trim()) parts.push(current.trim());
+        current = '';
+      } else {
+        current += ch;
+      }
+    }
+    if (current.trim()) parts.push(current.trim());
+
+    var seen = {};
+    var unique = [];
+    parts.forEach(function (token) {
+      var cleaned = token.replace(/\.$/, '').trim();
+      var key = cleaned.toLowerCase();
+      if (cleaned && !seen[key]) {
+        seen[key] = true;
+        unique.push(cleaned);
+      }
+    });
+    return unique;
+  }
+
   function getDeliveryProcessGuide(subtotal, settings, nowIso) {
     var sub = roundMoney(Math.max(0, Number(subtotal) || 0));
     var charge = settings && settings.shippingCharge !== undefined ? Number(settings.shippingCharge) : 50;
@@ -827,6 +867,7 @@
     buildOrderStatusHistory: buildOrderStatusHistory,
     estimateOrderDelivery: estimateOrderDelivery,
     lookupOrderByIdAndEmail: lookupOrderByIdAndEmail,
+    parseIngredientList: parseIngredientList,
     getDeliveryProcessGuide: getDeliveryProcessGuide,
     createQuickViewStore: createQuickViewStore,
     ensureDistinctProductColors: ensureDistinctProductColors,

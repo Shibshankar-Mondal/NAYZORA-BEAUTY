@@ -334,3 +334,18 @@ test('calculateCartTotals preserves product category and distinct color edition 
   assert.equal(totals.items[0].lineTotal, 2398);
 });
 
+test('parseIngredientList splits comma/semicolon lists while preserving parenthetical notes and deduplicating', () => {
+  const parsed = Logic.parseIngredientList(
+    'Vitamin C (10%, L-Ascorbic Acid), Hyaluronic Acid, Kashmiri Saffron Extract; Niacinamide (5%), Hyaluronic Acid.'
+  );
+  assert.deepEqual(parsed, [
+    'Vitamin C (10%, L-Ascorbic Acid)',
+    'Hyaluronic Acid',
+    'Kashmiri Saffron Extract',
+    'Niacinamide (5%)'
+  ]);
+  assert.deepEqual(Logic.parseIngredientList(''), []);
+  assert.deepEqual(Logic.parseIngredientList(['Rosehip Oil', ' Squalane ']), ['Rosehip Oil', 'Squalane']);
+});
+
+

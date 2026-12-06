@@ -117,9 +117,6 @@
           '<button type="button" class="product-card-wishlist ' + (inWish ? 'active' : '') + '" data-wishlist-toggle="' + escapeHtml(product.id) + '" aria-label="' + (inWish ? 'Remove ' : 'Add ') + escapeHtml(product.name) + (inWish ? ' from wishlist' : ' to wishlist') + '">' +
             '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.5-9.1C1.1 8.3 2.9 5 6.3 5c2 0 3.5 1.1 4.4 2.4L12 9l1.3-1.6C14.2 6.1 15.7 5 17.7 5c3.4 0 5.2 3.3 3.8 6.4-2 4.5-9.5 9.1-9.5 9.1z"/></svg>' +
           '</button>' +
-          '<div class="product-quick-actions">' +
-            '<button type="button" class="btn btn-outline btn-sm btn-full" style="background:rgba(255,255,255,0.94)" data-quick-view="' + escapeHtml(product.id) + '">Quick View</button>' +
-          '</div>' +
         '</div>' +
         '<div class="product-card-body">' +
           '<div class="product-card-meta">' +
@@ -141,7 +138,7 @@
             '<button type="button" class="btn btn-primary btn-sm" data-add-cart="' + escapeHtml(product.id) + '"' + (outOfStock ? ' disabled' : '') + '>' +
               (outOfStock ? 'Out of Stock' : 'Add to Cart') +
             '</button>' +
-            '<a class="btn btn-outline btn-sm" href="product-details.html?id=' + encodeURIComponent(product.id) + '" aria-label="Details for ' + escapeHtml(product.name) + '">Details</a>' +
+            '<button type="button" class="btn btn-outline btn-sm" data-quick-view="' + escapeHtml(product.id) + '" aria-label="Quick view ' + escapeHtml(product.name) + '">Quick View</button>' +
           '</div>' +
         '</div>' +
       '</article>'
@@ -289,9 +286,13 @@
     var qualityGrade = Logic.getProductQualityGrade ? Logic.getProductQualityGrade(product) : (product.qualityGrade || 'Botanical Reserve');
     var wishlist = Storage.getData(Storage.KEYS.WISHLIST, []);
     var inWish = wishlist.indexOf(product.id) !== -1;
-    var benefits = Array.isArray(product.benefits) ? product.benefits.slice(0, 3) : [];
+    var benefits = Array.isArray(product.benefits) ? product.benefits.slice(0, 4) : [];
     var stockLabel = Logic.getInventoryStatus(isNaN(stockCount) ? 25 : stockCount);
     var stockClass = stockLabel.toLowerCase().replace(/\s+/g, '-');
+    var ingredientItems = Logic.parseIngredientList
+      ? Logic.parseIngredientList(product.ingredients)
+      : (product.ingredients ? String(product.ingredients).split(',').map(function (s) { return s.trim(); }).filter(Boolean) : []);
+    var categoryDisplay = (product.wbCategory || product.category || 'Beauty') + (product.subcategory ? ' / ' + product.subcategory : '');
 
     body.innerHTML =
       '<div class="quick-view-grid">' +
@@ -311,9 +312,15 @@
                 }).join('') +
               '</div>'
             : '') +
+          '<div class="quick-view-specs" aria-label="Product specifications">' +
+            '<div class="qv-spec-item"><span>Size / Volume</span><strong>' + escapeHtml(product.size || 'Standard') + '</strong></div>' +
+            '<div class="qv-spec-item"><span>Category</span><strong>' + escapeHtml(categoryDisplay) + '</strong></div>' +
+            '<div class="qv-spec-item"><span>Availability</span><strong class="status-' + stockClass + '">' + escapeHtml(stockLabel) + (!outOfStock && !isNaN(stockCount) ? ' (' + stockCount + ')' : '') + '</strong></div>' +
+            '<div class="qv-spec-item"><span>SKU</span><strong>' + escapeHtml(product.sku || product.id) + '</strong></div>' +
+          '</div>' +
         '</div>' +
         '<div class="quick-view-info">' +
-          '<span class="section-kicker" style="margin-bottom:0">' + escapeHtml(product.brand || 'NAYZORA BEAUTY') + ' · ' + escapeHtml(product.wbCategory || product.category || 'Beauty') + ' · ' + escapeHtml(qualityGrade) + '</span>' +
+          '<span class="section-kicker" style="margin-bottom:0">' + escapeHtml(product.brand || 'NAYZORA BEAUTY') + ' · ' + escapeHtml(qualityGrade) + '</span>' +
           '<h2 class="quick-view-title">' + escapeHtml(product.name) + '</h2>' +
           renderColorEditionHTML(product) +
           '<div class="product-card-rating" style="margin-bottom:2px">' +
@@ -327,11 +334,27 @@
           '</div>' +
           '<p class="quick-view-desc">' + escapeHtml(product.description) + '</p>' +
           (benefits.length > 0
-            ? '<ul class="quick-view-benefits">' +
-                benefits.map(function (b) { return '<li>' + escapeHtml(b) + '</li>'; }).join('') +
-              '</ul>'
+            ? '<div class="qv-detail-block">' +
+                '<h3 class="qv-detail-heading">Key Benefits</h3>' +
+                '<ul class="quick-view-benefits">' +
+                  benefits.map(function (b) { return '<li>' + escapeHtml(b) + '</li>'; }).join('') +
+                '</ul>' +
+              '</div>'
             : '') +
-          '<p class="quick-view-meta-line">Size: <strong>' + escapeHtml(product.size || 'Standard') + '</strong> · Availability: <strong class="status-' + stockClass + '">' + stockLabel + '</strong></p>' +
+          '<div class="qv-detail-block qv-ingredients-block" data-testid="qv-ingredients">' +
+            '<h3 class="qv-detail-heading">Key Ingredients (' + (ingredientItems.length || 1) + ')</h3>' +
+            (ingredientItems.length > 0
+              ? '<ul class="qv-ingredient-list" aria-label="Ingredient list">' +
+                  ingredientItems.map(function (ing) { return '<li class="qv-ingredient-item">' + escapeHtml(ing) + '</li>'; }).join('') +
+                '</ul>'
+              : '<p class="qv-detail-text">' + escapeHtml(product.ingredients || 'Crafted with clean, dermatologically tested botanical actives.') + '</p>') +
+          '</div>' +
+          (product.usage
+            ? '<div class="qv-detail-block">' +
+                '<h3 class="qv-detail-heading">How to Use</h3>' +
+                '<p class="qv-detail-text">' + escapeHtml(product.usage) + '</p>' +
+              '</div>'
+            : '') +
           '<div class="quick-view-controls">' +
             '<div class="qv-qty-stepper" aria-label="Select quantity">' +
               '<button type="button" class="qv-qty-btn" data-qv-qty-dec aria-label="Decrease quantity"' + (state.quantity <= 1 || outOfStock ? ' disabled' : '') + '>−</button>' +
@@ -344,7 +367,7 @@
             '</button>' +
           '</div>' +
           '<div class="quick-view-footer-links">' +
-            '<a href="product-details.html?id=' + encodeURIComponent(product.id) + '" class="btn btn-outline btn-sm" data-qv-full-details>View Full Details</a>' +
+            '<a href="product-details.html?id=' + encodeURIComponent(product.id) + '" class="btn btn-outline btn-sm" data-qv-full-details>View Full Product Page</a>' +
             '<span class="qv-shipping-note">Complimentary shipping above ₹999</span>' +
           '</div>' +
         '</div>' +
