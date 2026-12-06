@@ -740,37 +740,169 @@ h1, h2, h3, h4 {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 54px 56px;
+  padding: 36px 46px;
 }
 
 .hero-kicker {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .hero-title {
-  font-size: clamp(2.45rem, 4.1vw, 3.85rem);
+  font-size: clamp(2.1rem, 3.4vw, 3.2rem);
   font-weight: 500;
   line-height: 1.08;
   color: var(--ivory);
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 
 .hero-desc {
-  font-size: 1.02rem;
+  font-size: 0.96rem;
   color: rgba(245, 247, 245, 0.8);
-  max-width: 490px;
-  margin-bottom: 34px;
+  max-width: 520px;
+  margin-bottom: 20px;
+}
+
+.hero-showcase-film {
+  margin-bottom: 22px;
+  width: 100%;
+}
+
+.hero-film-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: #0D1F1A;
+  border: 1px solid rgba(196, 154, 90, 0.38);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+}
+
+.hero-film-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-film-top-bar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.hero-film-badge,
+.hero-film-chapter {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: var(--radius-xs);
+  background-color: rgba(19, 43, 36, 0.78);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(196, 154, 90, 0.35);
+}
+
+.hero-film-badge {
+  color: var(--gold);
+}
+
+.hero-film-chapter {
+  color: var(--ivory);
+}
+
+.hero-film-controls {
+  position: absolute;
+  right: 10px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+
+.hero-film-btn {
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ivory);
+  background-color: rgba(19, 43, 36, 0.84);
+  border: 1px solid rgba(250, 249, 246, 0.28);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.hero-film-btn:hover {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--espresso);
+}
+
+.hero-film-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-color: rgba(250, 249, 246, 0.18);
+}
+
+.hero-film-progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--gold);
+  transition: width 180ms linear;
+}
+
+.hero-film-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.hero-film-chip {
+  padding: 5px 10px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: rgba(250, 249, 246, 0.8);
+  background-color: rgba(250, 249, 246, 0.07);
+  border: 1px solid rgba(250, 249, 246, 0.18);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.hero-film-chip:hover {
+  border-color: var(--gold);
+  color: var(--ivory);
+}
+
+.hero-film-chip.is-active {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--espresso);
+  font-weight: 600;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-bottom: 40px;
+  margin-bottom: 24px;
 }
 
 .hero-actions .btn-primary {
@@ -799,8 +931,8 @@ h1, h2, h3, h4 {
 .hero-trust-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  padding-top: 26px;
+  gap: 16px;
+  padding-top: 20px;
   border-top: 1px solid rgba(245, 247, 245, 0.16);
 }
 

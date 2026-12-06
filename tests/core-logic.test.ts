@@ -348,4 +348,21 @@ test('parseIngredientList splits comma/semicolon lists while preserving parenthe
   assert.deepEqual(Logic.parseIngredientList(['Rosehip Oil', ' Squalane ']), ['Rosehip Oil', 'Squalane']);
 });
 
+test('getShowcaseChapterForTime maps playback timestamps to product chapters and showcase MP4 exists', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  assert.equal(Logic.getShowcaseChapterForTime(0.5).key, 'intro');
+  assert.equal(Logic.getShowcaseChapterForTime(4.0).key, 'skincare');
+  assert.equal(Logic.getShowcaseChapterForTime(15.0).key, 'gifts');
+  assert.equal(Logic.getShowcaseChapterForTime(25.0).key, 'makeup');
+  assert.equal(Logic.getShowcaseChapterForTime(42.0).key, 'tools');
+  assert.equal(Logic.getShowcaseChapterForTime(50.0).key, 'rituals');
+  assert.equal(Logic.getShowcaseChapterForTime(57.5).key, 'outro');
+
+  const videoPath = path.resolve(process.cwd(), 'src/assets/videos/nayzora-collection-showcase.mp4');
+  assert.ok(fs.existsSync(videoPath), 'All-products showcase MP4 must exist on disk');
+  assert.ok(fs.statSync(videoPath).size > 500_000, 'Showcase MP4 must be a real high-quality video file');
+});
+
+
 

@@ -478,6 +478,109 @@
     initSectionHeaderReveals(document);
   }
 
+  function initHeroShowcaseFilm() {
+    var video = document.getElementById('heroShowcaseVideo');
+    if (!video) return;
+
+    var playBtn = document.getElementById('heroFilmPlayBtn');
+    var muteBtn = document.getElementById('heroFilmMuteBtn');
+    var fullBtn = document.getElementById('heroFilmFullscreenBtn');
+    var chapterLabel = document.getElementById('heroFilmChapter');
+    var progressFill = document.getElementById('heroFilmProgressFill');
+    var chips = document.querySelectorAll('.hero-film-chip[data-film-seek]');
+
+    function syncPlayState() {
+      if (!playBtn) return;
+      var paused = video.paused;
+      playBtn.textContent = paused ? 'Play' : 'Pause';
+      playBtn.setAttribute('aria-label', paused ? 'Play showcase video' : 'Pause showcase video');
+    }
+
+    function syncMuteState() {
+      if (!muteBtn) return;
+      var muted = video.muted;
+      muteBtn.textContent = muted ? 'Sound Off' : 'Sound On';
+      muteBtn.setAttribute('aria-label', muted ? 'Unmute showcase video' : 'Mute showcase video');
+    }
+
+    function syncProgressAndChapter() {
+      var cur = video.currentTime || 0;
+      var dur = video.duration || 59.1;
+      if (progressFill && dur > 0) {
+        progressFill.style.width = Math.min(100, Math.max(0, (cur / dur) * 100)).toFixed(2) + '%';
+      }
+      if (Logic.getShowcaseChapterForTime) {
+        var ch = Logic.getShowcaseChapterForTime(cur);
+        if (chapterLabel && ch) chapterLabel.textContent = ch.label;
+        chips.forEach(function (chip) {
+          chip.classList.toggle('is-active', ch && chip.getAttribute('data-film-key') === ch.key);
+        });
+      }
+    }
+
+    if (playBtn) {
+      playBtn.addEventListener('click', function () {
+        if (video.paused) {
+          var p = video.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        } else {
+          video.pause();
+        }
+        syncPlayState();
+      });
+    }
+
+    if (muteBtn) {
+      muteBtn.addEventListener('click', function () {
+        video.muted = !video.muted;
+        if (!video.muted && video.paused) {
+          var p = video.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        }
+        syncMuteState();
+      });
+    }
+
+    if (fullBtn) {
+      fullBtn.addEventListener('click', function () {
+        if (video.requestFullscreen) {
+          video.requestFullscreen().catch(function () {});
+        } else if (video.webkitEnterFullscreen) {
+          video.webkitEnterFullscreen();
+        }
+      });
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var seekSec = parseFloat(chip.getAttribute('data-film-seek'));
+        if (!isNaN(seekSec)) {
+          video.currentTime = seekSec;
+          if (video.paused) {
+            var p = video.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          }
+          syncProgressAndChapter();
+          syncPlayState();
+        }
+      });
+    });
+
+    video.addEventListener('timeupdate', syncProgressAndChapter);
+    video.addEventListener('play', syncPlayState);
+    video.addEventListener('pause', syncPlayState);
+    video.addEventListener('volumechange', syncMuteState);
+
+    // Ensure muted autoplay kicks off smoothly
+    var autoPromise = video.play();
+    if (autoPromise && typeof autoPromise.catch === 'function') {
+      autoPromise.catch(function () { syncPlayState(); });
+    }
+    syncPlayState();
+    syncMuteState();
+    syncProgressAndChapter();
+  }
+
   function initHomePage() {
     var heroHeading = document.getElementById('heroHeading');
     if (!heroHeading) return;
@@ -497,6 +600,8 @@
     if (promoKicker) promoKicker.textContent = content.promoKicker;
     if (promoHeading) promoHeading.textContent = content.promoHeading;
     if (promoText) promoText.textContent = content.promoText;
+
+    initHeroShowcaseFilm();
 
     // Categories
     var catGrid = document.getElementById('homeCategoriesGrid');

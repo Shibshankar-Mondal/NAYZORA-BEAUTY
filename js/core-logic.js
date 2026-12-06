@@ -777,6 +777,25 @@
     return unique;
   }
 
+  var SHOWCASE_FILM_CHAPTERS = [
+    { key: 'intro', label: 'NAYZORA Atelier', start: 0, end: 2.6 },
+    { key: 'skincare', label: 'Skincare Elixirs', start: 2.6, end: 13.7 },
+    { key: 'gifts', label: 'Korean & Gift Sets', start: 13.7, end: 19.25 },
+    { key: 'makeup', label: 'Velvet Makeup', start: 19.25, end: 39.6 },
+    { key: 'tools', label: 'Tools & Vanities', start: 39.6, end: 47.0 },
+    { key: 'rituals', label: 'Hair · Body · Parfum', start: 47.0, end: 56.25 },
+    { key: 'outro', label: 'Complete Collection', start: 56.25, end: 999 }
+  ];
+
+  function getShowcaseChapterForTime(seconds) {
+    var t = Math.max(0, Number(seconds) || 0);
+    for (var i = 0; i < SHOWCASE_FILM_CHAPTERS.length; i++) {
+      var ch = SHOWCASE_FILM_CHAPTERS[i];
+      if (t >= ch.start && t < ch.end) return ch;
+    }
+    return SHOWCASE_FILM_CHAPTERS[0];
+  }
+
   function getDeliveryProcessGuide(subtotal, settings, nowIso) {
     var sub = roundMoney(Math.max(0, Number(subtotal) || 0));
     var charge = settings && settings.shippingCharge !== undefined ? Number(settings.shippingCharge) : 50;
@@ -868,6 +887,8 @@
     estimateOrderDelivery: estimateOrderDelivery,
     lookupOrderByIdAndEmail: lookupOrderByIdAndEmail,
     parseIngredientList: parseIngredientList,
+    SHOWCASE_FILM_CHAPTERS: SHOWCASE_FILM_CHAPTERS,
+    getShowcaseChapterForTime: getShowcaseChapterForTime,
     getDeliveryProcessGuide: getDeliveryProcessGuide,
     createQuickViewStore: createQuickViewStore,
     ensureDistinctProductColors: ensureDistinctProductColors,
