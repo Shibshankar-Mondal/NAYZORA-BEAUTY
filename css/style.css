@@ -787,68 +787,71 @@ h1, h2, h3, h4 {
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-.hero-film-top-bar {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  right: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
   pointer-events: none;
 }
 
-.hero-film-badge,
-.hero-film-chapter {
+.hero-film-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+
+.hero-film-stage.is-fallback .hero-film-video {
+  display: none;
+}
+
+.hero-film-stage.is-fallback .hero-film-fallback {
+  display: block;
+}
+
+.hero-film-fallback-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 280ms ease, transform 1800ms ease;
+}
+
+.hero-film-fallback-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  padding: 14px 18px;
+  background: rgba(13, 31, 26, 0.86);
+  border-top: 1px solid rgba(196, 154, 90, 0.65);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-film-fallback-kicker {
+  display: block;
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 4px 9px;
-  border-radius: var(--radius-xs);
-  background-color: rgba(19, 43, 36, 0.78);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(196, 154, 90, 0.35);
-}
-
-.hero-film-badge {
+  letter-spacing: 0.12em;
   color: var(--gold);
+  text-transform: uppercase;
 }
 
-.hero-film-chapter {
+.hero-film-fallback-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
   color: var(--ivory);
+  line-height: 1.2;
 }
 
-.hero-film-controls {
-  position: absolute;
-  right: 10px;
-  bottom: 12px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  z-index: 2;
-}
-
-.hero-film-btn {
-  padding: 4px 10px;
-  font-size: 0.7rem;
+.hero-film-fallback-count {
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--ivory);
-  background-color: rgba(19, 43, 36, 0.84);
-  border: 1px solid rgba(250, 249, 246, 0.28);
+  color: var(--gold);
+  background: rgba(19, 43, 36, 0.95);
+  padding: 5px 10px;
   border-radius: var(--radius-xs);
-  cursor: pointer;
-  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
-}
-
-.hero-film-btn:hover {
-  background-color: var(--gold);
-  border-color: var(--gold);
-  color: var(--espresso);
+  white-space: nowrap;
 }
 
 .hero-film-progress {
@@ -858,6 +861,7 @@ h1, h2, h3, h4 {
   bottom: 0;
   height: 3px;
   background-color: rgba(250, 249, 246, 0.18);
+  z-index: 2;
 }
 
 .hero-film-progress-fill {

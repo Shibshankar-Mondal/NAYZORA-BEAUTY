@@ -359,9 +359,12 @@ test('getShowcaseChapterForTime maps playback timestamps to product chapters and
   assert.equal(Logic.getShowcaseChapterForTime(50.0).key, 'rituals');
   assert.equal(Logic.getShowcaseChapterForTime(57.5).key, 'outro');
 
-  const videoPath = path.resolve(process.cwd(), 'src/assets/videos/nayzora-collection-showcase.mp4');
-  assert.ok(fs.existsSync(videoPath), 'All-products showcase MP4 must exist on disk');
-  assert.ok(fs.statSync(videoPath).size > 500_000, 'Showcase MP4 must be a real high-quality video file');
+  const mp4Path = path.resolve(process.cwd(), 'src/assets/videos/nayzora-collection-showcase.mp4');
+  const webmPath = path.resolve(process.cwd(), 'src/assets/videos/nayzora-collection-showcase.webm');
+  assert.ok(fs.existsSync(mp4Path), 'All-products showcase MP4 must exist on disk');
+  assert.ok(fs.statSync(mp4Path).size > 500_000, 'Showcase MP4 must be a real high-quality video file');
+  assert.ok(fs.existsSync(webmPath), 'All-products showcase WebM must exist on disk for VS Code / Electron playback');
+  assert.ok(fs.statSync(webmPath).size > 500_000, 'Showcase WebM must be a real high-quality video file');
 });
 
 

@@ -482,102 +482,150 @@
     var video = document.getElementById('heroShowcaseVideo');
     if (!video) return;
 
-    var playBtn = document.getElementById('heroFilmPlayBtn');
-    var muteBtn = document.getElementById('heroFilmMuteBtn');
-    var fullBtn = document.getElementById('heroFilmFullscreenBtn');
-    var chapterLabel = document.getElementById('heroFilmChapter');
+    var stage = video.closest('.hero-film-stage');
     var progressFill = document.getElementById('heroFilmProgressFill');
     var chips = document.querySelectorAll('.hero-film-chip[data-film-seek]');
 
-    function syncPlayState() {
-      if (!playBtn) return;
-      var paused = video.paused;
-      playBtn.textContent = paused ? 'Play' : 'Pause';
-      playBtn.setAttribute('aria-label', paused ? 'Play showcase video' : 'Pause showcase video');
-    }
+    var fallbackTimer = null;
+    var fallbackTime = 2.6;
+    var fallbackDuration = 58.77;
+    var usingFallback = false;
 
-    function syncMuteState() {
-      if (!muteBtn) return;
-      var muted = video.muted;
-      muteBtn.textContent = muted ? 'Sound Off' : 'Sound On';
-      muteBtn.setAttribute('aria-label', muted ? 'Unmute showcase video' : 'Mute showcase video');
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.controls = false;
+
+    var fallbackSlides = [
+      { img: 'src/assets/images/skincare_serum_photo_1796184487761.jpg', kicker: 'SKINCARE ELIXIRS', title: '24K Botanical Radiance Serum', start: 2.6 },
+      { img: 'src/assets/images/skincare_cleanser_pump_1796442172779.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Gentle Purifying Foam Cleanser', start: 4.45 },
+      { img: 'src/assets/images/skincare_moisturizer_jar_1796442174367.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Velvet Ceramide Barrier Cream', start: 6.3 },
+      { img: 'src/assets/images/skincare_sunscreen_tube_1796442175580.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Dew-Shield Botanical SPF 50+', start: 8.15 },
+      { img: 'src/assets/images/skincare_pastel_serums_1796530075091.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Pastel Peptide Serum Trio', start: 10.0 },
+      { img: 'src/assets/images/skincare_white_4piece_1796530072036.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Porcelain 4-Step Glow Ritual', start: 11.85 },
+      { img: 'src/assets/images/skincare_korean_set_1796442175234.jpg', kicker: 'KOREAN & GIFT SETS', title: 'Seoul Glass-Skin Atelier Set', start: 13.7 },
+      { img: 'src/assets/images/women_luxury_giftset_1796414838756.jpg', kicker: 'KOREAN & GIFT SETS', title: 'Imperial Gold Botanical Coffret', start: 15.55 },
+      { img: 'src/assets/images/makeup_heart_giftbox_1796530069091.jpg', kicker: 'KOREAN & GIFT SETS', title: 'Velvet Heart Collector Edition', start: 17.4 },
+      { img: 'src/assets/images/makeup_lipstick_photo_1796184487870.jpg', kicker: 'VELVET MAKEUP', title: 'Silk Matte Atelier Lipstick', start: 19.25 },
+      { img: 'src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg', kicker: 'VELVET MAKEUP', title: 'Cashmere Liquid Lip Collection', start: 21.1 },
+      { img: 'src/assets/images/women_lip_products_1796414835234.jpg', kicker: 'VELVET MAKEUP', title: 'Botanical Lip Tint & Balm Wardrobe', start: 22.95 },
+      { img: 'src/assets/images/makeup_blush_compact_1796442178828.jpg', kicker: 'VELVET MAKEUP', title: 'Rosewood Velvet Cheek Compact', start: 24.8 },
+      { img: 'src/assets/images/makeup_banana_compact_1796530070950.jpg', kicker: 'VELVET MAKEUP', title: 'Silk Blur Illuminating Powder', start: 26.65 },
+      { img: 'src/assets/images/makeup_bb_cc_primer_1796443490570.jpg', kicker: 'VELVET MAKEUP', title: 'Luminous Silk Primer & BB Veil', start: 28.5 },
+      { img: 'src/assets/images/makeup_fixer_spray_1796443489889.jpg', kicker: 'VELVET MAKEUP', title: 'Botanical Mist Setting Elixir', start: 30.35 },
+      { img: 'src/assets/images/makeup_lashes_contour_1796443494731.jpg', kicker: 'VELVET MAKEUP', title: 'Sculpt & Define Lash + Contour', start: 32.2 },
+      { img: 'src/assets/images/women_eye_makeup_1796414836004.jpg', kicker: 'VELVET MAKEUP', title: 'Gilded Horizon Eye Couture', start: 34.05 },
+      { img: 'src/assets/images/women_face_makeup_1796414833473.jpg', kicker: 'VELVET MAKEUP', title: 'Soft-Focus Complexion Palette', start: 35.9 },
+      { img: 'src/assets/images/makeup_bridal_kit_1796443489366.jpg', kicker: 'VELVET MAKEUP', title: 'Royal Bridal Trousseau Collection', start: 37.75 },
+      { img: 'src/assets/images/makeup_sponges_brushes_1796530069509.jpg', kicker: 'TOOLS & VANITIES', title: 'Artisan Taklon Brush & Puff Set', start: 39.6 },
+      { img: 'src/assets/images/women_beauty_tools_1796414837847.jpg', kicker: 'TOOLS & VANITIES', title: 'Rose Quartz Sculpting Ritual Tools', start: 41.45 },
+      { img: 'src/assets/images/makeup_vanity_case_1796443492417.jpg', kicker: 'TOOLS & VANITIES', title: 'Atelier Structured Vanity Case', start: 43.3 },
+      { img: 'src/assets/images/makeup_polka_vanity_1796530072011.jpg', kicker: 'TOOLS & VANITIES', title: 'Signature Travel Train Case', start: 45.15 },
+      { img: 'src/assets/images/haircare_elixir_photo_1796184489600.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Argan & Hibiscus Crown Elixir', start: 47.0 },
+      { img: 'src/assets/images/haircare_shampoo_set_1796442177064.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Botanical Silk Cleanse & Mask Duo', start: 48.85 },
+      { img: 'src/assets/images/bath_body_butter_photo_1796184491091.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Whipped Shea & Neroli Body Butter', start: 50.7 },
+      { img: 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Santal & White Jasmine Eau de Parfum', start: 52.55 },
+      { img: 'src/assets/images/women_nail_care_1796414836287.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Botanical Gloss Nail Atelier', start: 54.4 }
+    ];
+
+    function startPlayback() {
+      if (usingFallback) return;
+      video.muted = true;
+      var p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
     }
 
     function syncProgressAndChapter() {
-      var cur = video.currentTime || 0;
-      var dur = video.duration || 59.1;
+      var cur = usingFallback ? fallbackTime : (video.currentTime || 0);
+      var dur = (!usingFallback && video.duration && isFinite(video.duration)) ? video.duration : fallbackDuration;
       if (progressFill && dur > 0) {
         progressFill.style.width = Math.min(100, Math.max(0, (cur / dur) * 100)).toFixed(2) + '%';
       }
       if (Logic.getShowcaseChapterForTime) {
         var ch = Logic.getShowcaseChapterForTime(cur);
-        if (chapterLabel && ch) chapterLabel.textContent = ch.label;
         chips.forEach(function (chip) {
           chip.classList.toggle('is-active', ch && chip.getAttribute('data-film-key') === ch.key);
         });
       }
     }
 
-    if (playBtn) {
-      playBtn.addEventListener('click', function () {
-        if (video.paused) {
-          var p = video.play();
-          if (p && typeof p.catch === 'function') p.catch(function () {});
-        } else {
-          video.pause();
-        }
-        syncPlayState();
-      });
+    function renderFallbackFrame() {
+      if (!stage) return;
+      var imgEl = stage.querySelector('.hero-film-fallback-img');
+      var kickerEl = stage.querySelector('.hero-film-fallback-kicker');
+      var titleEl = stage.querySelector('.hero-film-fallback-title');
+      var countEl = stage.querySelector('.hero-film-fallback-count');
+      var idx = 0;
+      for (var i = 0; i < fallbackSlides.length; i++) {
+        if (fallbackTime >= fallbackSlides[i].start) idx = i;
+      }
+      var slide = fallbackSlides[idx] || fallbackSlides[0];
+      if (imgEl && imgEl.getAttribute('src') !== slide.img) {
+        imgEl.setAttribute('src', slide.img);
+        imgEl.setAttribute('alt', slide.title);
+      }
+      if (kickerEl) kickerEl.textContent = slide.kicker;
+      if (titleEl) titleEl.textContent = slide.title;
+      if (countEl) countEl.textContent = String(idx + 1).padStart(2, '0') + ' / ' + fallbackSlides.length;
+      syncProgressAndChapter();
     }
 
-    if (muteBtn) {
-      muteBtn.addEventListener('click', function () {
-        video.muted = !video.muted;
-        if (!video.muted && video.paused) {
-          var p = video.play();
-          if (p && typeof p.catch === 'function') p.catch(function () {});
-        }
-        syncMuteState();
-      });
-    }
-
-    if (fullBtn) {
-      fullBtn.addEventListener('click', function () {
-        if (video.requestFullscreen) {
-          video.requestFullscreen().catch(function () {});
-        } else if (video.webkitEnterFullscreen) {
-          video.webkitEnterFullscreen();
-        }
-      });
+    function activateFallbackReel() {
+      if (usingFallback || !stage) return;
+      usingFallback = true;
+      stage.classList.add('is-fallback');
+      var box = stage.querySelector('.hero-film-fallback');
+      if (!box) {
+        box = document.createElement('div');
+        box.className = 'hero-film-fallback';
+        box.innerHTML =
+          '<img class="hero-film-fallback-img" src="" alt="" onerror="window.NayzoraApp.handleImgError(this)">' +
+          '<div class="hero-film-fallback-caption">' +
+            '<div><span class="hero-film-fallback-kicker"></span><div class="hero-film-fallback-title"></div></div>' +
+            '<span class="hero-film-fallback-count"></span>' +
+          '</div>';
+        stage.insertBefore(box, stage.firstChild);
+      }
+      renderFallbackFrame();
+      if (!fallbackTimer) {
+        fallbackTimer = window.setInterval(function () {
+          fallbackTime += 0.25;
+          if (fallbackTime >= fallbackDuration) fallbackTime = 2.6;
+          renderFallbackFrame();
+        }, 250);
+      }
     }
 
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
         var seekSec = parseFloat(chip.getAttribute('data-film-seek'));
         if (!isNaN(seekSec)) {
-          video.currentTime = seekSec;
-          if (video.paused) {
-            var p = video.play();
-            if (p && typeof p.catch === 'function') p.catch(function () {});
+          if (usingFallback) {
+            fallbackTime = seekSec;
+            renderFallbackFrame();
+            return;
           }
+          video.currentTime = seekSec;
+          if (video.paused) startPlayback();
           syncProgressAndChapter();
-          syncPlayState();
         }
       });
     });
 
     video.addEventListener('timeupdate', syncProgressAndChapter);
-    video.addEventListener('play', syncPlayState);
-    video.addEventListener('pause', syncPlayState);
-    video.addEventListener('volumechange', syncMuteState);
+    video.addEventListener('loadeddata', startPlayback);
+    video.addEventListener('canplay', startPlayback);
+    video.addEventListener('pause', startPlayback);
 
-    // Ensure muted autoplay kicks off smoothly
-    var autoPromise = video.play();
-    if (autoPromise && typeof autoPromise.catch === 'function') {
-      autoPromise.catch(function () { syncPlayState(); });
+    var sources = video.querySelectorAll('source');
+    if (sources.length) {
+      sources[sources.length - 1].addEventListener('error', activateFallbackReel);
     }
-    syncPlayState();
-    syncMuteState();
+    video.addEventListener('error', activateFallbackReel);
+
+    startPlayback();
     syncProgressAndChapter();
   }
 
