@@ -127,7 +127,36 @@
 
       if (!Admin.renderAdminShell('admin-add-product.html', existing ? 'Edit Product' : 'Add New Product', '<a href="admin-products.html" class="btn btn-outline btn-sm">← All Products</a>')) return;
 
+      var ADMIN_STUDIO_PRESETS = [
+        { label: 'Skincare — 24K Botanical Radiance Serum', path: 'src/assets/images/skincare_serum_photo_1796184487761.jpg' },
+        { label: 'Creams & Facials — Velvet Ceramide Jar', path: 'src/assets/images/skincare_moisturizer_jar_1796442174367.jpg' },
+        { label: 'Creams & Facials — 4-Step Porcelain Set', path: 'src/assets/images/skincare_white_4piece_1796530072036.jpg' },
+        { label: 'Skincare — Pastel Peptide Serum Trio', path: 'src/assets/images/skincare_pastel_serums_1796530075091.jpg' },
+        { label: 'Skincare — Purifying Cleanser Pump', path: 'src/assets/images/skincare_cleanser_pump_1796442172779.jpg' },
+        { label: 'Skincare — Dew-Shield SPF 50+ Tube', path: 'src/assets/images/skincare_sunscreen_tube_1796442175580.jpg' },
+        { label: 'Korean & Gift Sets — Seoul Glass-Skin Kit', path: 'src/assets/images/skincare_korean_set_1796442175234.jpg' },
+        { label: 'Makeup — Silk Matte Lipstick', path: 'src/assets/images/makeup_lipstick_photo_1796184487870.jpg' },
+        { label: 'Makeup — Cashmere Liquid Lipsticks', path: 'src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg' },
+        { label: 'Makeup — Rosewood Blush Compact', path: 'src/assets/images/makeup_blush_compact_1796442178828.jpg' },
+        { label: 'Makeup — Luminous Primer & BB Veil', path: 'src/assets/images/makeup_bb_cc_primer_1796443490570.jpg' },
+        { label: 'Makeup — Bridal Trousseau Collection', path: 'src/assets/images/makeup_bridal_kit_1796443489366.jpg' },
+        { label: 'Makeup — Eye & Brow Couture Palette', path: 'src/assets/images/women_eye_makeup_1796414836004.jpg' },
+        { label: 'Haircare — Botanical Shampoo & Mask Duo', path: 'src/assets/images/haircare_shampoo_set_1796442177064.jpg' },
+        { label: 'Haircare — Argan Crown Elixir', path: 'src/assets/images/haircare_elixir_photo_1796184489600.jpg' },
+        { label: 'Bath & Body — Whipped Shea Body Butter', path: 'src/assets/images/bath_body_butter_photo_1796184491091.jpg' },
+        { label: 'Nail Care — Botanical Gloss Atelier', path: 'src/assets/images/women_nail_care_1796414836287.jpg' },
+        { label: 'Fragrance — Santal & Jasmine Eau de Parfum', path: 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg' },
+        { label: 'Beauty Tools — Rose Quartz & Brush Suite', path: 'src/assets/images/women_beauty_tools_1796414837847.jpg' }
+      ];
+
       var catSelect = document.getElementById('prodCategory');
+      var wbCatSelect = document.getElementById('prodWbCategory');
+      var subcatListEl = document.getElementById('adminSubcatSuggestions');
+      var presetSelect = document.getElementById('prodImagePreset');
+      var imgInput = document.getElementById('prodImage');
+      var imgFileInput = document.getElementById('prodImageFile');
+      var imgPreview = document.getElementById('adminProdImgPreview');
+
       var categories = Storage.getData(Storage.KEYS.CATEGORIES, []);
       if (catSelect) {
         catSelect.innerHTML = categories.map(function (c) {
@@ -135,16 +164,85 @@
         }).join('');
       }
 
+      if (wbCatSelect && Logic.WB_CATEGORY_STOREFRONT_MAP) {
+        wbCatSelect.innerHTML = '<option value="">Storefront Department Only</option>' +
+          Object.keys(Logic.WB_CATEGORY_STOREFRONT_MAP).map(function (wbCat) {
+            return '<option value="' + Admin.esc(wbCat) + '">' + Admin.esc(wbCat) + '</option>';
+          }).join('');
+      }
+
+      if (presetSelect) {
+        presetSelect.innerHTML = ADMIN_STUDIO_PRESETS.map(function (p) {
+          return '<option value="' + Admin.esc(p.path) + '">' + Admin.esc(p.label) + '</option>';
+        }).join('');
+      }
+
+      function syncAdminSubcats() {
+        if (!subcatListEl || !wbCatSelect) return;
+        var wbCat = wbCatSelect.value;
+        var map = Logic.SUBCATEGORY_SUGGESTIONS_BY_WB_CATEGORY || {};
+        var suggestions = wbCat && map[wbCat] ? map[wbCat] : (map['Creams & Facials'] || []);
+        subcatListEl.innerHTML = suggestions.map(function (s) {
+          return '<option value="' + Admin.esc(s) + '"></option>';
+        }).join('');
+      }
+
+      if (wbCatSelect) {
+        wbCatSelect.addEventListener('change', function () {
+          var wbCat = wbCatSelect.value;
+          if (wbCat && Logic.WB_CATEGORY_STOREFRONT_MAP && Logic.WB_CATEGORY_STOREFRONT_MAP[wbCat] && catSelect) {
+            catSelect.value = Logic.WB_CATEGORY_STOREFRONT_MAP[wbCat];
+          }
+          syncAdminSubcats();
+        });
+      }
+
+      if (presetSelect && imgInput && imgPreview) {
+        presetSelect.addEventListener('change', function () {
+          imgInput.value = presetSelect.value;
+          imgPreview.src = presetSelect.value;
+        });
+      }
+
+      if (imgInput && imgPreview) {
+        imgInput.addEventListener('input', function () {
+          var val = imgInput.value.trim();
+          if (val) imgPreview.src = val;
+        });
+      }
+
+      if (imgFileInput && imgInput && imgPreview) {
+        imgFileInput.addEventListener('change', function () {
+          var file = imgFileInput.files && imgFileInput.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            if (ev.target && ev.target.result) {
+              imgInput.value = ev.target.result;
+              imgPreview.src = ev.target.result;
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
       if (existing) {
         document.getElementById('prodName').value = existing.name || '';
         document.getElementById('prodBrand').value = existing.brand || '';
+        if (wbCatSelect) wbCatSelect.value = existing.wbCategory || '';
         document.getElementById('prodCategory').value = existing.category || 'Skincare';
         document.getElementById('prodSubcategory').value = existing.subcategory || '';
         document.getElementById('prodPrice').value = existing.price || 0;
         document.getElementById('prodOriginalPrice').value = existing.originalPrice || existing.price || 0;
         document.getElementById('prodStock').value = existing.stock || 0;
         document.getElementById('prodSize').value = existing.size || '';
-        document.getElementById('prodImage').value = existing.image || '';
+        var existingImg = existing.image || 'src/assets/images/skincare_serum_photo_1796184487761.jpg';
+        document.getElementById('prodImage').value = existingImg;
+        if (imgPreview) imgPreview.src = existingImg;
+        if (presetSelect) {
+          var matchPreset = ADMIN_STUDIO_PRESETS.some(function (p) { return p.path === existingImg; });
+          if (matchPreset) presetSelect.value = existingImg;
+        }
         var qualityEl = document.getElementById('prodQualityGrade');
         if (qualityEl) qualityEl.value = existing.qualityGrade || 'Botanical Reserve';
         document.getElementById('prodDescription').value = existing.description || '';
@@ -158,91 +256,61 @@
         document.getElementById('saveProductSubmitBtn').textContent = 'Update Product';
       }
 
+      syncAdminSubcats();
+
       document.getElementById('adminProductForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        var name = document.getElementById('prodName').value.trim();
-        var brand = document.getElementById('prodBrand').value.trim() || 'NAYZORA Atelier';
-        var category = document.getElementById('prodCategory').value;
-        var subcategory = document.getElementById('prodSubcategory').value.trim();
-        var price = Number(document.getElementById('prodPrice').value);
-        var originalPrice = Number(document.getElementById('prodOriginalPrice').value) || price;
-        var stock = parseInt(document.getElementById('prodStock').value, 10);
-        var size = document.getElementById('prodSize').value.trim() || 'Standard';
-        var image = document.getElementById('prodImage').value.trim() || 'src/assets/images/skincare_serum_photo_1796184487761.jpg';
-        var qualityGradeEl = document.getElementById('prodQualityGrade');
-        var qualityGrade = qualityGradeEl ? qualityGradeEl.value : 'Botanical Reserve';
-        var description = document.getElementById('prodDescription').value.trim();
-        var ingredients = document.getElementById('prodIngredients').value.trim();
-        var benefitsRaw = document.getElementById('prodBenefits').value.trim();
-        var usage = document.getElementById('prodUsage').value.trim();
-        var status = document.getElementById('prodStatus').value;
-        var fb = document.getElementById('prodFormFeedback');
+        var payload = {
+          name: document.getElementById('prodName').value,
+          brand: document.getElementById('prodBrand').value,
+          wbCategory: wbCatSelect ? wbCatSelect.value : '',
+          category: document.getElementById('prodCategory').value,
+          subcategory: document.getElementById('prodSubcategory').value,
+          price: document.getElementById('prodPrice').value,
+          originalPrice: document.getElementById('prodOriginalPrice').value,
+          stock: document.getElementById('prodStock').value,
+          size: document.getElementById('prodSize').value,
+          qualityGrade: document.getElementById('prodQualityGrade') ? document.getElementById('prodQualityGrade').value : 'Botanical Reserve',
+          image: document.getElementById('prodImage').value,
+          description: document.getElementById('prodDescription').value,
+          ingredients: document.getElementById('prodIngredients').value,
+          benefits: document.getElementById('prodBenefits').value,
+          usage: document.getElementById('prodUsage').value,
+          status: document.getElementById('prodStatus').value,
+          featured: document.getElementById('prodFeatured').checked,
+          bestSeller: document.getElementById('prodBestSeller').checked,
+          newArrival: document.getElementById('prodNewArrival').checked
+        };
 
-        if (!name || isNaN(price) || price <= 0 || isNaN(stock) || stock < 0) {
+        var fb = document.getElementById('prodFormFeedback');
+        var validation = Logic.validateNewProductInput(payload);
+        if (!validation.ok) {
           fb.className = 'form-feedback error';
-          fb.textContent = 'Please provide a valid product name, price (> 0), and stock count.';
+          fb.textContent = validation.error;
           return;
         }
 
-        var benefits = benefitsRaw ? benefitsRaw.split('\n').map(function (s) { return s.trim(); }).filter(Boolean) : [];
         var list = Storage.getData(Storage.KEYS.PRODUCTS, []);
+        var built = Logic.buildNewProductRecord(payload, function () {
+          return existing ? existing.id : Storage.generateId('NZP');
+        });
 
         if (existing) {
           list = list.map(function (p) {
             if (p.id === existing.id) {
-              return Object.assign({}, p, {
-                name: name,
-                brand: brand,
-                category: category,
-                subcategory: subcategory,
-                price: price,
-                originalPrice: Math.max(price, originalPrice),
-                stock: stock,
-                size: size,
-                image: image,
-                gallery: [image],
-                qualityGrade: qualityGrade,
-                description: description,
-                ingredients: ingredients,
-                benefits: benefits,
-                usage: usage,
-                status: status,
-                featured: document.getElementById('prodFeatured').checked,
-                bestSeller: document.getElementById('prodBestSeller').checked,
-                newArrival: document.getElementById('prodNewArrival').checked
+              return Object.assign({}, p, built, {
+                id: existing.id,
+                sku: existing.sku || built.sku,
+                rating: existing.rating || built.rating,
+                reviewCount: existing.reviewCount !== undefined ? existing.reviewCount : built.reviewCount,
+                createdAt: existing.createdAt || built.createdAt,
+                reviews: existing.reviews || built.reviews
               });
             }
             return p;
           });
         } else {
-          var newId = Storage.generateId('NZP');
-          list.unshift({
-            id: newId,
-            qualityGrade: qualityGrade,
-            sku: 'NZ-' + category.slice(0, 2).toUpperCase() + '-' + Math.floor(100 + Math.random() * 899),
-            name: name,
-            brand: brand,
-            category: category,
-            subcategory: subcategory,
-            price: price,
-            originalPrice: Math.max(price, originalPrice),
-            image: image,
-            gallery: [image],
-            rating: 4.8,
-            reviewCount: 0,
-            stock: stock,
-            size: size,
-            description: description || 'Luxury beauty formulation crafted by NAYZORA BEAUTY.',
-            ingredients: ingredients || 'Botanical actives and clean emollients.',
-            benefits: benefits.length ? benefits : ['Dermatologically tested', 'Cruelty-free botanical formula'],
-            usage: usage || 'Apply gently as part of your daily ritual.',
-            keywords: [category.toLowerCase(), subcategory.toLowerCase(), brand.toLowerCase()],
-            status: status,
-            featured: document.getElementById('prodFeatured').checked,
-            bestSeller: document.getElementById('prodBestSeller').checked,
-            newArrival: document.getElementById('prodNewArrival').checked,
-            createdAt: new Date().toISOString().slice(0, 10)
-          });
+          list.unshift(built);
         }
 
         Storage.saveData(Storage.KEYS.PRODUCTS, list);

@@ -867,12 +867,163 @@
     };
   }
 
+  var WB_CATEGORY_STOREFRONT_MAP = {
+    'Face & Makeup': 'Makeup',
+    'Eye & Brow Makeup': 'Makeup',
+    'Lip Products': 'Makeup',
+    'Skincare': 'Skincare',
+    'Creams & Facials': 'Skincare',
+    'Hair Care': 'Haircare',
+    'Body Care': 'Bath & Body',
+    'Nail Care': 'Makeup',
+    'Fragrances': 'Fragrance',
+    'Beauty Tools & Accessories': 'Makeup',
+    'Premium Beauty Collection': 'Skincare'
+  };
+
+  var SUBCATEGORY_SUGGESTIONS_BY_WB_CATEGORY = {
+    'Creams & Facials': [
+      'Day Creams',
+      'Night Creams',
+      'Facial Kits & Sets',
+      'Facial Masks & Peels',
+      'Brightening & Glow Creams',
+      'Sensitive & Barrier Creams',
+      'Anti-Aging & Firming Creams',
+      'Under-Eye & Neck Creams'
+    ],
+    'Skincare': ['Cleansers', 'Serums', 'Moisturizers', 'Sunscreen', 'Toners', 'Face Oils'],
+    'Face & Makeup': ['Primer', 'Foundation', 'BB Cream', 'CC Cream', 'Concealer', 'Blush', 'Compact Powder', 'Setting Spray'],
+    'Eye & Brow Makeup': ['Eyeshadow Palettes', 'Eyeliner', 'Kajal', 'Mascara', 'Eyebrow Pencil', 'Brow Gel'],
+    'Lip Products': ['Matte Lipstick', 'Liquid Lipstick', 'Lip Gloss', 'Lip Oil', 'Lip Balm'],
+    'Hair Care': ['Shampoo', 'Conditioner', 'Hair Oil', 'Hair Serum', 'Hair Mask'],
+    'Body Care': ['Body Wash', 'Body Lotion', 'Body Butter', 'Body Scrub', 'Body Mist'],
+    'Nail Care': ['Nail Polish', 'Gel Nail Set', 'Cuticle Oil', 'Nail Strengthener'],
+    'Fragrances': ['Eau de Parfum', 'Eau de Toilette', 'Body Mist', 'Perfume Gift Set'],
+    'Beauty Tools & Accessories': ['Makeup Brushes', 'Facial Rollers', 'Gua Sha', 'Makeup Organizers'],
+    'Premium Beauty Collection': ['Luxury Skincare Kits', 'Korean Beauty Products', 'Premium Makeup Sets', 'Bridal Gift Sets']
+  };
+
+  function validateNewProductInput(input) {
+    var data = input || {};
+    var name = String(data.name || '').trim();
+    var price = Number(data.price);
+    var origRaw = data.originalPrice;
+    var originalPrice = (origRaw === '' || origRaw === null || origRaw === undefined) ? price : Number(origRaw);
+    var stock = Number(data.stock);
+    var category = String(data.category || '').trim();
+
+    if (name.length < 2) {
+      return { ok: false, error: 'Please enter a product name (at least 2 characters).' };
+    }
+    if (!category) {
+      return { ok: false, error: 'Please choose a product category.' };
+    }
+    if (isNaN(price) || price <= 0) {
+      return { ok: false, error: 'Please enter a valid selling price greater than 0.' };
+    }
+    if (isNaN(originalPrice) || originalPrice < 0) {
+      return { ok: false, error: 'Original price cannot be negative.' };
+    }
+    if (isNaN(stock) || stock < 0) {
+      return { ok: false, error: 'Please enter a valid stock quantity (0 or more).' };
+    }
+    return { ok: true };
+  }
+
+  function buildNewProductRecord(input, idGeneratorFn) {
+    var data = input || {};
+    var validation = validateNewProductInput(data);
+    if (!validation.ok) {
+      throw new Error(validation.error);
+    }
+
+    var name = String(data.name).trim();
+    var wbCategory = String(data.wbCategory || '').trim();
+    var category = String(data.category || (wbCategory ? WB_CATEGORY_STOREFRONT_MAP[wbCategory] : '') || 'Skincare').trim();
+    var subcategory = String(data.subcategory || 'Signature').trim();
+    var brand = String(data.brand || 'NAYZORA Atelier').trim();
+    var price = roundMoney(Number(data.price));
+    var rawOrig = data.originalPrice;
+    var parsedOrig = (rawOrig === '' || rawOrig === null || rawOrig === undefined) ? price : roundMoney(Number(rawOrig));
+    var originalPrice = Math.max(price, parsedOrig);
+    var stock = Math.max(0, parseInt(data.stock, 10) || 0);
+    var size = String(data.size || '50 ml').trim();
+    var qualityGrade = QUALITY_GRADES.indexOf(data.qualityGrade) !== -1 ? data.qualityGrade : 'Botanical Reserve';
+    var image = String(data.image || '').trim() || 'src/assets/images/skincare_moisturizer_jar_1796442174367.jpg';
+    var description = String(data.description || '').trim() || 'Crafted in small batches by NAYZORA BEAUTY for luminous everyday rituals.';
+    var ingredients = String(data.ingredients || '').trim() || 'Botanical actives, hyaluronic moisture complex, and clean emollients.';
+    var usage = String(data.usage || '').trim() || 'Apply gently as part of your daily beauty ritual.';
+
+    var benefits = [];
+    if (Array.isArray(data.benefits)) {
+      benefits = data.benefits.map(function (b) { return String(b || '').trim(); }).filter(Boolean);
+    } else if (typeof data.benefits === 'string' && data.benefits.trim()) {
+      benefits = data.benefits.split(/\r?\n/).map(function (b) { return b.trim(); }).filter(Boolean);
+    }
+    if (!benefits.length) {
+      benefits = ['Dermatologically tested gentle formula', '100% cruelty-free small-batch blend'];
+    }
+
+    var id = typeof idGeneratorFn === 'function'
+      ? idGeneratorFn()
+      : ('NZP-U-' + Date.now().toString(36).toUpperCase());
+    var skuPrefix = category.slice(0, 2).toUpperCase() || 'NZ';
+
+    var keywords = [
+      name.toLowerCase(),
+      brand.toLowerCase(),
+      category.toLowerCase(),
+      subcategory.toLowerCase()
+    ];
+    if (wbCategory) {
+      keywords.push(wbCategory.toLowerCase());
+      keywords.push('girls & women');
+      if (wbCategory === 'Creams & Facials') {
+        keywords.push('cream & fascias', 'creams and facials', 'all sets');
+      }
+    }
+
+    return {
+      id: id,
+      sku: 'NZ-' + skuPrefix + '-' + id.slice(-4),
+      name: name,
+      brand: brand,
+      category: category,
+      wbCategory: wbCategory || '',
+      subcategory: subcategory,
+      qualityGrade: qualityGrade,
+      price: price,
+      originalPrice: originalPrice,
+      rating: 4.9,
+      reviewCount: 1,
+      stock: stock,
+      size: size,
+      image: image,
+      gallery: [image],
+      description: description,
+      ingredients: ingredients,
+      benefits: benefits,
+      usage: usage,
+      keywords: keywords.filter(Boolean),
+      status: data.status === 'Inactive' ? 'Inactive' : 'Active',
+      featured: Boolean(data.featured),
+      bestSeller: Boolean(data.bestSeller),
+      newArrival: data.newArrival !== undefined ? Boolean(data.newArrival) : true,
+      userAdded: true,
+      createdAt: String(data.createdAt || new Date().toISOString().slice(0, 10)),
+      reviews: []
+    };
+  }
+
   return {
     LOW_STOCK_THRESHOLD: LOW_STOCK_THRESHOLD,
     QUALITY_GRADES: QUALITY_GRADES,
     ORDER_STATUSES: ORDER_STATUSES,
     ORDER_STAGE_DESCRIPTIONS: ORDER_STAGE_DESCRIPTIONS,
     COLOR_EDITION_PALETTE: COLOR_EDITION_PALETTE,
+    WB_CATEGORY_STOREFRONT_MAP: WB_CATEGORY_STOREFRONT_MAP,
+    SUBCATEGORY_SUGGESTIONS_BY_WB_CATEGORY: SUBCATEGORY_SUGGESTIONS_BY_WB_CATEGORY,
     getProductQualityGrade: getProductQualityGrade,
     formatCurrency: formatCurrency,
     getDiscountPercent: getDiscountPercent,
@@ -892,6 +1043,8 @@
     getDeliveryProcessGuide: getDeliveryProcessGuide,
     createQuickViewStore: createQuickViewStore,
     ensureDistinctProductColors: ensureDistinctProductColors,
+    validateNewProductInput: validateNewProductInput,
+    buildNewProductRecord: buildNewProductRecord,
     validateEmail: validateEmail,
     validatePhone: validatePhone,
     validatePinCode: validatePinCode

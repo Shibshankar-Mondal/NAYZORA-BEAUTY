@@ -97,13 +97,33 @@
     if (changed) Storage.saveData(Storage.KEYS.PRODUCTS, existing);
   }
 
+  function loadWomensProducts(Data) {
+    var base = Data.PRODUCTS.slice();
+    var byId = {};
+    base.forEach(function (p) { byId[p.id] = p; });
+
+    var Storage = window.NayzoraStorage;
+    var stored = Storage ? Storage.getData(Storage.KEYS.PRODUCTS, []) : [];
+    var extra = [];
+    if (Array.isArray(stored)) {
+      stored.forEach(function (item) {
+        if (!item || !item.id || item.status === 'Inactive') return;
+        if (byId[item.id]) return;
+        if (item.wbCategory && Data.CATEGORIES.indexOf(item.wbCategory) !== -1) {
+          extra.push(item);
+        }
+      });
+    }
+    return extra.concat(base);
+  }
+
   function initWomensBeautySection() {
     var mount = document.getElementById('womensBeautyMount');
     var Data = window.NayzoraWomensBeautyData;
     if (!mount || !Data || !Array.isArray(Data.PRODUCTS)) return;
 
-    var allProducts = Data.PRODUCTS.slice();
-    refreshStoredWbImages(allProducts);
+    refreshStoredWbImages(Data.PRODUCTS);
+    var allProducts = loadWomensProducts(Data);
 
     var state = {
       category: 'All',
@@ -114,11 +134,26 @@
       activeModalProductId: null
     };
 
-    // Precompute counts per category
-    var catCounts = { All: allProducts.length };
-    Data.CATEGORIES.forEach(function (cat) {
-      catCounts[cat] = allProducts.filter(function (p) { return p.wbCategory === cat; }).length;
-    });
+    var catCounts = {};
+    function recomputeCategoryCounts() {
+      catCounts = { All: allProducts.length };
+      Data.CATEGORIES.forEach(function (cat) {
+        catCounts[cat] = allProducts.filter(function (p) { return p.wbCategory === cat; }).length;
+      });
+      var metricTotal = document.getElementById('wbTotalCountMetric');
+      if (metricTotal) metricTotal.textContent = String(allProducts.length);
+      var subtitleEl = document.getElementById('wbSubtitleCount');
+      if (subtitleEl) subtitleEl.textContent = String(allProducts.length);
+      var tabsEl = document.getElementById('wbCategoryTabs');
+      if (tabsEl) {
+        tabsEl.querySelectorAll('.wb-cat-tab').forEach(function (tab) {
+          var cat = tab.getAttribute('data-wb-cat');
+          var countSpan = tab.querySelector('.wb-cat-tab-count');
+          if (countSpan) countSpan.textContent = '(' + (catCounts[cat] || 0) + ')';
+        });
+      }
+    }
+    recomputeCategoryCounts();
 
     // Build section shell once
     mount.innerHTML =
@@ -127,10 +162,10 @@
           '<div class="wb-header-copy">' +
             '<span class="wb-kicker">Girls &amp; Women Curated Beauty Boutique</span>' +
             '<h2 class="wb-title" id="wbSectionHeading">Girls &amp; Women Beauty &amp; Personal Care Collection</h2>' +
-            '<p class="wb-subtitle">Explore ' + allProducts.length + ' original luxury beauty, makeup, skincare, creams &amp; facials (all sets for girls &amp; women), hair, body, nail, fragrance, beauty tool, and Korean gift essentials.</p>' +
+            '<p class="wb-subtitle">Explore <span id="wbSubtitleCount">' + allProducts.length + '</span> original luxury beauty, makeup, skincare, creams &amp; facials (all sets for girls &amp; women), hair, body, nail, fragrance, beauty tool, and Korean gift essentials.</p>' +
           '</div>' +
           '<div class="wb-summary-metrics" aria-label="Collection overview">' +
-            '<div class="wb-metric"><strong>' + allProducts.length + '</strong><span>Original Products</span></div>' +
+            '<div class="wb-metric"><strong id="wbTotalCountMetric">' + allProducts.length + '</strong><span>Original Products</span></div>' +
             '<div class="wb-metric-divider" aria-hidden="true"></div>' +
             '<div class="wb-metric"><strong>' + Data.CATEGORIES.length + '</strong><span>Beauty Categories</span></div>' +
             '<div class="wb-metric-divider" aria-hidden="true"></div>' +
@@ -174,6 +209,7 @@
                 '<option value="rating">Customer Ratings</option>' +
               '</select>' +
             '</div>' +
+            '<button type="button" class="wb-btn-primary wb-add-prod-btn" id="wbAddProductBtn">+ Add New Product</button>' +
           '</div>' +
         '</div>' +
 
@@ -620,6 +656,36 @@
       if (detailBtn) {
         openDetailModal(detailBtn.getAttribute('data-wb-details'));
       }
+    });
+
+    var wbAddBtn = document.getElementById('wbAddProductBtn');
+    if (wbAddBtn) {
+      wbAddBtn.addEventListener('click', function () {
+        if (window.NayzoraProducts && window.NayzoraProducts.openAddProductModal) {
+          window.NayzoraProducts.openAddProductModal({
+            wbCategory: state.category !== 'All' ? state.category : 'Creams & Facials',
+            subcategory: state.subcategory !== 'All' ? state.subcategory : ''
+          });
+        } else {
+          window.location.href = 'shop.html?add=1';
+        }
+      });
+    }
+
+    document.addEventListener('nayzora:products-updated', function (ev) {
+      var created = ev && ev.detail && ev.detail.product;
+      allProducts = loadWomensProducts(Data);
+      recomputeCategoryCounts();
+      if (created && created.wbCategory && Data.CATEGORIES.indexOf(created.wbCategory) !== -1) {
+        state.category = created.wbCategory;
+        state.subcategory = 'All';
+        state.sort = 'newest';
+        state.visibleLimit = 20;
+        if (sortSelect) sortSelect.value = 'newest';
+      }
+      updateTabStates();
+      renderSubcategories();
+      renderGrid();
     });
 
     document.getElementById('wbModalCloseBtn').addEventListener('click', closeDetailModal);

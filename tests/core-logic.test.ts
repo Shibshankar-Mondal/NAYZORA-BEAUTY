@@ -367,5 +367,64 @@ test('getShowcaseChapterForTime maps playback timestamps to product chapters and
   assert.ok(fs.statSync(webmPath).size > 500_000, 'Showcase WebM must be a real high-quality video file');
 });
 
+test('validateNewProductInput rejects missing name/category or invalid price/stock and accepts valid input', () => {
+  assert.equal(Logic.validateNewProductInput({ name: 'A', category: 'Skincare', price: 999, stock: 10 }).ok, false);
+  assert.equal(Logic.validateNewProductInput({ name: 'Saffron Cream', category: '', price: 999, stock: 10 }).ok, false);
+  assert.equal(Logic.validateNewProductInput({ name: 'Saffron Cream', category: 'Skincare', price: 0, stock: 10 }).ok, false);
+  assert.equal(Logic.validateNewProductInput({ name: 'Saffron Cream', category: 'Skincare', price: 999, originalPrice: -5, stock: 10 }).ok, false);
+  assert.equal(Logic.validateNewProductInput({ name: 'Saffron Cream', category: 'Skincare', price: 999, stock: -1 }).ok, false);
 
+  const valid = Logic.validateNewProductInput({
+    name: 'Royal Rose & Saffron Night Cream',
+    category: 'Skincare',
+    wbCategory: 'Creams & Facials',
+    price: 1299,
+    originalPrice: 1599,
+    stock: 25
+  });
+  assert.equal(valid.ok, true);
+});
 
+test('buildNewProductRecord normalizes fields, parses benefits, maps Creams & Facials keywords, and generates deterministic SKU/ID', () => {
+  const record = Logic.buildNewProductRecord(
+    {
+      name: 'Kashmiri Saffron Bridal Facial Kit',
+      brand: 'NAYZORA Atelier',
+      wbCategory: 'Creams & Facials',
+      category: 'Skincare',
+      subcategory: 'Facial Kits & Sets',
+      price: 1899,
+      originalPrice: 1499,
+      stock: 18,
+      size: '5-Step Set',
+      qualityGrade: 'Couture Atelier',
+      image: 'src/assets/images/skincare_white_4piece_1796530072036.jpg',
+      benefits: 'Brightens complexion\nDeep barrier hydration\n\nIncludes rose mist',
+      featured: true,
+      bestSeller: false,
+      newArrival: true,
+      createdAt: '2026-12-16'
+    },
+    () => 'NZP-9001'
+  );
+
+  assert.equal(record.id, 'NZP-9001');
+  assert.equal(record.sku, 'NZ-SK-9001');
+  assert.equal(record.wbCategory, 'Creams & Facials');
+  assert.equal(record.category, 'Skincare');
+  assert.equal(record.subcategory, 'Facial Kits & Sets');
+  assert.equal(record.originalPrice, 1899);
+  assert.equal(record.qualityGrade, 'Couture Atelier');
+  assert.deepEqual(record.benefits, [
+    'Brightens complexion',
+    'Deep barrier hydration',
+    'Includes rose mist'
+  ]);
+  assert.equal(record.featured, true);
+  assert.equal(record.newArrival, true);
+  assert.equal(record.userAdded, true);
+  assert.ok(record.keywords.includes('creams & facials'));
+  assert.ok(record.keywords.includes('cream & fascias'));
+  assert.equal(Logic.WB_CATEGORY_STOREFRONT_MAP['Creams & Facials'], 'Skincare');
+  assert.ok(Logic.SUBCATEGORY_SUGGESTIONS_BY_WB_CATEGORY['Creams & Facials'].includes('Facial Kits & Sets'));
+});

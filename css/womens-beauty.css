@@ -348,6 +348,12 @@
   border-color: var(--wb-rose);
 }
 
+.wb-add-prod-btn {
+  min-height: 42px;
+  padding: 9px 18px;
+  font-weight: 600;
+}
+
 /* Product Grid */
 .wb-grid {
   display: grid;

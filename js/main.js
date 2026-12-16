@@ -411,6 +411,17 @@
         } else if (window.NayzoraProducts) {
           window.NayzoraProducts.openQuickView(qvId);
         }
+        return;
+      }
+      var addProdTrigger = e.target.closest('[data-open-add-product]');
+      if (addProdTrigger) {
+        e.preventDefault();
+        if (window.NayzoraProducts && window.NayzoraProducts.openAddProductModal) {
+          window.NayzoraProducts.openAddProductModal({
+            category: addProdTrigger.getAttribute('data-default-category') || undefined,
+            wbCategory: addProdTrigger.getAttribute('data-default-wb-category') || undefined
+          });
+        }
       }
     });
 
@@ -420,6 +431,9 @@
           window.NayzoraQuickView.close();
         } else if (window.NayzoraProducts) {
           window.NayzoraProducts.closeQuickView();
+        }
+        if (window.NayzoraProducts && window.NayzoraProducts.closeAddProductModal) {
+          window.NayzoraProducts.closeAddProductModal();
         }
       }
     });
@@ -651,38 +665,42 @@
 
     initHeroShowcaseFilm();
 
-    // Categories
-    var catGrid = document.getElementById('homeCategoriesGrid');
-    var products = window.NayzoraProducts.getAllProducts(false);
-    var categories = Storage.getData(Storage.KEYS.CATEGORIES, []).filter(function (c) { return c.status !== 'Inactive'; });
-    if (catGrid) {
-      catGrid.innerHTML = categories.map(function (cat) {
-        var count = products.filter(function (p) { return p.category.toLowerCase() === cat.name.toLowerCase(); }).length;
-        var pageHref = cat.page || ('shop.html?category=' + encodeURIComponent(cat.name));
-        return (
-          '<a class="category-card" href="' + esc(pageHref) + '">' +
-            '<div class="category-card-media">' +
-              '<img src="' + esc(cat.image) + '" alt="' + esc(cat.name) + '" loading="lazy" onerror="window.NayzoraApp.handleImgError(this)">' +
-            '</div>' +
-            '<div class="category-card-body">' +
-              '<div class="category-card-title">' + esc(cat.name) + '</div>' +
-              '<div class="category-card-count">' + count + ' essentials</div>' +
-            '</div>' +
-          '</a>'
-        );
-      }).join('');
+    function renderHomeCatalogSections() {
+      var catGrid = document.getElementById('homeCategoriesGrid');
+      var products = window.NayzoraProducts.getAllProducts(false);
+      var categories = Storage.getData(Storage.KEYS.CATEGORIES, []).filter(function (c) { return c.status !== 'Inactive'; });
+      if (catGrid) {
+        catGrid.innerHTML = categories.map(function (cat) {
+          var count = products.filter(function (p) { return p.category.toLowerCase() === cat.name.toLowerCase(); }).length;
+          var pageHref = cat.page || ('shop.html?category=' + encodeURIComponent(cat.name));
+          return (
+            '<a class="category-card" href="' + esc(pageHref) + '">' +
+              '<div class="category-card-media">' +
+                '<img src="' + esc(cat.image) + '" alt="' + esc(cat.name) + '" loading="lazy" onerror="window.NayzoraApp.handleImgError(this)">' +
+              '</div>' +
+              '<div class="category-card-body">' +
+                '<div class="category-card-title">' + esc(cat.name) + '</div>' +
+                '<div class="category-card-count">' + count + ' essentials</div>' +
+              '</div>' +
+            '</a>'
+          );
+        }).join('');
+      }
+
+      var featured = products.filter(function (p) { return p.featured; }).slice(0, 8);
+      var bestSellers = products.filter(function (p) { return p.bestSeller; }).slice(0, 8);
+      var newArrivals = products.filter(function (p) { return p.newArrival; }).slice(0, 8);
+
+      window.NayzoraProducts.renderProductGrid(document.getElementById('homeFeaturedGrid'), featured.length ? featured : products.slice(0, 4));
+      window.NayzoraProducts.renderProductGrid(document.getElementById('homeBestSellersGrid'), bestSellers.length ? bestSellers : products.slice(4, 8));
+      window.NayzoraProducts.renderProductGrid(document.getElementById('homeNewArrivalsGrid'), newArrivals.length ? newArrivals : products.slice(8, 12));
     }
 
-    // Featured, Best Sellers, New Arrivals (8 per section to showcase expanded 52-product catalog)
-    var featured = products.filter(function (p) { return p.featured; }).slice(0, 8);
-    var bestSellers = products.filter(function (p) { return p.bestSeller; }).slice(0, 8);
-    var newArrivals = products.filter(function (p) { return p.newArrival; }).slice(0, 8);
-
-    window.NayzoraProducts.renderProductGrid(document.getElementById('homeFeaturedGrid'), featured.length ? featured : products.slice(0, 4));
-    window.NayzoraProducts.renderProductGrid(document.getElementById('homeBestSellersGrid'), bestSellers.length ? bestSellers : products.slice(4, 8));
-    window.NayzoraProducts.renderProductGrid(document.getElementById('homeNewArrivalsGrid'), newArrivals.length ? newArrivals : products.slice(8, 12));
+    renderHomeCatalogSections();
+    document.addEventListener('nayzora:products-updated', renderHomeCatalogSections);
 
     // Customer Reviews
+    var products = window.NayzoraProducts.getAllProducts(false);
     var revGrid = document.getElementById('homeReviewsGrid');
     if (revGrid) {
       var reviews = Storage.getData(Storage.KEYS.REVIEWS, []).filter(function (r) { return r.status === 'Approved'; }).slice(0, 3);

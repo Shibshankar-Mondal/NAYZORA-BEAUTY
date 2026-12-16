@@ -390,6 +390,385 @@
     quickViewStore.close();
   }
 
+  var STUDIO_IMAGE_PRESETS = [
+    { label: 'Creams & Facials — Velvet Ceramide Jar', path: 'src/assets/images/skincare_moisturizer_jar_1796442174367.jpg', cat: 'Creams & Facials' },
+    { label: 'Creams & Facials — 4-Step Porcelain Ritual Set', path: 'src/assets/images/skincare_white_4piece_1796530072036.jpg', cat: 'Creams & Facials' },
+    { label: 'Skincare — 24K Botanical Radiance Serum', path: 'src/assets/images/skincare_serum_photo_1796184487761.jpg', cat: 'Skincare' },
+    { label: 'Skincare — Pastel Peptide Serum Trio', path: 'src/assets/images/skincare_pastel_serums_1796530075091.jpg', cat: 'Skincare' },
+    { label: 'Skincare — Purifying Cleanser Pump', path: 'src/assets/images/skincare_cleanser_pump_1796442172779.jpg', cat: 'Skincare' },
+    { label: 'Skincare — Dew-Shield SPF 50+ Tube', path: 'src/assets/images/skincare_sunscreen_tube_1796442175580.jpg', cat: 'Skincare' },
+    { label: 'Korean & Gift Sets — Seoul Glass-Skin Kit', path: 'src/assets/images/skincare_korean_set_1796442175234.jpg', cat: 'Premium Beauty Collection' },
+    { label: 'Makeup — Silk Matte Lipstick', path: 'src/assets/images/makeup_lipstick_photo_1796184487870.jpg', cat: 'Lip Products' },
+    { label: 'Makeup — Cashmere Liquid Lipsticks', path: 'src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg', cat: 'Lip Products' },
+    { label: 'Makeup — Rosewood Blush Compact', path: 'src/assets/images/makeup_blush_compact_1796442178828.jpg', cat: 'Face & Makeup' },
+    { label: 'Makeup — Luminous Primer & BB Veil', path: 'src/assets/images/makeup_bb_cc_primer_1796443490570.jpg', cat: 'Face & Makeup' },
+    { label: 'Makeup — Bridal Trousseau Collection', path: 'src/assets/images/makeup_bridal_kit_1796443489366.jpg', cat: 'Premium Beauty Collection' },
+    { label: 'Makeup — Eye & Brow Couture Palette', path: 'src/assets/images/women_eye_makeup_1796414836004.jpg', cat: 'Eye & Brow Makeup' },
+    { label: 'Haircare — Botanical Shampoo & Mask Duo', path: 'src/assets/images/haircare_shampoo_set_1796442177064.jpg', cat: 'Hair Care' },
+    { label: 'Haircare — Argan Crown Elixir', path: 'src/assets/images/haircare_elixir_photo_1796184489600.jpg', cat: 'Hair Care' },
+    { label: 'Bath & Body — Whipped Shea Body Butter', path: 'src/assets/images/bath_body_butter_photo_1796184491091.jpg', cat: 'Body Care' },
+    { label: 'Nail Care — Botanical Gloss Atelier', path: 'src/assets/images/women_nail_care_1796414836287.jpg', cat: 'Nail Care' },
+    { label: 'Fragrance — Santal & Jasmine Eau de Parfum', path: 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg', cat: 'Fragrances' },
+    { label: 'Beauty Tools — Rose Quartz & Brush Suite', path: 'src/assets/images/women_beauty_tools_1796414837847.jpg', cat: 'Beauty Tools & Accessories' }
+  ];
+
+  function getDefaultPresetForCategory(catOrWb) {
+    var target = String(catOrWb || '').toLowerCase();
+    var matched = STUDIO_IMAGE_PRESETS.find(function (p) {
+      return p.cat.toLowerCase() === target;
+    });
+    if (matched) return matched.path;
+    if (target.indexOf('makeup') !== -1) return 'src/assets/images/makeup_blush_compact_1796442178828.jpg';
+    if (target.indexOf('hair') !== -1) return 'src/assets/images/haircare_shampoo_set_1796442177064.jpg';
+    if (target.indexOf('bath') !== -1 || target.indexOf('body') !== -1) return 'src/assets/images/bath_body_butter_photo_1796184491091.jpg';
+    if (target.indexOf('fragrance') !== -1) return 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg';
+    return 'src/assets/images/skincare_moisturizer_jar_1796442174367.jpg';
+  }
+
+  function ensureAddProductModal() {
+    var modal = document.getElementById('nayzoraAddProductModal');
+    if (modal) return modal;
+
+    var wbCategories = Object.keys(Logic.WB_CATEGORY_STOREFRONT_MAP || {});
+    var storefrontCats = ['Skincare', 'Makeup', 'Haircare', 'Bath & Body', 'Fragrance'];
+    var storedCats = Storage.getData(Storage.KEYS.CATEGORIES, []);
+    if (Array.isArray(storedCats) && storedCats.length) {
+      storefrontCats = storedCats.filter(function (c) { return c.status !== 'Inactive'; }).map(function (c) { return c.name; });
+    }
+
+    modal = document.createElement('div');
+    modal.id = 'nayzoraAddProductModal';
+    modal.className = 'modal-overlay';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Add New Product');
+    modal.setAttribute('aria-hidden', 'true');
+
+    modal.innerHTML =
+      '<div class="modal-dialog add-product-dialog">' +
+        '<button type="button" class="modal-close" id="npModalCloseBtn" aria-label="Close add product form">×</button>' +
+        '<div class="add-product-head">' +
+          '<span class="section-kicker" style="margin-bottom:4px">NAYZORA BEAUTY CATALOG STUDIO</span>' +
+          '<h2>Add New Beauty Product</h2>' +
+          '<p>Publish a new essence, cream, facial kit, or ritual directly to the storefront and Girls &amp; Women collection.</p>' +
+        '</div>' +
+        '<form id="npModalForm" class="add-product-form" novalidate>' +
+          '<div class="add-product-body">' +
+            '<div class="add-product-grid-2">' +
+              '<div class="form-group">' +
+                '<label for="npName">Product Name *</label>' +
+                '<input type="text" id="npName" class="form-control" placeholder="e.g. Royal Saffron Night Repair Cream" required>' +
+              '</div>' +
+              '<div class="form-group">' +
+                '<label for="npBrand">Brand / Collection Line</label>' +
+                '<input type="text" id="npBrand" class="form-control" value="NAYZORA Atelier" placeholder="NAYZORA Atelier">' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="add-product-grid-3">' +
+              '<div class="form-group">' +
+                '<label for="npWbCategory">Girls &amp; Women Collection</label>' +
+                '<select id="npWbCategory" class="form-control">' +
+                  '<option value="">Storefront Department Only</option>' +
+                  wbCategories.map(function (cat) {
+                    return '<option value="' + escapeHtml(cat) + '">' + escapeHtml(cat) + '</option>';
+                  }).join('') +
+                '</select>' +
+              '</div>' +
+              '<div class="form-group">' +
+                '<label for="npCategory">Storefront Department *</label>' +
+                '<select id="npCategory" class="form-control">' +
+                  storefrontCats.map(function (cat) {
+                    return '<option value="' + escapeHtml(cat) + '">' + escapeHtml(cat) + '</option>';
+                  }).join('') +
+                '</select>' +
+              '</div>' +
+              '<div class="form-group">' +
+                '<label for="npSubcategory">Sub-Category</label>' +
+                '<input type="text" id="npSubcategory" class="form-control" list="npSubcatSuggestions" placeholder="e.g. Day Creams, Facial Kits & Sets">' +
+                '<datalist id="npSubcatSuggestions"></datalist>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="add-product-grid-4">' +
+              '<div class="form-group">' +
+                '<label for="npPrice">Selling Price (₹) *</label>' +
+                '<input type="number" id="npPrice" class="form-control" min="1" placeholder="1299" required>' +
+              '</div>' +
+              '<div class="form-group">' +
+                '<label for="npOriginalPrice">Original MRP (₹)</label>' +
+                '<input type="number" id="npOriginalPrice" class="form-control" min="0" placeholder="1599">' +
+              '</div>' +
+              '<div class="form-group">' +
+                '<label for="npStock">Stock Units *</label>' +
+                '<input type="number" id="npStock" class="form-control" min="0" value="25" required>' +
+              '</div>' +
+              '<div class="form-group">' +
+                '<label for="npSize">Size / Volume</label>' +
+                '<input type="text" id="npSize" class="form-control" value="50 ml" placeholder="50 ml / 1 Set">' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="add-product-media-box">' +
+              '<div class="add-product-media-preview">' +
+                '<img id="npImgPreview" src="src/assets/images/skincare_moisturizer_jar_1796442174367.jpg" alt="New product preview" onerror="window.NayzoraApp && window.NayzoraApp.handleImgError(this)">' +
+              '</div>' +
+              '<div class="add-product-media-fields">' +
+                '<div class="add-product-grid-2">' +
+                  '<div class="form-group" style="margin-bottom:0">' +
+                    '<label for="npImagePreset">Studio Photography Preset</label>' +
+                    '<select id="npImagePreset" class="form-control">' +
+                      STUDIO_IMAGE_PRESETS.map(function (p) {
+                        return '<option value="' + escapeHtml(p.path) + '">' + escapeHtml(p.label) + '</option>';
+                      }).join('') +
+                    '</select>' +
+                  '</div>' +
+                  '<div class="form-group" style="margin-bottom:0">' +
+                    '<label for="npQualityGrade">Quality Grade</label>' +
+                    '<select id="npQualityGrade" class="form-control">' +
+                      '<option value="Daily Essential">Daily Essential</option>' +
+                      '<option value="Botanical Reserve" selected>Botanical Reserve</option>' +
+                      '<option value="Clinical Pro">Clinical Pro</option>' +
+                      '<option value="Couture Atelier">Couture Atelier</option>' +
+                    '</select>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="add-product-upload-row">' +
+                  '<input type="text" id="npImage" class="form-control" value="src/assets/images/skincare_moisturizer_jar_1796442174367.jpg" aria-label="Custom image URL or path" placeholder="Image URL or path">' +
+                  '<label class="btn btn-outline btn-sm add-product-upload-btn">' +
+                    '<span>Upload Photo</span>' +
+                    '<input type="file" id="npImageFile" accept="image/*" hidden>' +
+                  '</label>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="form-group">' +
+              '<label for="npDescription">Product Description</label>' +
+              '<textarea id="npDescription" class="form-control" style="min-height:76px" placeholder="Describe the texture, botanical finish, and ritual..."></textarea>' +
+            '</div>' +
+
+            '<div class="add-product-grid-2">' +
+              '<div class="form-group">' +
+                '<label for="npIngredients">Key Ingredients</label>' +
+                '<input type="text" id="npIngredients" class="form-control" placeholder="Saffron Extract, Niacinamide 5%, Ceramide NP">' +
+              '</div>' +
+              '<div class="form-group">' +
+                '<label for="npUsage">How to Use</label>' +
+                '<input type="text" id="npUsage" class="form-control" placeholder="Massage gently onto cleansed skin morning and night.">' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="form-group">' +
+              '<label for="npBenefits">Key Benefits (One per line)</label>' +
+              '<textarea id="npBenefits" class="form-control" style="min-height:64px" placeholder="Brightens dull skin tone&#10;Locks in 72-hour botanical moisture"></textarea>' +
+            '</div>' +
+
+            '<div class="add-product-flags">' +
+              '<label><input type="checkbox" id="npNewArrival" checked><span>New Arrival</span></label>' +
+              '<label><input type="checkbox" id="npFeatured"><span>Featured Collection</span></label>' +
+              '<label><input type="checkbox" id="npBestSeller"><span>Best Seller</span></label>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="add-product-bottom">' +
+            '<p class="form-feedback" id="npFormFeedback" role="status"></p>' +
+            '<div class="add-product-footer">' +
+              '<button type="button" class="btn btn-outline" id="npCancelBtn">Cancel</button>' +
+              '<button type="submit" class="btn btn-primary" id="npSubmitBtn">Publish Product</button>' +
+            '</div>' +
+          '</div>' +
+        '</form>' +
+      '</div>';
+
+    document.body.appendChild(modal);
+
+    var wbSelect = document.getElementById('npWbCategory');
+    var catSelect = document.getElementById('npCategory');
+    var subcatList = document.getElementById('npSubcatSuggestions');
+    var presetSelect = document.getElementById('npImagePreset');
+    var imgInput = document.getElementById('npImage');
+    var imgFile = document.getElementById('npImageFile');
+    var imgPreview = document.getElementById('npImgPreview');
+    var form = document.getElementById('npModalForm');
+    var feedback = document.getElementById('npFormFeedback');
+    var customImgEdited = false;
+
+    function syncSubcategorySuggestions() {
+      if (!subcatList) return;
+      var wbCat = wbSelect.value;
+      var map = Logic.SUBCATEGORY_SUGGESTIONS_BY_WB_CATEGORY || {};
+      var suggestions = wbCat && map[wbCat]
+        ? map[wbCat]
+        : (map['Creams & Facials'] || ['Day Creams', 'Night Creams', 'Facial Kits & Sets']);
+      subcatList.innerHTML = suggestions.map(function (s) {
+        return '<option value="' + escapeHtml(s) + '"></option>';
+      }).join('');
+    }
+
+    wbSelect.addEventListener('change', function () {
+      var wbCat = wbSelect.value;
+      if (wbCat && Logic.WB_CATEGORY_STOREFRONT_MAP && Logic.WB_CATEGORY_STOREFRONT_MAP[wbCat]) {
+        catSelect.value = Logic.WB_CATEGORY_STOREFRONT_MAP[wbCat];
+      }
+      if (!customImgEdited) {
+        var presetPath = getDefaultPresetForCategory(wbCat || catSelect.value);
+        presetSelect.value = presetPath;
+        imgInput.value = presetPath;
+        imgPreview.src = presetPath;
+      }
+      syncSubcategorySuggestions();
+    });
+
+    catSelect.addEventListener('change', function () {
+      if (!customImgEdited && !wbSelect.value) {
+        var presetPath = getDefaultPresetForCategory(catSelect.value);
+        presetSelect.value = presetPath;
+        imgInput.value = presetPath;
+        imgPreview.src = presetPath;
+      }
+    });
+
+    presetSelect.addEventListener('change', function () {
+      customImgEdited = false;
+      imgInput.value = presetSelect.value;
+      imgPreview.src = presetSelect.value;
+    });
+
+    imgInput.addEventListener('input', function () {
+      customImgEdited = true;
+      var val = imgInput.value.trim();
+      if (val) imgPreview.src = val;
+    });
+
+    imgFile.addEventListener('change', function () {
+      var file = imgFile.files && imgFile.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        if (ev.target && ev.target.result) {
+          customImgEdited = true;
+          imgInput.value = ev.target.result;
+          imgPreview.src = ev.target.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal || e.target.closest('#npModalCloseBtn') || e.target.closest('#npCancelBtn')) {
+        closeAddProductModal();
+      }
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      feedback.className = 'form-feedback';
+      feedback.textContent = '';
+
+      var payload = {
+        name: document.getElementById('npName').value,
+        brand: document.getElementById('npBrand').value,
+        wbCategory: wbSelect.value,
+        category: catSelect.value,
+        subcategory: document.getElementById('npSubcategory').value,
+        price: document.getElementById('npPrice').value,
+        originalPrice: document.getElementById('npOriginalPrice').value,
+        stock: document.getElementById('npStock').value,
+        size: document.getElementById('npSize').value,
+        qualityGrade: document.getElementById('npQualityGrade').value,
+        image: imgInput.value,
+        description: document.getElementById('npDescription').value,
+        ingredients: document.getElementById('npIngredients').value,
+        usage: document.getElementById('npUsage').value,
+        benefits: document.getElementById('npBenefits').value,
+        featured: document.getElementById('npFeatured').checked,
+        bestSeller: document.getElementById('npBestSeller').checked,
+        newArrival: document.getElementById('npNewArrival').checked
+      };
+
+      var validation = Logic.validateNewProductInput(payload);
+      if (!validation.ok) {
+        feedback.className = 'form-feedback error';
+        feedback.textContent = validation.error;
+        return;
+      }
+
+      var created = Logic.buildNewProductRecord(payload, function () {
+        return Storage.generateId('NZP');
+      });
+
+      var existing = Storage.getData(Storage.KEYS.PRODUCTS, []);
+      existing.unshift(created);
+      Storage.saveData(Storage.KEYS.PRODUCTS, existing);
+
+      closeAddProductModal();
+      document.dispatchEvent(new CustomEvent('nayzora:products-updated', { detail: { product: created } }));
+
+      if (window.NayzoraApp && window.NayzoraApp.showToast) {
+        window.NayzoraApp.showToast('"' + created.name + '" published to catalog!');
+      }
+    });
+
+    syncSubcategorySuggestions();
+    modal._resetWithDefaults = function (defaults) {
+      var opts = defaults || {};
+      customImgEdited = false;
+      form.reset();
+      feedback.className = 'form-feedback';
+      feedback.textContent = '';
+
+      document.getElementById('npBrand').value = opts.brand || 'NAYZORA Atelier';
+      document.getElementById('npStock').value = opts.stock !== undefined ? opts.stock : 25;
+      document.getElementById('npSize').value = opts.size || '50 ml';
+      document.getElementById('npNewArrival').checked = true;
+      document.getElementById('npFeatured').checked = Boolean(opts.featured);
+      document.getElementById('npBestSeller').checked = Boolean(opts.bestSeller);
+
+      if (opts.wbCategory && Logic.WB_CATEGORY_STOREFRONT_MAP && Logic.WB_CATEGORY_STOREFRONT_MAP[opts.wbCategory]) {
+        wbSelect.value = opts.wbCategory;
+        catSelect.value = Logic.WB_CATEGORY_STOREFRONT_MAP[opts.wbCategory];
+      } else {
+        wbSelect.value = opts.wbCategory || '';
+        if (opts.category) catSelect.value = opts.category;
+      }
+
+      if (opts.subcategory) {
+        document.getElementById('npSubcategory').value = opts.subcategory;
+      }
+
+      var defaultImg = getDefaultPresetForCategory(wbSelect.value || catSelect.value);
+      presetSelect.value = defaultImg;
+      imgInput.value = defaultImg;
+      imgPreview.src = defaultImg;
+      syncSubcategorySuggestions();
+    };
+
+    return modal;
+  }
+
+  function openAddProductModal(defaults) {
+    var modal = ensureAddProductModal();
+    if (typeof modal._resetWithDefaults === 'function') {
+      modal._resetWithDefaults(defaults);
+    }
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    var nameInput = document.getElementById('npName');
+    if (nameInput) {
+      window.setTimeout(function () { nameInput.focus(); }, 60);
+    }
+  }
+
+  function closeAddProductModal() {
+    var modal = document.getElementById('nayzoraAddProductModal');
+    if (!modal) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
   // Shop & Category Page Controller
   function initShopPage(fixedCategory) {
     var grid = document.getElementById('shopProductsGrid');
@@ -425,20 +804,23 @@
     }
 
     var brandListEl = document.getElementById('filterBrands');
-    if (brandListEl) {
+    function refreshBrandFilters() {
+      if (!brandListEl) return;
+      var currentProds = getAllProducts(false);
       var brands = ['All'];
-      all.forEach(function (p) {
+      currentProds.forEach(function (p) {
         if (p.brand && brands.indexOf(p.brand) === -1) brands.push(p.brand);
       });
       brandListEl.innerHTML = brands.map(function (b) {
         return (
           '<label class="filter-radio-label">' +
-            '<input type="radio" name="filterBrand" value="' + escapeHtml(b) + '"' + (b === 'All' ? ' checked' : '') + '>' +
+            '<input type="radio" name="filterBrand" value="' + escapeHtml(b) + '"' + (state.brand === b ? ' checked' : '') + '>' +
             '<span>' + escapeHtml(b) + '</span>' +
           '</label>'
         );
       }).join('');
     }
+    refreshBrandFilters();
 
     var searchInput = document.getElementById('shopSearchInput');
     var clearSearchBtn = document.getElementById('shopClearSearch');
@@ -575,6 +957,36 @@
     if (mobileToggle && sidebar) {
       mobileToggle.addEventListener('click', function () {
         sidebar.classList.toggle('open');
+      });
+    }
+
+    var shopAddBtn = document.getElementById('shopAddProductBtn');
+    if (shopAddBtn) {
+      shopAddBtn.addEventListener('click', function () {
+        openAddProductModal({
+          category: fixedCategory || (state.category !== 'All' ? state.category : 'Skincare')
+        });
+      });
+    }
+
+    document.addEventListener('nayzora:products-updated', function (ev) {
+      var created = ev && ev.detail && ev.detail.product;
+      refreshBrandFilters();
+      if (created && created.category && !fixedCategory && state.category !== 'All' && state.category !== created.category) {
+        state.category = 'All';
+        var allRadio = document.querySelector('input[name="filterCategory"][value="All"]');
+        if (allRadio) allRadio.checked = true;
+      }
+      if (sortSelect && created) {
+        state.sort = 'newest';
+        sortSelect.value = 'newest';
+      }
+      applyFilters();
+    });
+
+    if (params.get('add') === '1') {
+      openAddProductModal({
+        category: fixedCategory || (state.category !== 'All' ? state.category : 'Skincare')
       });
     }
 
@@ -797,6 +1209,7 @@
   }
 
   window.NayzoraProducts = {
+    STUDIO_IMAGE_PRESETS: STUDIO_IMAGE_PRESETS,
     getAllProducts: getAllProducts,
     getProductById: getProductById,
     formatPrice: formatPrice,
@@ -807,6 +1220,8 @@
     quickViewStore: quickViewStore,
     openQuickView: openQuickView,
     closeQuickView: closeQuickView,
+    openAddProductModal: openAddProductModal,
+    closeAddProductModal: closeAddProductModal,
     initShopPage: initShopPage,
     initProductDetailsPage: initProductDetailsPage
   };

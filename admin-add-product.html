@@ -30,14 +30,21 @@
               </div>
             </div>
 
-            <div class="form-row">
+            <div class="add-product-grid-3">
               <div class="form-group">
-                <label for="prodCategory">Category *</label>
+                <label for="prodWbCategory">Girls &amp; Women Collection</label>
+                <select id="prodWbCategory" class="form-control">
+                  <option value="">Storefront Department Only</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="prodCategory">Storefront Department *</label>
                 <select id="prodCategory" class="form-control"></select>
               </div>
               <div class="form-group">
                 <label for="prodSubcategory">Subcategory</label>
-                <input type="text" id="prodSubcategory" class="form-control" placeholder="e.g. Serum, Lipstick, Shampoo">
+                <input type="text" id="prodSubcategory" class="form-control" list="adminSubcatSuggestions" placeholder="e.g. Day Creams, Facial Kits &amp; Sets, Lipstick">
+                <datalist id="adminSubcatSuggestions"></datalist>
               </div>
             </div>
 
@@ -48,7 +55,7 @@
               </div>
               <div class="form-group">
                 <label for="prodOriginalPrice">Original Price (₹)</label>
-                <input type="number" id="prodOriginalPrice" class="form-control" min="1" placeholder="1199">
+                <input type="number" id="prodOriginalPrice" class="form-control" min="0" placeholder="1199">
               </div>
             </div>
 
@@ -63,19 +70,33 @@
               </div>
             </div>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label for="prodImage">Product Image Path / URL</label>
-                <input type="text" id="prodImage" class="form-control" value="src/assets/images/skincare_serum_photo_1796184487761.jpg">
+            <div class="add-product-media-box">
+              <div class="add-product-media-preview">
+                <img id="adminProdImgPreview" src="src/assets/images/skincare_serum_photo_1796184487761.jpg" alt="Product preview" onerror="window.NayzoraAdmin && window.NayzoraAdmin.handleImgError(this)">
               </div>
-              <div class="form-group">
-                <label for="prodQualityGrade">Product Quality Grade</label>
-                <select id="prodQualityGrade" class="form-control">
-                  <option value="Daily Essential">Daily Essential (Everyday Care)</option>
-                  <option value="Botanical Reserve" selected>Botanical Reserve (Artisan Cold-Pressed)</option>
-                  <option value="Clinical Pro">Clinical Pro (Derm-Active Grade)</option>
-                  <option value="Couture Atelier">Couture Atelier (Reserve Luxury)</option>
-                </select>
+              <div class="add-product-media-fields">
+                <div class="form-row" style="margin-bottom:0">
+                  <div class="form-group" style="margin-bottom:0">
+                    <label for="prodImagePreset">Studio Photography Preset</label>
+                    <select id="prodImagePreset" class="form-control"></select>
+                  </div>
+                  <div class="form-group" style="margin-bottom:0">
+                    <label for="prodQualityGrade">Product Quality Grade</label>
+                    <select id="prodQualityGrade" class="form-control">
+                      <option value="Daily Essential">Daily Essential (Everyday Care)</option>
+                      <option value="Botanical Reserve" selected>Botanical Reserve (Artisan Cold-Pressed)</option>
+                      <option value="Clinical Pro">Clinical Pro (Derm-Active Grade)</option>
+                      <option value="Couture Atelier">Couture Atelier (Reserve Luxury)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="add-product-upload-row">
+                  <input type="text" id="prodImage" class="form-control" value="src/assets/images/skincare_serum_photo_1796184487761.jpg" aria-label="Product Image Path or URL">
+                  <label class="btn btn-outline btn-sm add-product-upload-btn">
+                    <span>Upload Photo</span>
+                    <input type="file" id="prodImageFile" accept="image/*" hidden>
+                  </label>
+                </div>
               </div>
             </div>
 
