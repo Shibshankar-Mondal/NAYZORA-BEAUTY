@@ -2875,6 +2875,114 @@
       createdAt: '2026-11-28'
     },
     {
+      id: 'NZP-513',
+      sku: 'NZ-FR-513',
+      name: "Lumina Damask Rose & Peony Women's Eau de Parfum",
+      brand: 'NAYZORA Parfums',
+      category: 'Fragrance',
+      subcategory: "Women's Eau de Parfum",
+      price: 2599,
+      originalPrice: 3199,
+      image: 'src/assets/images/women_rose_perfume_1797441827959.jpg',
+      gallery: ['src/assets/images/women_rose_perfume_1797441827959.jpg', 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg'],
+      rating: 4.9,
+      reviewCount: 84,
+      stock: 18,
+      size: '100 ml',
+      qualityGrade: 'Couture Atelier',
+      description: 'Feminine jewel-faceted Eau de Parfum blooming with Grasse centifolia rose, blush peony petals, crisp white peach, and sheer cashmere musk.',
+      ingredients: 'Organic Grain Alcohol, Rosa Damascena Absolute, Paeonia Lactiflora Extract, White Peach Essence, Cashmere Musk.',
+      benefits: ['12-hour romantic floral trail', 'Faceted blush crystal bottle with brushed gold cap', 'Crafted with fine French botanical absolutes'],
+      usage: 'Mist over pulse points—wrists, collarbone, and behind ears—from 15 cm away.',
+      keywords: ['perfume women', 'womens perfume', 'floral perfume', 'rose perfume', 'eau de parfum'],
+      status: 'Active',
+      featured: true,
+      bestSeller: true,
+      newArrival: true,
+      createdAt: '2026-12-14'
+    },
+    {
+      id: 'NZP-514',
+      sku: 'NZ-FR-514',
+      name: "La Petite Maison 4-Piece Women's Perfume Gift Set",
+      brand: 'NAYZORA Parfums',
+      category: 'Fragrance',
+      subcategory: "Women's Gift Sets",
+      price: 2999,
+      originalPrice: 3699,
+      image: 'src/assets/images/women_perfume_giftset_1797441829957.jpg',
+      gallery: ['src/assets/images/women_perfume_giftset_1797441829957.jpg', 'src/assets/images/women_rose_perfume_1797441827959.jpg'],
+      rating: 5.0,
+      reviewCount: 68,
+      stock: 14,
+      size: '4 × 15 ml',
+      qualityGrade: 'Couture Atelier',
+      description: 'Ivory silk-lined keepsake coffret housing four signature women\'s fragrances—Rose Cachemire, Neroli Cloud, Lavender Velours, and Jasmine Silk.',
+      ingredients: 'Four 15 ml Eau de Parfum glass atomizers crafted with Rose, Neroli, Lavender, and Jasmine botanical absolutes.',
+      benefits: ['Four wearable feminine scent moods for day & evening', 'Silk-lined collector gift coffret ready to present', 'Cabin-approved 15 ml handbag sprays'],
+      usage: 'Carry your scent of the day in your clutch or layer floral top notes over warm musk bases.',
+      keywords: ['perfume women', 'womens perfume gift set', 'fragrance coffret', 'luxury gift'],
+      status: 'Active',
+      featured: true,
+      bestSeller: false,
+      newArrival: true,
+      createdAt: '2026-12-14'
+    },
+    {
+      id: 'NZP-515',
+      sku: 'NZ-FR-515',
+      name: "Vanilla Orchid & Jasmine Women's Roll-On Parfum Oil",
+      brand: 'NAYZORA Parfums',
+      category: 'Fragrance',
+      subcategory: 'Roll-On Parfum Oil',
+      price: 1199,
+      originalPrice: 1499,
+      image: 'src/assets/images/women_parfum_oil_1797441828596.jpg',
+      gallery: ['src/assets/images/women_parfum_oil_1797441828596.jpg', 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg'],
+      rating: 4.9,
+      reviewCount: 54,
+      stock: 26,
+      size: '15 ml Roll-On',
+      qualityGrade: 'Botanical Reserve',
+      description: 'Concentrated alcohol-free botanical roll-on parfum oil blending warm Madagascar vanilla bean, sambac jasmine blossom, and creamy sandalwood.',
+      ingredients: 'Simmondsia Chinensis Oil, Vanilla Planifolia Absolute, Jasminum Sambac Extract, Santalum Album Oil.',
+      benefits: ['Zero-alcohol oil melts softly onto sensitive skin', 'Intimate all-day fragrance longevity', 'Travel-safe frosted glass gold-cap roller'],
+      usage: 'Roll smoothly across wrists, neck, and behind ears to activate with body warmth.',
+      keywords: ['perfume women', 'roll-on perfume', 'parfum oil', 'vanilla jasmine'],
+      status: 'Active',
+      featured: false,
+      bestSeller: true,
+      newArrival: true,
+      createdAt: '2026-12-13'
+    },
+    {
+      id: 'NZP-516',
+      sku: 'NZ-FR-516',
+      name: "Fleur de Peony & White Musk Women's Eau de Parfum",
+      brand: 'NAYZORA Parfums',
+      category: 'Fragrance',
+      subcategory: "Women's Eau de Parfum",
+      price: 2199,
+      originalPrice: 2699,
+      image: 'src/assets/images/women_rose_perfume_1797441827959.jpg',
+      gallery: ['src/assets/images/women_rose_perfume_1797441827959.jpg', 'src/assets/images/women_parfum_oil_1797441828596.jpg'],
+      rating: 4.8,
+      reviewCount: 47,
+      stock: 20,
+      size: '50 ml',
+      qualityGrade: 'Botanical Reserve',
+      description: 'Luminous feminine eau de parfum balancing crushed pink peony, lychee nectar, clean iris butter, and silky white musk.',
+      ingredients: 'Organic Grain Alcohol, Aqua, Paeonia Officinalis Essence, Litchi Chinensis Accord, White Musk.',
+      benefits: ['Airy everyday elegance for office, brunch & dates', '20% Eau de Parfum concentration', 'Refillable crystal purse spray'],
+      usage: 'Spray once onto clean moisturized skin or mist gently above hair.',
+      keywords: ['perfume women', 'peony perfume', 'floral perfume', 'ladies fragrance'],
+      status: 'Active',
+      featured: false,
+      bestSeller: true,
+      newArrival: true,
+      createdAt: '2026-12-12'
+    },
+    {
       id: 'NZP-191',
       sku: 'NZ-SK-191',
       name: 'Madagascar Centella Calming Ampoule Serum',
@@ -4388,6 +4496,9 @@
     bodyButter: 'src/assets/images/bath_body_butter_photo_1796184491091.jpg',
     nailCare: 'src/assets/images/women_nail_care_1796414836287.jpg',
     fragrance: 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg',
+    womenRosePerfume: 'src/assets/images/women_rose_perfume_1797441827959.jpg',
+    womenPerfumeGiftset: 'src/assets/images/women_perfume_giftset_1797441829957.jpg',
+    womenParfumOil: 'src/assets/images/women_parfum_oil_1797441828596.jpg',
     tools: 'src/assets/images/women_beauty_tools_1796414837847.jpg',
     giftSet: 'src/assets/images/women_luxury_giftset_1796414838756.jpg'
   };
@@ -4400,7 +4511,10 @@
     STUDIO_PHOTOS.bananaCompact,
     STUDIO_PHOTOS.polkaVanity,
     STUDIO_PHOTOS.white4PieceSkincare,
-    STUDIO_PHOTOS.pastelSerums
+    STUDIO_PHOTOS.pastelSerums,
+    STUDIO_PHOTOS.womenRosePerfume,
+    STUDIO_PHOTOS.womenPerfumeGiftset,
+    STUDIO_PHOTOS.womenParfumOil
   ];
 
   var DEFAULT_COLOR_EDITIONS = {
@@ -4496,6 +4610,9 @@
 
     // Fragrance
     if (cat === 'fragrance' || /parfum|perfume|toilette|cologne|candle|body mist|fragrance/.test(text)) {
+      if (/gift set|discovery|coffret|trio|4-piece/.test(text)) return STUDIO_PHOTOS.womenPerfumeGiftset;
+      if (/roll-on|parfum oil|body mist|pillow mist|linen/.test(text)) return STUDIO_PHOTOS.womenParfumOil;
+      if (/rose|peony|floral|damask|lotus|women/.test(text)) return STUDIO_PHOTOS.womenRosePerfume;
       return STUDIO_PHOTOS.fragrance;
     }
 
@@ -4551,7 +4668,9 @@
     } else if (cat === 'Bath & Body') {
       secondary = primary === STUDIO_PHOTOS.bodyButter ? STUDIO_PHOTOS.cleanser : STUDIO_PHOTOS.bodyButter;
     } else if (cat === 'Fragrance') {
-      secondary = STUDIO_PHOTOS.giftSet;
+      secondary = primary === STUDIO_PHOTOS.womenPerfumeGiftset
+        ? STUDIO_PHOTOS.womenRosePerfume
+        : (primary === STUDIO_PHOTOS.womenRosePerfume ? STUDIO_PHOTOS.fragrance : STUDIO_PHOTOS.womenPerfumeGiftset);
     } else {
       if (primary === STUDIO_PHOTOS.white4PieceSkincare) secondary = STUDIO_PHOTOS.koreanSet;
       else if (primary === STUDIO_PHOTOS.pastelSerums) secondary = STUDIO_PHOTOS.moisturizer;

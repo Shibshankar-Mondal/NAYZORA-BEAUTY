@@ -7,15 +7,16 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const WB = require('../js/womens-beauty-data.js');
 
-test('girls & women beauty catalog provides 114 original unique products across all 11 categories including Creams & Facials', () => {
-  assert.equal(WB.PRODUCTS.length, 114);
+test('girls & women beauty catalog provides 120 original unique products across all 11 categories including Creams & Facials and Women Perfumes', () => {
+  assert.equal(WB.PRODUCTS.length, 120);
   assert.equal(WB.CATEGORIES.length, 11);
   assert.ok(WB.CATEGORIES.includes('Creams & Facials'));
+  assert.ok(WB.CATEGORIES.includes('Fragrances'));
 
   const ids = new Set(WB.PRODUCTS.map((p: { id: string }) => p.id));
   const names = new Set(WB.PRODUCTS.map((p: { name: string }) => p.name));
-  assert.equal(ids.size, 114);
-  assert.equal(names.size, 114);
+  assert.equal(ids.size, 120);
+  assert.equal(names.size, 120);
 
   for (const cat of WB.CATEGORIES) {
     const inCat = WB.PRODUCTS.filter((p: { wbCategory: string }) => p.wbCategory === cat);
@@ -26,9 +27,14 @@ test('girls & women beauty catalog provides 114 original unique products across 
   assert.equal(creamsFacials.length, 14);
   const subcats = WB.getSubcategories(WB.PRODUCTS, 'Creams & Facials');
   assert.ok(subcats.length >= 8, `Expected at least 8 distinct sub-categories in Creams & Facials, got ${subcats.length}`);
+
+  const fragrances = WB.PRODUCTS.filter((p: { wbCategory: string }) => p.wbCategory === 'Fragrances');
+  assert.equal(fragrances.length, 15);
+  const fragranceSubcats = WB.getSubcategories(WB.PRODUCTS, 'Fragrances');
+  assert.ok(fragranceSubcats.length >= 7, `Expected at least 7 distinct sub-categories in Fragrances, got ${fragranceSubcats.length}`);
 });
 
-test('all 114 products have valid pricing, discounts, studio images on disk, ratings, descriptions, and reviews', () => {
+test('all 120 products have valid pricing, discounts, studio images on disk, ratings, descriptions, and reviews', () => {
   for (const p of WB.PRODUCTS) {
     assert.ok(p.price > 0, `Invalid price for ${p.id}`);
     assert.ok(p.originalPrice >= p.price, `Original price below sale price for ${p.id}`);
@@ -42,7 +48,11 @@ test('all 114 products have valid pricing, discounts, studio images on disk, rat
   }
 
   const distinctImages = new Set(WB.PRODUCTS.map((p: { image: string }) => p.image));
-  assert.ok(distinctImages.size >= 20, `Expected at least 20 distinct studio images across catalog, got ${distinctImages.size}`);
+  assert.ok(distinctImages.size >= 23, `Expected at least 23 distinct studio images across catalog, got ${distinctImages.size}`);
+
+  const fragranceProducts = WB.PRODUCTS.filter((p: { wbCategory: string }) => p.wbCategory === 'Fragrances');
+  const fragranceDistinct = new Set(fragranceProducts.map((p: { image: string }) => p.image));
+  assert.ok(fragranceDistinct.size >= 4, `Expected at least 4 distinct Women Perfume studio images, got ${fragranceDistinct.size}`);
 
   const skincareProducts = WB.PRODUCTS.filter((p: { wbCategory: string }) => p.wbCategory === 'Skincare');
   const skincareDistinct = new Set(skincareProducts.map((p: { image: string }) => p.image));
@@ -69,6 +79,16 @@ test('category filtering, subcategory filtering, search, and all sort orders wor
   });
   assert.equal(facialKitsOnly.length, 3);
   assert.ok(facialKitsOnly.every((p: { subcategory: string }) => p.subcategory === 'Facial Kits & Sets'));
+
+  const womenPerfumeSearch = WB.filterAndSortWomensProducts(WB.PRODUCTS, { search: 'perfume women' });
+  assert.equal(womenPerfumeSearch.length, 15);
+  assert.ok(womenPerfumeSearch.every((p: { wbCategory: string }) => p.wbCategory === 'Fragrances'));
+
+  const giftSetsOnly = WB.filterAndSortWomensProducts(WB.PRODUCTS, {
+    category: 'Fragrances',
+    subcategory: "Women's Perfume Gift Sets"
+  });
+  assert.equal(giftSetsOnly.length, 2);
 
   const fasciasSearch = WB.filterAndSortWomensProducts(WB.PRODUCTS, { search: 'fascias' });
   assert.equal(fasciasSearch.length, 14);

@@ -162,7 +162,7 @@
           '<div class="wb-header-copy">' +
             '<span class="wb-kicker">Girls &amp; Women Curated Beauty Boutique</span>' +
             '<h2 class="wb-title" id="wbSectionHeading">Girls &amp; Women Beauty &amp; Personal Care Collection</h2>' +
-            '<p class="wb-subtitle">Explore <span id="wbSubtitleCount">' + allProducts.length + '</span> original luxury beauty, makeup, skincare, creams &amp; facials (all sets for girls &amp; women), hair, body, nail, fragrance, beauty tool, and Korean gift essentials.</p>' +
+            '<p class="wb-subtitle">Explore <span id="wbSubtitleCount">' + allProducts.length + '</span> original luxury beauty, makeup, skincare, creams &amp; facials (all sets for girls &amp; women), women\'s perfumes, hair, body, nail, beauty tool, and Korean gift essentials.</p>' +
           '</div>' +
           '<div class="wb-summary-metrics" aria-label="Collection overview">' +
             '<div class="wb-metric"><strong id="wbTotalCountMetric">' + allProducts.length + '</strong><span>Original Products</span></div>' +
@@ -179,9 +179,10 @@
               '<span>All Products</span><span class="wb-cat-tab-count">(' + catCounts.All + ')</span>' +
             '</button>' +
             Data.CATEGORIES.map(function (cat) {
+              var displayLabel = cat === 'Fragrances' ? "Women's Perfumes" : cat;
               return (
                 '<button type="button" role="tab" aria-selected="false" class="wb-cat-tab" data-wb-cat="' + esc(cat) + '">' +
-                  '<span>' + esc(cat) + '</span><span class="wb-cat-tab-count">(' + (catCounts[cat] || 0) + ')</span>' +
+                  '<span>' + esc(displayLabel) + '</span><span class="wb-cat-tab-count">(' + (catCounts[cat] || 0) + ')</span>' +
                 '</button>'
               );
             }).join('') +
@@ -264,9 +265,10 @@
         return;
       }
 
+      var displayCatName = state.category === 'Fragrances' ? "Women's Perfumes" : state.category;
       var labelText = state.category === 'All'
         ? 'Creams &amp; Facials Sub-Categories (All Sets):'
-        : 'Sub-Categories in ' + esc(state.category) + ':';
+        : 'Sub-Categories in ' + esc(displayCatName) + ':';
       var allLabel = state.category === 'All'
         ? 'All Products (' + allProducts.length + ')'
         : 'All Sub-Categories (' + (catCounts[state.category] || 0) + ')';

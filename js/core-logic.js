@@ -899,7 +899,16 @@
     'Hair Care': ['Shampoo', 'Conditioner', 'Hair Oil', 'Hair Serum', 'Hair Mask'],
     'Body Care': ['Body Wash', 'Body Lotion', 'Body Butter', 'Body Scrub', 'Body Mist'],
     'Nail Care': ['Nail Polish', 'Gel Nail Set', 'Cuticle Oil', 'Nail Strengthener'],
-    'Fragrances': ['Eau de Parfum', 'Eau de Toilette', 'Body Mist', 'Perfume Gift Set'],
+    'Fragrances': [
+      'Premium Perfumes',
+      'Eau de Parfum',
+      'Eau de Toilette',
+      'Floral & Rose Perfumes',
+      "Women's Perfume Gift Sets",
+      'Roll-On Parfum Oils',
+      "Women's Body Mist",
+      'Luxury Fragrances'
+    ],
     'Beauty Tools & Accessories': ['Makeup Brushes', 'Facial Rollers', 'Gua Sha', 'Makeup Organizers'],
     'Premium Beauty Collection': ['Luxury Skincare Kits', 'Korean Beauty Products', 'Premium Makeup Sets', 'Bridal Gift Sets']
   };

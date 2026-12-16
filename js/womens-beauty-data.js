@@ -1,5 +1,5 @@
 /**
- * NAYZORA BEAUTY — Girls & Women Beauty & Personal Care Collection (114 Original Products)
+ * NAYZORA BEAUTY — Girls & Women Beauty & Personal Care Collection (120 Original Products)
  * Covers all 11 Categories:
  * 1. Face & Makeup (11)
  * 2. Eye & Brow Makeup (10)
@@ -9,7 +9,7 @@
  * 6. Hair Care (10)
  * 7. Body Care (10)
  * 8. Nail Care (8)
- * 9. Fragrances (9)
+ * 9. Fragrances (15) — Women's Perfumes, Gift Sets & Roll-On Parfum Oils
  * 10. Beauty Tools & Accessories (10)
  * 11. Premium Beauty Collection (10)
  * Pure data + filtering/sorting module usable in Browser & Node (node:test).
@@ -47,6 +47,9 @@
     body: 'src/assets/images/bath_body_butter_photo_1796184491091.jpg',
     nail: 'src/assets/images/women_nail_care_1796414836287.jpg',
     fragrance: 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg',
+    womenRosePerfume: 'src/assets/images/women_rose_perfume_1797441827959.jpg',
+    womenPerfumeGiftset: 'src/assets/images/women_perfume_giftset_1797441829957.jpg',
+    womenParfumOil: 'src/assets/images/women_parfum_oil_1797441828596.jpg',
     tools: 'src/assets/images/women_beauty_tools_1796414837847.jpg',
     premium: 'src/assets/images/women_luxury_giftset_1796414838756.jpg'
   };
@@ -137,6 +140,18 @@
       if (/body lotion|hand cream|foot cream/.test(sub)) return [WB_IMAGES.sunscreen, WB_IMAGES.body];
       if (/body mist|deodorant/.test(sub)) return [WB_IMAGES.fragrance, WB_IMAGES.body];
       return [WB_IMAGES.body, WB_IMAGES.cleanser];
+    }
+    if (wbCat === 'Fragrances') {
+      if (/gift set|coffret|discovery/.test(sub) || /gift set|coffret|4-piece/.test(title)) {
+        return [WB_IMAGES.womenPerfumeGiftset, WB_IMAGES.womenRosePerfume];
+      }
+      if (/roll-on|parfum oil|body mist/.test(sub) || /roll-on|mist/.test(title)) {
+        return [WB_IMAGES.womenParfumOil, WB_IMAGES.fragrance];
+      }
+      if (/rose|floral|peony|petal|lychee/.test(sub) || /rose|peony|lotus/.test(title)) {
+        return [WB_IMAGES.womenRosePerfume, WB_IMAGES.fragrance];
+      }
+      return [WB_IMAGES.fragrance, WB_IMAGES.womenRosePerfume];
     }
     if (wbCat === 'Beauty Tools & Accessories') {
       if (/organizer|vanity/.test(sub) || /organizer|vanity/.test(title)) return [WB_IMAGES.vanityCase, WB_IMAGES.tools];
@@ -464,11 +479,11 @@
       '12-Free Botanical Lacquers, Jojoba Cuticle Oil, Czech Crystal Glass File',
       ['Everything needed for studio manicures at home', 'Curated pastel pink, nude & lavender trio', 'Presented in keepsake vanity box'], '2026-11-28'],
 
-    // ================= 8. FRAGRANCES (9) =================
+    // ================= 8. FRAGRANCES — WOMEN'S PERFUMES (15) =================
     ['WB-072', 'Fragrances', 'Premium Perfumes', 'NAYZORA Parfums', 'Fleur de Rose & Cashmere Musk Signature Perfume', 2699, 3299, 4.9, 184, '100 ml', 'Couture Atelier',
       'Radiant feminine signature blending Turkish rose petals, sparkling lychee, white peony, and warm cashmere musk.',
       'Top: Lychee & Bergamot · Heart: Turkish Rose & Peony · Base: Cashmere Musk & Cedar',
-      ['12-hour graceful floral-musk trail', 'Small-batch macerated French essence', 'Faceted crystal flacon with gold cap'], '2026-11-29'],
+      ['12-hour graceful floral-musk trail', 'Small-batch macerated French essence', 'Faceted crystal flacon with gold cap'], '2026-11-29', WB_IMAGES.womenRosePerfume],
     ['WB-073', 'Fragrances', 'Premium Perfumes', 'NAYZORA Parfums', 'Lavande Velours & Warm Vanilla Couture Perfume', 2499, 2999, 4.9, 146, '100 ml', 'Couture Atelier',
       'Modern serene elegance marrying Haute-Provence lavender blossom, orange flower, toasted almond, and Madagascar vanilla.',
       'Top: French Lavender & Mandarin · Heart: Orange Blossom · Base: Madagascar Vanilla & Tonka',
@@ -476,7 +491,7 @@
     ['WB-074', 'Fragrances', 'Eau de Parfum', 'NAYZORA Parfums', 'Peony Silk & White Jasmine Eau de Parfum', 1999, 2499, 4.8, 163, '50 ml', 'Couture Atelier',
       'Dewy morning bouquet of crushed pink peony, sambac jasmine, pear blossom, and creamy sandalwood.',
       'Top: Pear Blossom · Heart: Pink Peony & Jasmine · Base: Mysore Sandalwood',
-      ['Romantic airy floral signature', '22% concentrated Eau de Parfum oil', 'Travel-friendly 50 ml glass bottle'], '2026-11-17'],
+      ['Romantic airy floral signature', '22% concentrated Eau de Parfum oil', 'Travel-friendly 50 ml glass bottle'], '2026-11-17', WB_IMAGES.womenRosePerfume],
     ['WB-075', 'Fragrances', 'Eau de Parfum', 'NAYZORA Parfums', 'Amber Blush & Saffron Blossom Eau de Parfum', 2199, 2699, 4.9, 138, '50 ml', 'Couture Atelier',
       'Luminous skin-scent weaving Kashmiri saffron, rosewater, golden ambergris accord, and soft spun praline.',
       'Top: Kashmiri Saffron & Pink Pepper · Heart: Rosewater · Base: Golden Amber & Musk',
@@ -488,11 +503,11 @@
     ['WB-077', 'Fragrances', 'Eau de Toilette', 'NAYZORA Parfums', 'Rosewater & Lychee Dew Eau de Toilette', 1399, 1749, 4.7, 98, '75 ml', 'Botanical Reserve',
       'Playful translucent floral combining juicy pink lychee, damask rosebuds, and dewy freesia.',
       'Top: Pink Lychee & Grapefruit · Heart: Damask Rose & Freesia · Base: Soft Cedar',
-      ['Light, fresh and effortlessly wearable', 'Never overpowering in close spaces', 'Beautiful everyday signature mist'], '2026-10-13'],
+      ['Light, fresh and effortlessly wearable', 'Never overpowering in close spaces', 'Beautiful everyday signature mist'], '2026-10-13', WB_IMAGES.womenRosePerfume],
     ['WB-078', 'Fragrances', "Women's Body Mist", 'NAYZORA Parfums', "Vanilla Orchid & Pink Sugar Women's Hair & Body Mist", 799, 999, 4.8, 177, '150 ml', 'Daily Essential',
       'All-over scented veil with conditioning aloe and panthenol that wraps hair and skin in dreamy vanilla orchid and rose petals.',
       'Vanilla Orchid Accord, Pink Peony, Aloe Leaf Water, Pro-Vitamin B5',
-      ['Safe for both hair strands and skin', 'Soft sweet-floral comfort veil', 'Zero drying alcohol feel'], '2026-11-15'],
+      ['Safe for both hair strands and skin', 'Soft sweet-floral comfort veil', 'Zero drying alcohol feel'], '2026-11-15', WB_IMAGES.womenParfumOil],
     ['WB-079', 'Fragrances', 'Luxury Fragrances', 'NAYZORA Parfums', "L'Or Éthéré 30% Pure Extrait Luxury Fragrance", 3599, 4399, 5.0, 119, '50 ml Extrait', 'Couture Atelier',
       'Haute parfumerie 30% pure extrait fusing golden honeyed jasmine, Bulgarian rose otto, creamy iris butter, and warm amber.',
       'Top: Bergamot & Saffron · Heart: Rose Otto & Iris Butter · Base: Golden Amber & Benzoin',
@@ -642,7 +657,33 @@
     ['WB-114', 'Creams & Facials', 'Under-Eye & Neck Creams', 'NAYZORA Clinical', 'Caffeine & Tri-Peptide Brightening Eye & Neck Contour Cream', 1099, 1399, 4.8, 129, '30 ml', 'Clinical Pro',
       'Targeted brightening cream for delicate under-eye circles and neck lines, cooling puffiness while smoothing skin texture overnight and under concealer.',
       'Green Coffee Caffeine, Tri-Peptide-1, Niacinamide, Hyaluronic Acid, Arnica',
-      ['Reduces morning under-eye puffiness', 'Smooths delicate neck and eye creases', 'Prevents concealer from creasing'], '2026-12-08', WB_IMAGES.skincare]
+      ['Reduces morning under-eye puffiness', 'Smooths delicate neck and eye creases', 'Prevents concealer from creasing'], '2026-12-08', WB_IMAGES.skincare],
+
+    // ================= 12. WOMEN'S PERFUME EXPANSION (+6 -> 15 FRAGRANCES) =================
+    ['WB-115', 'Fragrances', 'Floral & Rose Perfumes', 'NAYZORA Parfums', "Lumina Damask Rose & Peony Women's Eau de Parfum", 2399, 2999, 4.9, 206, '100 ml', 'Couture Atelier',
+      'Luminous jewel-faceted women\'s floral perfume blooming with Grasse centifolia rose, blush peony petals, white peach, and soft silk musk.',
+      'Top: White Peach & Pink Pepper · Heart: Damask Rose & Peony · Base: Cashmere Musk & Amber',
+      ['Radiant 12-hour romantic floral trail', 'Hand-faceted blush crystal glass flacon', 'Crafted with pure rose petal absolutes'], '2026-12-13', WB_IMAGES.womenRosePerfume],
+    ['WB-116', 'Fragrances', 'Floral & Rose Perfumes', 'NAYZORA Parfums', "Jardin de Lotus & White Magnolia Women's Perfume", 2099, 2599, 4.8, 151, '50 ml', 'Botanical Reserve',
+      'Serene petal-soft women\'s perfume weaving dewy pink lotus, creamy white magnolia, green tea blossom, and airy cedarwood.',
+      'Top: Green Tea & Pear · Heart: Pink Lotus & White Magnolia · Base: Blonde Cedar & Musk',
+      ['Crisp clean floral aura for daytime wear', 'Breathable skin-hugging elegance', 'Phthalate-free vegan fine fragrance'], '2026-12-12', WB_IMAGES.womenRosePerfume],
+    ['WB-117', 'Fragrances', "Women's Perfume Gift Sets", 'NAYZORA Parfums', "La Petite Maison 4-Piece Women's Perfume Gift Set", 2999, 3799, 5.0, 219, '4 × 15 ml Coffret', 'Couture Atelier',
+      'Silk-lined champagne keepsake coffret housing four bestselling women\'s Eau de Parfums—Rose Cachemire, Neroli Cloud, Lavender Velours, and Jasmine Silk.',
+      'Four 15 ml Eau de Parfum Atomizers (Rose, Neroli, Lavender, Jasmine Botanical Absolutes)',
+      ['Four signature moods for handbag & gifting', 'Ivory silk-lined presentation coffret', 'Cabin-approved 15 ml crystal sprays'], '2026-12-14', WB_IMAGES.womenPerfumeGiftset],
+    ['WB-118', 'Fragrances', "Women's Perfume Gift Sets", 'NAYZORA Parfums', 'Blossom & Silk Bridal Perfume Layering Coffret', 3499, 4299, 4.9, 172, '2 × 30 ml + 15 ml', 'Couture Atelier',
+      'Celebratory fragrance wardrobe pairing two floral Eau de Parfums with a conditioning Jasmine Hair & Pulse-Point Mist for unforgettable wedding & festive sillage.',
+      'Damask Rose EDP (30 ml), Amber Peony EDP (30 ml), Jasmine Conditioning Mist (15 ml)',
+      ['Designed for custom scent layering longevity', 'Gift-ready gold-trimmed collector box', 'Beloved bridal, birthday & anniversary gift'], '2026-12-14', WB_IMAGES.womenPerfumeGiftset],
+    ['WB-119', 'Fragrances', 'Roll-On Parfum Oils', 'NAYZORA Parfums', "Vanilla Orchid & Jasmine Women's Roll-On Parfum Oil", 1149, 1449, 4.9, 164, '15 ml Roll-On', 'Botanical Reserve',
+      'Alcohol-free concentrated botanical parfum oil in frosted glass gliding silky-smooth onto pulse points with warm Madagascar vanilla, sambac jasmine, and sandalwood.',
+      'Fractionated Jojoba Oil, Madagascar Vanilla Absolute, Sambac Jasmine, Santalum Album Oil',
+      ['100% alcohol-free—gentle on sensitive skin', 'Intimate all-day skin-melting scent', 'Spill-proof clutch & handbag roll-on'], '2026-12-13', WB_IMAGES.womenParfumOil],
+    ['WB-120', 'Fragrances', "Women's Body Mist", 'NAYZORA Parfums', "Sakura Petal & Cashmere Cloud Women's Scented Mist", 899, 1149, 4.8, 149, '150 ml', 'Daily Essential',
+      'Ultra-fine petal-soft hair and body perfume mist enriched with lotus water and panthenol to wrap skin in cherry blossom, soft iris, and clean musk.',
+      'Prunus Serrulata Extract, Lotus Flower Water, Panthenol B5, White Iris Accord',
+      ['Leaves hair & skin lightly perfumed and dewy', 'Fresh non-sticky cloud-mist atomizer', 'Ideal everyday pick-me-up for girls & women'], '2026-12-11', WB_IMAGES.womenParfumOil]
   ];
 
   function buildReviews(id, rating, idx) {
@@ -717,7 +758,13 @@
       newArrival: createdAt >= '2026-11-20',
       image: primaryImage,
       gallery: gallery,
-      keywords: [wbCat, subcat, 'Girls & Women', wbCat === 'Creams & Facials' ? 'Cream & Fascias Creams and Facials All Sets' : ''].filter(Boolean),
+      keywords: [
+        wbCat,
+        subcat,
+        'Girls & Women',
+        wbCat === 'Creams & Facials' ? 'Cream & Fascias Creams and Facials All Sets' : '',
+        wbCat === 'Fragrances' ? "Perfume Women Women's Perfume Perfume for Women Ladies Fragrance Scented Mist" : ''
+      ].filter(Boolean),
       description: description,
       ingredients: ingredients,
       benefits: benefits,

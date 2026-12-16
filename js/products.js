@@ -408,6 +408,9 @@
     { label: 'Haircare — Argan Crown Elixir', path: 'src/assets/images/haircare_elixir_photo_1796184489600.jpg', cat: 'Hair Care' },
     { label: 'Bath & Body — Whipped Shea Body Butter', path: 'src/assets/images/bath_body_butter_photo_1796184491091.jpg', cat: 'Body Care' },
     { label: 'Nail Care — Botanical Gloss Atelier', path: 'src/assets/images/women_nail_care_1796414836287.jpg', cat: 'Nail Care' },
+    { label: 'Fragrance — Damask Rose & Peony Women Perfume', path: 'src/assets/images/women_rose_perfume_1797441827959.jpg', cat: 'Fragrances' },
+    { label: 'Fragrance — 4-Piece Women Perfume Gift Set', path: 'src/assets/images/women_perfume_giftset_1797441829957.jpg', cat: 'Fragrances' },
+    { label: 'Fragrance — Vanilla & Jasmine Roll-On Parfum Oil', path: 'src/assets/images/women_parfum_oil_1797441828596.jpg', cat: 'Fragrances' },
     { label: 'Fragrance — Santal & Jasmine Eau de Parfum', path: 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg', cat: 'Fragrances' },
     { label: 'Beauty Tools — Rose Quartz & Brush Suite', path: 'src/assets/images/women_beauty_tools_1796414837847.jpg', cat: 'Beauty Tools & Accessories' }
   ];
@@ -964,7 +967,8 @@
     if (shopAddBtn) {
       shopAddBtn.addEventListener('click', function () {
         openAddProductModal({
-          category: fixedCategory || (state.category !== 'All' ? state.category : 'Skincare')
+          category: fixedCategory || (state.category !== 'All' ? state.category : 'Skincare'),
+          wbCategory: fixedCategory === 'Fragrance' ? 'Fragrances' : ''
         });
       });
     }
@@ -972,6 +976,16 @@
     document.addEventListener('nayzora:products-updated', function (ev) {
       var created = ev && ev.detail && ev.detail.product;
       refreshBrandFilters();
+      if (subTabsEl && fixedCategory) {
+        var latestAll = getAllProducts(false);
+        var subsNext = ['All'];
+        latestAll.filter(function (p) { return p.category.toLowerCase() === fixedCategory.toLowerCase(); }).forEach(function (p) {
+          if (p.subcategory && subsNext.indexOf(p.subcategory) === -1) subsNext.push(p.subcategory);
+        });
+        subTabsEl.innerHTML = subsNext.map(function (sub) {
+          return '<button type="button" class="category-tab-btn' + (sub === activeSub ? ' active' : '') + '" data-subcat="' + escapeHtml(sub) + '">' + escapeHtml(sub) + '</button>';
+        }).join('');
+      }
       if (created && created.category && !fixedCategory && state.category !== 'All' && state.category !== created.category) {
         state.category = 'All';
         var allRadio = document.querySelector('input[name="filterCategory"][value="All"]');
@@ -986,7 +1000,8 @@
 
     if (params.get('add') === '1') {
       openAddProductModal({
-        category: fixedCategory || (state.category !== 'All' ? state.category : 'Skincare')
+        category: fixedCategory || (state.category !== 'All' ? state.category : 'Skincare'),
+        wbCategory: fixedCategory === 'Fragrance' ? 'Fragrances' : ''
       });
     }
 

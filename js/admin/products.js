@@ -145,6 +145,9 @@
         { label: 'Haircare — Argan Crown Elixir', path: 'src/assets/images/haircare_elixir_photo_1796184489600.jpg' },
         { label: 'Bath & Body — Whipped Shea Body Butter', path: 'src/assets/images/bath_body_butter_photo_1796184491091.jpg' },
         { label: 'Nail Care — Botanical Gloss Atelier', path: 'src/assets/images/women_nail_care_1796414836287.jpg' },
+        { label: 'Fragrance — Damask Rose & Peony Women Perfume', path: 'src/assets/images/women_rose_perfume_1797441827959.jpg' },
+        { label: 'Fragrance — 4-Piece Women Perfume Gift Set', path: 'src/assets/images/women_perfume_giftset_1797441829957.jpg' },
+        { label: 'Fragrance — Vanilla & Jasmine Roll-On Parfum Oil', path: 'src/assets/images/women_parfum_oil_1797441828596.jpg' },
         { label: 'Fragrance — Santal & Jasmine Eau de Parfum', path: 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg' },
         { label: 'Beauty Tools — Rose Quartz & Brush Suite', path: 'src/assets/images/women_beauty_tools_1796414837847.jpg' }
       ];
