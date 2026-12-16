@@ -1,16 +1,17 @@
 /**
- * NAYZORA BEAUTY — Women's Beauty & Personal Care Collection (100 Original Products)
- * Covers all 10 Categories:
+ * NAYZORA BEAUTY — Girls & Women Beauty & Personal Care Collection (114 Original Products)
+ * Covers all 11 Categories:
  * 1. Face & Makeup (11)
  * 2. Eye & Brow Makeup (10)
  * 3. Lip Products (10)
  * 4. Skincare (12)
- * 5. Hair Care (10)
- * 6. Body Care (10)
- * 7. Nail Care (8)
- * 8. Fragrances (9)
- * 9. Beauty Tools & Accessories (10)
- * 10. Premium Beauty Collection (10)
+ * 5. Creams & Facials (14) — Cream & Fascias for all sets (Girls & Women)
+ * 6. Hair Care (10)
+ * 7. Body Care (10)
+ * 8. Nail Care (8)
+ * 9. Fragrances (9)
+ * 10. Beauty Tools & Accessories (10)
+ * 11. Premium Beauty Collection (10)
  * Pure data + filtering/sorting module usable in Browser & Node (node:test).
  */
 (function (root, factory) {
@@ -39,6 +40,8 @@
     moisturizer: 'src/assets/images/skincare_moisturizer_jar_1796442174367.jpg',
     sunscreen: 'src/assets/images/skincare_sunscreen_tube_1796442175580.jpg',
     koreanSet: 'src/assets/images/skincare_korean_set_1796442175234.jpg',
+    white4Piece: 'src/assets/images/skincare_white_4piece_1796530072036.jpg',
+    pastelSerums: 'src/assets/images/skincare_pastel_serums_1796530075091.jpg',
     shampoo: 'src/assets/images/haircare_shampoo_set_1796442177064.jpg',
     hair: 'src/assets/images/haircare_elixir_photo_1796184489600.jpg',
     body: 'src/assets/images/bath_body_butter_photo_1796184491091.jpg',
@@ -53,6 +56,7 @@
     'Eye & Brow Makeup',
     'Lip Products',
     'Skincare',
+    'Creams & Facials',
     'Hair Care',
     'Body Care',
     'Nail Care',
@@ -66,6 +70,7 @@
     'Eye & Brow Makeup': 'Makeup',
     'Lip Products': 'Makeup',
     'Skincare': 'Skincare',
+    'Creams & Facials': 'Skincare',
     'Hair Care': 'Haircare',
     'Body Care': 'Bath & Body',
     'Nail Care': 'Makeup',
@@ -79,6 +84,7 @@
     'Eye & Brow Makeup': [WB_IMAGES.eye, WB_IMAGES.lashesContour],
     'Lip Products': [WB_IMAGES.lip, WB_IMAGES.liquidLipsticks],
     'Skincare': [WB_IMAGES.skincare, WB_IMAGES.koreanSet],
+    'Creams & Facials': [WB_IMAGES.moisturizer, WB_IMAGES.white4Piece],
     'Hair Care': [WB_IMAGES.shampoo, WB_IMAGES.hair],
     'Body Care': [WB_IMAGES.body, WB_IMAGES.cleanser],
     'Nail Care': [WB_IMAGES.nail, WB_IMAGES.lip],
@@ -113,6 +119,14 @@
       if (/moisturizer|night cream|eye cream|face mask/.test(sub)) return [WB_IMAGES.moisturizer, WB_IMAGES.koreanSet];
       if (/toner/.test(sub)) return [WB_IMAGES.koreanSet, WB_IMAGES.cleanser];
       return [WB_IMAGES.skincare, WB_IMAGES.moisturizer];
+    }
+    if (wbCat === 'Creams & Facials') {
+      if (/facial kits|sets/.test(sub)) return [WB_IMAGES.white4Piece, WB_IMAGES.koreanSet];
+      if (/facial masks|peels/.test(sub)) return [WB_IMAGES.koreanSet, WB_IMAGES.pastelSerums];
+      if (/brightening|glow/.test(sub)) return [WB_IMAGES.pastelSerums, WB_IMAGES.moisturizer];
+      if (/under-eye|neck/.test(sub)) return [WB_IMAGES.skincare, WB_IMAGES.moisturizer];
+      if (/sensitive|barrier/.test(sub)) return [WB_IMAGES.cleanser, WB_IMAGES.moisturizer];
+      return [WB_IMAGES.moisturizer, WB_IMAGES.white4Piece];
     }
     if (wbCat === 'Hair Care') {
       if (/hair oil|hair serum|hair growth/.test(sub)) return [WB_IMAGES.hair, WB_IMAGES.shampoo];
@@ -570,7 +584,65 @@
     ['WB-100', 'Premium Beauty Collection', 'Luxury Skincare Kits', 'NAYZORA Privé', 'Bridal & Festive Radiance 7-Piece Grand Atelier Trunk', 4999, 6299, 5.0, 129, '7 Full-Size Luxury Icons', 'Couture Atelier',
       'Our ultimate celebration coffret uniting Vitamin C Serum, Peptide Night Cream, SPF 50 Dew, Fleur de Rose Perfume, Rose Eyeshadow Palette, Matte Lipstick, and Gua Sha.',
       'Full Clinical + Botanical + Haute Parfumerie Luxury Atelier Wardrobe',
-      ['7 full-size hero icons in one keepsake trunk', 'Complete bridal prep skincare, makeup & scent', 'Complimentary handwritten gift card ready'], '2026-11-30']
+      ['7 full-size hero icons in one keepsake trunk', 'Complete bridal prep skincare, makeup & scent', 'Complimentary handwritten gift card ready'], '2026-11-30'],
+
+    // ================= 11. CREAMS & FACIALS — ALL SETS FOR GIRLS & WOMEN (14) =================
+    ['WB-101', 'Creams & Facials', 'Day Creams', 'NAYZORA Youth Glow', 'Dewy Cloud Peach Gel-Cream for Teens & Young Girls', 699, 899, 4.9, 168, '50 ml', 'Botanical Reserve',
+      'Feather-light oil-free hydration cream formulated for girls and teen skin to balance shine while keeping cheeks petal-soft all school and college day.',
+      'Peach Flower Extract, Niacinamide 2%, Aloe Vera Juice, Panthenol B5',
+      ['Non-greasy breathability for young & teen skin', 'Gentle pore-friendly daily hydration', 'Ideal Girls & Women everyday starter cream'], '2026-12-08', WB_IMAGES.moisturizer],
+    ['WB-102', 'Creams & Facials', 'Day Creams', 'NAYZORA Skin', 'Velvet Silk Hydra-Radiance Day Cream SPF 25 (Women\'s Edit)', 1199, 1499, 4.9, 194, '50 ml', 'Couture Atelier',
+      'Cushiony daytime facial cream crafted for women to smooth texture, lock in moisture for 16 hours, and create a velvet makeup-ready canvas.',
+      'Hyaluronic Tri-Complex, Damask Rose Water, Ceramide NP, Mineral UV Shield',
+      ['Plumps fine dehydration lines instantly', 'Sits smoothly under foundation or sunscreen', 'Tailored for everyday women\'s radiance sets'], '2026-12-09', WB_IMAGES.moisturizer],
+    ['WB-103', 'Creams & Facials', 'Night Creams', 'NAYZORA Botanics', 'Moonlight Rose & Shea Overnight Recovery Cream', 1299, 1599, 4.9, 176, '50 ml', 'Botanical Reserve',
+      'Restorative sleeping cream that wraps fatigued skin in cold-pressed rosehip and whip-light shea ceramides for supple morning bounce.',
+      'Rosa Canina Seed Oil, Whipped Shea Esters, Squalane, Lavender Hydrosol',
+      ['Repairs daytime dryness while you sleep', 'Suitable for both girls and women skin sets', 'Zero heavy pillow transfer'], '2026-12-06', WB_IMAGES.body],
+    ['WB-104', 'Creams & Facials', 'Night Creams', 'NAYZORA Clinical', 'Bakuchiol & Peptide Age-Renewal Velvet Night Cream', 1549, 1949, 4.9, 143, '50 ml', 'Clinical Pro',
+      'Gentle retinol-alternative facial night cream powered by plant bakuchiol and biomimetic peptides to visibly firm and brighten without peeling.',
+      'Bakuchiol 1.5%, Matrixyl 3000 Peptides, Niacinamide, Vitamin E',
+      ['Smooths expression lines gently overnight', 'Zero retinoid irritation or redness', 'Refines skin elasticity and tone'], '2026-12-10', WB_IMAGES.moisturizer],
+    ['WB-105', 'Creams & Facials', 'Facial Kits & Sets', 'NAYZORA Youth Glow', 'Fresh Petal Teen & Girls 4-Step Clear Facial Kit', 1399, 1799, 4.9, 212, '4-Step Boxed Set', 'Botanical Reserve',
+      'Complete gentle home facial set designed for girls and teens: Foam Wash, Willow Bark Polish, Soothing Rose Gel Mask, and Matte Dew Day Cream.',
+      'White Willow Bark, Rosewater, Niacinamide 3%, Chamomile, Aloe Gel',
+      ['4 coordinated steps for clear, fresh glow', 'Gentle pH-balanced ritual for young skin', 'Full-value Cream & Fascias starter set'], '2026-12-11', WB_IMAGES.white4Piece],
+    ['WB-106', 'Creams & Facials', 'Facial Kits & Sets', 'NAYZORA Seoul Edit', 'Seoul Glass-Skin 5-Step Spa Facial Treatment Set', 2299, 2899, 5.0, 228, '5-Step Deluxe Set', 'Couture Atelier',
+      'Multi-step Korean facial spa set uniting Milk Cleanser, Rice Enzyme Exfoliant, Centella Ampoule, Collagen Massage Cream, and Hydro-Glow Mask.',
+      'Fermented Rice Filtrate, Centella Asiatica, Hydrolyzed Collagen, Squalane',
+      ['Salon-grade K-beauty facial in 25 minutes', 'Designed for all Girls & Women skin sets', 'Delivers instant mirror glass-skin bounce'], '2026-12-12', WB_IMAGES.koreanSet],
+    ['WB-107', 'Creams & Facials', 'Facial Kits & Sets', 'NAYZORA Privé', 'Royal Saffron & 24K Gold 6-Step Bridal Facial Set', 2899, 3699, 5.0, 189, '6-Step Grand Kit', 'Couture Atelier',
+      'Complete festive and bridal facial suite with Gold Cleansing Milk, Saffron Scrub, Firming Massage Cream, Radiance Gel, Peel-Off Gold Mask, and Glow Balm.',
+      '24K Colloidal Gold, Kashmiri Saffron, Sweet Almond Oil, Licorice Extract',
+      ['All-in-one pre-event & bridal facial ritual', 'Up to 6 complete salon-level sessions per box', 'Leaves skin luminous and camera-ready'], '2026-12-12', WB_IMAGES.premium],
+    ['WB-108', 'Creams & Facials', 'Facial Masks & Peels', 'NAYZORA Glow', 'Rose Quartz Hydra-Plump Botanical Sheet Mask Pack (5 Sheets)', 749, 949, 4.8, 161, '5 × 25 ml Sheets', 'Botanical Reserve',
+      'Biodegradable silk-cupra facial masks drenched in rose hydrosol, hyaluronic serum, and soothing niacinamide for instant 15-minute radiance.',
+      'Rosa Damascena Hydrosol, Triple Hyaluronic Acid, Niacinamide, Allantoin',
+      ['Instant red-carpet hydration boost in 15 mins', 'Fits all face contours comfortably', 'Loved by both girls and women weekly sets'], '2026-12-03', WB_IMAGES.koreanSet],
+    ['WB-109', 'Creams & Facials', 'Facial Masks & Peels', 'NAYZORA Pure Earth', 'Kashmiri Saffron & Pink Kaolin Radiance Facial Masque', 999, 1299, 4.9, 152, '75 g Jar', 'Botanical Reserve',
+      'Whipped non-drying clay and cream facial mask that gently lifts impurities while infusing dull skin with bright saffron and sweet almond warmth.',
+      'French Pink Kaolin, Kashmiri Saffron, Sweet Almond Milk, Licorice Root',
+      ['Detoxifies pores without tight dryness', 'Brightens post-sun or fatigued skin', 'Creamy whipped spa texture'], '2026-12-05', WB_IMAGES.moisturizer],
+    ['WB-110', 'Creams & Facials', 'Brightening & Glow Creams', 'NAYZORA Clinical', 'Vitamin C + Glutathione Spot-Correcting Radiance Cream', 1249, 1549, 4.9, 184, '50 ml', 'Clinical Pro',
+      'Fast-absorbing brightening facial cream combining stabilized Vitamin C, Glutathione, and Alpha Arbutin to fade dullness and uneven tone.',
+      '3-O-Ethyl Ascorbic Acid, Glutathione, Alpha Arbutin 1%, Ferulic Acid',
+      ['Visibly boosts clarity in 14 days', 'Weightless satin finish for humid weather', 'Non-comedogenic glow care for all tones'], '2026-12-07', WB_IMAGES.pastelSerums],
+    ['WB-111', 'Creams & Facials', 'Brightening & Glow Creams', 'NAYZORA Botanics', 'Kumkumadi & Saffron Silk Illuminating Day-to-Night Cream', 1399, 1749, 4.8, 147, '50 g Jar', 'Botanical Reserve',
+      'Heritage botanical cream whipped with saffron threads, lotus extract, and rice ceramides for a soft golden-lit everyday complexion glow.',
+      'Kashmiri Saffron Threads, Lotus Flower Extract, Rice Bran Ceramides, Sandalwood',
+      ['Softens dull patches and uneven tan', 'Silky cushion texture melts on contact', 'Inspired by timeless radiant facial rituals'], '2026-12-04', WB_IMAGES.moisturizer],
+    ['WB-112', 'Creams & Facials', 'Sensitive & Barrier Creams', 'NAYZORA Pure Earth', 'Colloidal Oat & Ceramide Gentle Barrier Cream (Girls & Sensitive Skin)', 849, 1099, 4.9, 171, '60 ml', 'Clinical Pro',
+      'Fragrance-free soothing cream formulated especially for delicate teen, girl, and reactive women\'s skin to calm redness and rebuild moisture barriers.',
+      'Colloidal Oatmeal 2%, 5-Ceramide Matrix, Panthenol, Madecassoside',
+      ['Zero fragrance or essential oils', 'Calms dry flakes and post-acne redness', 'Dermatologist-tested gentle barrier care'], '2026-12-09', WB_IMAGES.cleanser],
+    ['WB-113', 'Creams & Facials', 'Anti-Aging & Firming Creams', 'NAYZORA Clinical', 'Pro-Collagen Sculpt & Lift Facial Massage Cream', 1649, 2049, 4.9, 136, '50 ml Jar', 'Couture Atelier',
+      'Rich slip-balanced facial massage and firming cream designed for Gua Sha, facial roller, or upward hand-sculpting rituals for lifted contours.',
+      'Vegan Collagen Peptides, Adenosine, Rosehip Oil, Squalane, Shea Butter',
+      ['Ideal cushion glide for Gua Sha & facial yoga', 'Visibly softens fine lines and firms jawline', 'Deeply nourishes mature & dry skin sets'], '2026-12-11', WB_IMAGES.moisturizer],
+    ['WB-114', 'Creams & Facials', 'Under-Eye & Neck Creams', 'NAYZORA Clinical', 'Caffeine & Tri-Peptide Brightening Eye & Neck Contour Cream', 1099, 1399, 4.8, 129, '30 ml', 'Clinical Pro',
+      'Targeted brightening cream for delicate under-eye circles and neck lines, cooling puffiness while smoothing skin texture overnight and under concealer.',
+      'Green Coffee Caffeine, Tri-Peptide-1, Niacinamide, Hyaluronic Acid, Arnica',
+      ['Reduces morning under-eye puffiness', 'Smooths delicate neck and eye creases', 'Prevents concealer from creasing'], '2026-12-08', WB_IMAGES.skincare]
   ];
 
   function buildReviews(id, rating, idx) {
@@ -645,6 +717,7 @@
       newArrival: createdAt >= '2026-11-20',
       image: primaryImage,
       gallery: gallery,
+      keywords: [wbCat, subcat, 'Girls & Women', wbCat === 'Creams & Facials' ? 'Cream & Fascias Creams and Facials All Sets' : ''].filter(Boolean),
       description: description,
       ingredients: ingredients,
       benefits: benefits,
@@ -661,6 +734,30 @@
     return Math.round(((orig - p) / orig) * 100);
   }
 
+  function getSubcategories(products, category) {
+    var list = products || [];
+    if (category && category !== 'All') {
+      var targetCat = String(category).toLowerCase();
+      list = list.filter(function (p) {
+        return String(p.wbCategory || '').toLowerCase() === targetCat;
+      });
+    }
+    var counts = {};
+    var ordered = [];
+    list.forEach(function (p) {
+      var sub = String(p.subcategory || '').trim();
+      if (!sub) return;
+      if (!counts[sub]) {
+        counts[sub] = 0;
+        ordered.push(sub);
+      }
+      counts[sub] += 1;
+    });
+    return ordered.map(function (sub) {
+      return { name: sub, count: counts[sub] };
+    });
+  }
+
   function filterAndSortWomensProducts(products, options) {
     var opts = options || {};
     var list = (products || []).slice();
@@ -672,15 +769,24 @@
       });
     }
 
+    if (opts.subcategory && opts.subcategory !== 'All') {
+      var targetSub = String(opts.subcategory).toLowerCase();
+      list = list.filter(function (p) {
+        return String(p.subcategory || '').toLowerCase() === targetSub;
+      });
+    }
+
     if (opts.search && String(opts.search).trim()) {
       var q = String(opts.search).trim().toLowerCase();
       list = list.filter(function (p) {
+        var kwText = Array.isArray(p.keywords) ? p.keywords.join(' ').toLowerCase() : '';
         return (
           String(p.name || '').toLowerCase().indexOf(q) !== -1 ||
           String(p.subcategory || '').toLowerCase().indexOf(q) !== -1 ||
           String(p.wbCategory || '').toLowerCase().indexOf(q) !== -1 ||
           String(p.brand || '').toLowerCase().indexOf(q) !== -1 ||
-          String(p.description || '').toLowerCase().indexOf(q) !== -1
+          String(p.description || '').toLowerCase().indexOf(q) !== -1 ||
+          kwText.indexOf(q) !== -1
         );
       });
     }
@@ -702,8 +808,8 @@
       return scoreB - scoreA;
     });
 
-    // When showing All categories sorted by Popularity without a search query, interleave top items across all 10 categories
-    if (sortBy === 'popularity' && (!opts.category || opts.category === 'All') && (!opts.search || !String(opts.search).trim())) {
+    // When showing All categories/subcategories sorted by Popularity without a search query, interleave top items across all categories
+    if (sortBy === 'popularity' && (!opts.category || opts.category === 'All') && (!opts.subcategory || opts.subcategory === 'All') && (!opts.search || !String(opts.search).trim())) {
       var buckets = {};
       WB_CATEGORIES.forEach(function (c) { buckets[c] = []; });
       list.forEach(function (p) {
@@ -735,6 +841,7 @@
     IMAGES: WB_IMAGES,
     PRODUCTS: WOMENS_BEAUTY_PRODUCTS,
     getDiscountPercent: getDiscountPercent,
+    getSubcategories: getSubcategories,
     filterAndSortWomensProducts: filterAndSortWomensProducts
   };
 }));

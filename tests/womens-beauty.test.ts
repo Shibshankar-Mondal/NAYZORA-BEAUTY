@@ -7,22 +7,28 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const WB = require('../js/womens-beauty-data.js');
 
-test('women beauty catalog provides exactly 100 original unique products across all 10 requested categories', () => {
-  assert.equal(WB.PRODUCTS.length, 100);
-  assert.equal(WB.CATEGORIES.length, 10);
+test('girls & women beauty catalog provides 114 original unique products across all 11 categories including Creams & Facials', () => {
+  assert.equal(WB.PRODUCTS.length, 114);
+  assert.equal(WB.CATEGORIES.length, 11);
+  assert.ok(WB.CATEGORIES.includes('Creams & Facials'));
 
   const ids = new Set(WB.PRODUCTS.map((p: { id: string }) => p.id));
   const names = new Set(WB.PRODUCTS.map((p: { name: string }) => p.name));
-  assert.equal(ids.size, 100);
-  assert.equal(names.size, 100);
+  assert.equal(ids.size, 114);
+  assert.equal(names.size, 114);
 
   for (const cat of WB.CATEGORIES) {
     const inCat = WB.PRODUCTS.filter((p: { wbCategory: string }) => p.wbCategory === cat);
     assert.ok(inCat.length >= 8, `Expected at least 8 products in ${cat}, got ${inCat.length}`);
   }
+
+  const creamsFacials = WB.PRODUCTS.filter((p: { wbCategory: string }) => p.wbCategory === 'Creams & Facials');
+  assert.equal(creamsFacials.length, 14);
+  const subcats = WB.getSubcategories(WB.PRODUCTS, 'Creams & Facials');
+  assert.ok(subcats.length >= 8, `Expected at least 8 distinct sub-categories in Creams & Facials, got ${subcats.length}`);
 });
 
-test('all 100 products have valid pricing, discounts, studio images on disk, ratings, descriptions, and reviews', () => {
+test('all 114 products have valid pricing, discounts, studio images on disk, ratings, descriptions, and reviews', () => {
   for (const p of WB.PRODUCTS) {
     assert.ok(p.price > 0, `Invalid price for ${p.id}`);
     assert.ok(p.originalPrice >= p.price, `Original price below sale price for ${p.id}`);
@@ -48,10 +54,27 @@ test('all 100 products have valid pricing, discounts, studio images on disk, rat
   assert.ok(makeupDistinct.size >= 8, `Expected at least 8 distinct Makeup studio images across Face/Eye/Lip, got ${makeupDistinct.size}`);
 });
 
-test('category filtering, search, and all sort orders work accurately', () => {
+test('category filtering, subcategory filtering, search, and all sort orders work accurately', () => {
   const nailOnly = WB.filterAndSortWomensProducts(WB.PRODUCTS, { category: 'Nail Care' });
   assert.equal(nailOnly.length, 8);
   assert.ok(nailOnly.every((p: { wbCategory: string }) => p.wbCategory === 'Nail Care'));
+
+  const creamsOnly = WB.filterAndSortWomensProducts(WB.PRODUCTS, { category: 'Creams & Facials' });
+  assert.equal(creamsOnly.length, 14);
+  assert.ok(creamsOnly.every((p: { wbCategory: string }) => p.wbCategory === 'Creams & Facials'));
+
+  const facialKitsOnly = WB.filterAndSortWomensProducts(WB.PRODUCTS, {
+    category: 'Creams & Facials',
+    subcategory: 'Facial Kits & Sets'
+  });
+  assert.equal(facialKitsOnly.length, 3);
+  assert.ok(facialKitsOnly.every((p: { subcategory: string }) => p.subcategory === 'Facial Kits & Sets'));
+
+  const fasciasSearch = WB.filterAndSortWomensProducts(WB.PRODUCTS, { search: 'fascias' });
+  assert.equal(fasciasSearch.length, 14);
+
+  const girlsSearch = WB.filterAndSortWomensProducts(WB.PRODUCTS, { search: 'girls' });
+  assert.ok(girlsSearch.length >= 6);
 
   const guaShaSearch = WB.filterAndSortWomensProducts(WB.PRODUCTS, { search: 'gua sha' });
   assert.ok(guaShaSearch.length >= 1);

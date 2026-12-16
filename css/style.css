@@ -497,11 +497,28 @@ h1, h2, h3, h4 {
 
 .header-search-input {
   width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
   border: none;
   background: transparent;
   padding: 8px 6px;
   font-size: 0.84rem;
+  line-height: 1.35;
   outline: none;
+}
+
+.header-search-input:focus,
+.header-search-input:focus-visible,
+#mobileSearchInput:focus,
+#mobileSearchInput:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+#mobileSearchInput {
+  font-size: 16px;
+  line-height: 1.4;
+  padding: 9px 6px;
 }
 
 .header-search-clear {
@@ -641,7 +658,7 @@ h1, h2, h3, h4 {
 .mobile-nav-drawer {
   position: fixed;
   inset: 0;
-  z-index: 140;
+  z-index: 200;
   pointer-events: none;
   visibility: hidden;
 }

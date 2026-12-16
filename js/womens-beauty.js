@@ -107,6 +107,7 @@
 
     var state = {
       category: 'All',
+      subcategory: 'All',
       search: '',
       sort: 'popularity',
       visibleLimit: PAGE_STEP,
@@ -124,9 +125,9 @@
       '<div class="wb-container">' +
         '<div class="wb-header">' +
           '<div class="wb-header-copy">' +
-            '<span class="wb-kicker">Curated Feminine Beauty Boutique</span>' +
-            '<h2 class="wb-title" id="wbSectionHeading">Women\'s Beauty &amp; Personal Care Collection</h2>' +
-            '<p class="wb-subtitle">Explore 100 original luxury beauty, makeup, skincare, hair, body, nail, fragrance, beauty tool, and Korean gift essentials curated for radiant everyday rituals.</p>' +
+            '<span class="wb-kicker">Girls &amp; Women Curated Beauty Boutique</span>' +
+            '<h2 class="wb-title" id="wbSectionHeading">Girls &amp; Women Beauty &amp; Personal Care Collection</h2>' +
+            '<p class="wb-subtitle">Explore ' + allProducts.length + ' original luxury beauty, makeup, skincare, creams &amp; facials (all sets for girls &amp; women), hair, body, nail, fragrance, beauty tool, and Korean gift essentials.</p>' +
           '</div>' +
           '<div class="wb-summary-metrics" aria-label="Collection overview">' +
             '<div class="wb-metric"><strong>' + allProducts.length + '</strong><span>Original Products</span></div>' +
@@ -138,7 +139,7 @@
         '</div>' +
 
         '<div class="wb-categories-wrap">' +
-          '<div class="wb-category-tabs" id="wbCategoryTabs" role="tablist" aria-label="Women\'s beauty product categories">' +
+          '<div class="wb-category-tabs" id="wbCategoryTabs" role="tablist" aria-label="Girls and women beauty product categories">' +
             '<button type="button" role="tab" aria-selected="true" class="wb-cat-tab active" data-wb-cat="All">' +
               '<span>All Products</span><span class="wb-cat-tab-count">(' + catCounts.All + ')</span>' +
             '</button>' +
@@ -150,6 +151,7 @@
               );
             }).join('') +
           '</div>' +
+          '<div class="wb-subcategories-wrap" id="wbSubcategoryWrap" aria-label="Sub-category filters"></div>' +
         '</div>' +
 
         '<div class="wb-controls-bar">' +
@@ -157,14 +159,14 @@
             '<svg class="wb-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
               '<circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/>' +
             '</svg>' +
-            '<input type="search" id="wbSearchInput" class="wb-search-input" placeholder="Search primer, lipstick, vitamin C, gua sha, Korean kit..." aria-label="Search women\'s beauty products">' +
+            '<input type="search" id="wbSearchInput" class="wb-search-input" placeholder="Search creams, facial kits, girls & women sets, lipstick, gua sha..." aria-label="Search girls and women beauty products">' +
             '<button type="button" id="wbSearchClear" class="wb-search-clear" aria-label="Clear beauty product search">×</button>' +
           '</div>' +
           '<div class="wb-controls-right">' +
-            '<span class="wb-results-count" id="wbResultsCount">Showing 12 of 100 products</span>' +
+            '<span class="wb-results-count" id="wbResultsCount">Showing ' + Math.min(PAGE_STEP, allProducts.length) + ' of ' + allProducts.length + ' products</span>' +
             '<div class="wb-sort-wrap">' +
               '<label for="wbSortSelect">Sort by</label>' +
-              '<select id="wbSortSelect" class="wb-sort-select" aria-label="Sort women\'s beauty products">' +
+              '<select id="wbSortSelect" class="wb-sort-select" aria-label="Sort girls and women beauty products">' +
                 '<option value="popularity">Popularity</option>' +
                 '<option value="price-asc">Price: Low to High</option>' +
                 '<option value="price-desc">Price: High to Low</option>' +
@@ -197,6 +199,7 @@
     }
 
     var tabsContainer = document.getElementById('wbCategoryTabs');
+    var subcatWrap = document.getElementById('wbSubcategoryWrap');
     var searchInput = document.getElementById('wbSearchInput');
     var searchClear = document.getElementById('wbSearchClear');
     var sortSelect = document.getElementById('wbSortSelect');
@@ -214,9 +217,46 @@
       return (Number(product.reviewCount) || 0) + userRevs.length;
     }
 
+    function renderSubcategories() {
+      if (!subcatWrap) return;
+      var targetCategory = state.category === 'All' ? 'Creams & Facials' : state.category;
+      var subcats = Data.getSubcategories
+        ? Data.getSubcategories(allProducts, targetCategory)
+        : [];
+      if (!subcats.length) {
+        subcatWrap.innerHTML = '';
+        return;
+      }
+
+      var labelText = state.category === 'All'
+        ? 'Creams &amp; Facials Sub-Categories (All Sets):'
+        : 'Sub-Categories in ' + esc(state.category) + ':';
+      var allLabel = state.category === 'All'
+        ? 'All Products (' + allProducts.length + ')'
+        : 'All Sub-Categories (' + (catCounts[state.category] || 0) + ')';
+
+      subcatWrap.innerHTML =
+        '<div class="wb-subcat-label">' + labelText + '</div>' +
+        '<div class="wb-subcategories-list" id="wbSubcategoryTabs" role="group" aria-label="Sub-category filters">' +
+          '<button type="button" class="wb-subcat-btn' + (state.subcategory === 'All' ? ' active' : '') + '" data-wb-subcat="All" aria-pressed="' + (state.subcategory === 'All' ? 'true' : 'false') + '">' +
+            allLabel +
+          '</button>' +
+          subcats.map(function (sc) {
+            var isActive = state.subcategory.toLowerCase() === sc.name.toLowerCase();
+            return (
+              '<button type="button" class="wb-subcat-btn' + (isActive ? ' active' : '') + '" data-wb-subcat="' + esc(sc.name) + '" aria-pressed="' + (isActive ? 'true' : 'false') + '">' +
+                '<span>' + esc(sc.name) + '</span>' +
+                '<span class="wb-subcat-count">(' + sc.count + ')</span>' +
+              '</button>'
+            );
+          }).join('') +
+        '</div>';
+    }
+
     function renderGrid() {
       var filtered = Data.filterAndSortWomensProducts(allProducts, {
         category: state.category,
+        subcategory: state.subcategory,
         search: state.search,
         sort: state.sort
       });
@@ -240,10 +280,13 @@
       }
 
       if (totalMatches === 0) {
+        var scopeLabel = state.subcategory !== 'All'
+          ? state.category + ' · ' + state.subcategory
+          : state.category;
         gridEl.innerHTML =
           '<div class="wb-empty">' +
             '<h3>No matching beauty essentials</h3>' +
-            '<p>No products matched "' + esc(state.search) + '" in ' + esc(state.category) + '. Try clearing your search or exploring all categories.</p>' +
+            '<p>No products matched "' + esc(state.search) + '" in ' + esc(scopeLabel) + '. Try clearing your search or exploring all categories.</p>' +
             '<button type="button" class="wb-btn-primary" id="wbResetFiltersBtn">Reset Filters</button>' +
           '</div>';
         paginationEl.innerHTML = '';
@@ -251,12 +294,14 @@
         if (resetBtn) {
           resetBtn.addEventListener('click', function () {
             state.category = 'All';
+            state.subcategory = 'All';
             state.search = '';
             state.sort = 'popularity';
             state.visibleLimit = PAGE_STEP;
             searchInput.value = '';
             sortSelect.value = 'popularity';
             updateTabStates();
+            renderSubcategories();
             renderGrid();
           });
         }
@@ -309,8 +354,11 @@
       // Pagination controls
       if (shownItems.length < totalMatches) {
         var remaining = totalMatches - shownItems.length;
+        var activeScope = state.category === 'All'
+          ? (state.subcategory === 'All' ? 'Girls & Women Beauty & Personal Care' : state.subcategory)
+          : (state.subcategory === 'All' ? state.category : state.category + ' · ' + state.subcategory);
         paginationEl.innerHTML =
-          '<p class="wb-pagination-note">Viewing ' + shownItems.length + ' of ' + totalMatches + ' products in ' + esc(state.category === 'All' ? 'Women\'s Beauty & Personal Care' : state.category) + '</p>' +
+          '<p class="wb-pagination-note">Viewing ' + shownItems.length + ' of ' + totalMatches + ' products in ' + esc(activeScope) + '</p>' +
           '<button type="button" class="wb-btn-primary" id="wbLoadMoreBtn">Load ' + Math.min(PAGE_STEP, remaining) + ' More Products</button>' +
           '<button type="button" class="wb-btn-outline" id="wbShowAllBtn">Show All ' + totalMatches + ' Products</button>';
 
@@ -505,10 +553,27 @@
       var tab = e.target.closest('[data-wb-cat]');
       if (!tab) return;
       state.category = tab.getAttribute('data-wb-cat');
+      state.subcategory = 'All';
       state.visibleLimit = state.category === 'All' ? PAGE_STEP : 20;
       updateTabStates();
+      renderSubcategories();
       renderGrid();
     });
+
+    if (subcatWrap) {
+      subcatWrap.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-wb-subcat]');
+        if (!btn) return;
+        state.subcategory = btn.getAttribute('data-wb-subcat') || 'All';
+        if (state.category === 'All' && state.subcategory !== 'All') {
+          state.category = 'Creams & Facials';
+          updateTabStates();
+        }
+        state.visibleLimit = 20;
+        renderSubcategories();
+        renderGrid();
+      });
+    }
 
     searchInput.addEventListener('input', function () {
       state.search = searchInput.value;
@@ -565,6 +630,7 @@
       if (e.key === 'Escape' && modalEl.classList.contains('open')) closeDetailModal();
     });
 
+    renderSubcategories();
     renderGrid();
   }
 
