@@ -26,17 +26,29 @@
   var WB_IMAGES = {
     face: 'src/assets/images/women_face_makeup_1796414833473.jpg',
     blushCompact: 'src/assets/images/makeup_blush_compact_1796442178828.jpg',
+    loosePowderJar: 'src/assets/images/makeup_loose_powder_jar_1797498848858.jpg',
+    bananaCompact: 'src/assets/images/makeup_banana_compact_1796530070950.jpg',
     eye: 'src/assets/images/women_eye_makeup_1796414836004.jpg',
+    eyeshadowBotanique: 'src/assets/images/makeup_eyeshadow_botanique_1797501694678.jpg',
     lip: 'src/assets/images/women_lip_products_1796414835234.jpg',
     lipAlt: 'src/assets/images/makeup_lipstick_photo_1796184487870.jpg',
+    dustyRoseLipstick: 'src/assets/images/makeup_dusty_rose_lipstick_1797501691911.jpg',
+    matteLipstickSet: 'src/assets/images/makeup_matte_lipstick_set_1797498848840.jpg',
     bridalKit: 'src/assets/images/makeup_bridal_kit_1796443489366.jpg',
     bbCcPrimer: 'src/assets/images/makeup_bb_cc_primer_1796443490570.jpg',
+    ccPrimerTrio: 'src/assets/images/makeup_cc_primer_trio_1797501692001.jpg',
+    roseGelPrimer: 'src/assets/images/makeup_rose_gel_primer_1797501688562.jpg',
     fixerSpray: 'src/assets/images/makeup_fixer_spray_1796443489889.jpg',
     liquidLipsticks: 'src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg',
     vanityCase: 'src/assets/images/makeup_vanity_case_1796443492417.jpg',
+    polkaVanity: 'src/assets/images/makeup_polka_vanity_1796530072011.jpg',
+    heartGiftBox: 'src/assets/images/makeup_heart_giftbox_1796530069091.jpg',
+    spongesBrushes: 'src/assets/images/makeup_sponges_brushes_1796530069509.jpg',
     lashesContour: 'src/assets/images/makeup_lashes_contour_1796443494731.jpg',
     cleanser: 'src/assets/images/skincare_cleanser_pump_1796442172779.jpg',
     skincare: 'src/assets/images/skincare_serum_photo_1796184487761.jpg',
+    centellaAmpoule: 'src/assets/images/skincare_centella_ampoule_1797501688242.jpg',
+    niacinamideBlue: 'src/assets/images/skincare_niacinamide_blue_1797501689593.jpg',
     moisturizer: 'src/assets/images/skincare_moisturizer_jar_1796442174367.jpg',
     sunscreen: 'src/assets/images/skincare_sunscreen_tube_1796442175580.jpg',
     koreanSet: 'src/assets/images/skincare_korean_set_1796442175234.jpg',
@@ -50,8 +62,18 @@
     womenRosePerfume: 'src/assets/images/women_rose_perfume_1797441827959.jpg',
     womenPerfumeGiftset: 'src/assets/images/women_perfume_giftset_1797441829957.jpg',
     womenParfumOil: 'src/assets/images/women_parfum_oil_1797441828596.jpg',
+    perfumeAmber: 'src/assets/images/perfume_amber_velours_1797498846352.jpg',
+    perfumeCandle: 'src/assets/images/perfume_candle_diffuser_1797498846828.jpg',
+    perfumeMist: 'src/assets/images/perfume_mist_lavender_1797498848048.jpg',
+    perfumePeony: 'src/assets/images/perfume_peony_cristal_1797498846773.jpg',
     tools: 'src/assets/images/women_beauty_tools_1796414837847.jpg',
-    premium: 'src/assets/images/women_luxury_giftset_1796414838756.jpg'
+    premium: 'src/assets/images/women_luxury_giftset_1796414838756.jpg',
+    keratinHairMask: 'src/assets/images/haircare_keratin_mask_1797521982862.jpg',
+    scalpSerum: 'src/assets/images/haircare_scalp_serum_1797521980205.jpg',
+    roseBodyScrub: 'src/assets/images/bath_rose_scrub_1797521983416.jpg',
+    bakuchiolNightCream: 'src/assets/images/skincare_bakuchiol_cream_1797521983122.jpg',
+    champagneHighlighter: 'src/assets/images/makeup_champagne_highlighter_1797521984120.jpg',
+    oudVelvet: 'src/assets/images/perfume_oud_velvet_1797521987505.jpg'
   };
 
   var WB_CATEGORIES = [
@@ -101,63 +123,93 @@
     var title = String(name || '').toLowerCase();
 
     if (wbCat === 'Face & Makeup') {
-      if (/primer|bb cream|cc cream/.test(sub)) return [WB_IMAGES.bbCcPrimer, WB_IMAGES.face];
+      if (/^primer$/.test(sub)) return [WB_IMAGES.roseGelPrimer, WB_IMAGES.bbCcPrimer];
+      if (/cc cream/.test(sub)) return [WB_IMAGES.ccPrimerTrio, WB_IMAGES.bbCcPrimer];
+      if (/bb cream/.test(sub)) return [WB_IMAGES.bbCcPrimer, WB_IMAGES.face];
       if (/setting spray|concealer/.test(sub)) return [WB_IMAGES.fixerSpray, WB_IMAGES.face];
+      if (/compact powder|loose powder/.test(sub)) return [WB_IMAGES.loosePowderJar, WB_IMAGES.bananaCompact];
+      if (/highlighter/.test(sub)) return [WB_IMAGES.champagneHighlighter, WB_IMAGES.blushCompact];
       if (/contour/.test(sub)) return [WB_IMAGES.lashesContour, WB_IMAGES.blushCompact];
-      if (/blush|bronzer|compact/.test(sub)) return [WB_IMAGES.blushCompact, WB_IMAGES.face];
+      if (/blush|bronzer/.test(sub)) return [WB_IMAGES.blushCompact, WB_IMAGES.face];
       return [WB_IMAGES.face, WB_IMAGES.blushCompact];
     }
     if (wbCat === 'Eye & Brow Makeup') {
+      if (/eyeshadow/.test(sub) && /12-shade|rosewater/.test(title)) return [WB_IMAGES.eyeshadowBotanique, WB_IMAGES.eye];
       if (/false eyelashes|eyeliner|kajal/.test(sub)) return [WB_IMAGES.lashesContour, WB_IMAGES.eye];
-      return [WB_IMAGES.eye, WB_IMAGES.lashesContour];
+      return [WB_IMAGES.eye, WB_IMAGES.eyeshadowBotanique];
     }
     if (wbCat === 'Lip Products') {
-      if (/liquid lipstick/.test(sub)) return [WB_IMAGES.liquidLipsticks, WB_IMAGES.lipAlt];
+      if (/liquid lipstick/.test(sub)) return [WB_IMAGES.liquidLipsticks, WB_IMAGES.matteLipstickSet];
+      if (/matte lipstick/.test(sub) && /petal|dusty/.test(title)) return [WB_IMAGES.dustyRoseLipstick, WB_IMAGES.lipAlt];
       if (/matte lipstick|lip liner/.test(sub)) return [WB_IMAGES.lipAlt, WB_IMAGES.liquidLipsticks];
       return [WB_IMAGES.lip, WB_IMAGES.lipAlt];
     }
     if (wbCat === 'Skincare') {
       if (/face wash|cleanser|makeup remover/.test(sub)) return [WB_IMAGES.cleanser, WB_IMAGES.koreanSet];
       if (/sunscreen/.test(sub)) return [WB_IMAGES.sunscreen, WB_IMAGES.moisturizer];
-      if (/moisturizer|night cream|eye cream|face mask/.test(sub)) return [WB_IMAGES.moisturizer, WB_IMAGES.koreanSet];
+      if (/niacinamide/.test(sub)) return [WB_IMAGES.niacinamideBlue, WB_IMAGES.pastelSerums];
+      if (/face serum/.test(sub)) return [WB_IMAGES.centellaAmpoule, WB_IMAGES.skincare];
+      if (/eye cream/.test(sub)) return [WB_IMAGES.pastelSerums, WB_IMAGES.skincare];
+      if (/face mask/.test(sub)) return [WB_IMAGES.white4Piece, WB_IMAGES.koreanSet];
+      if (/night cream/.test(sub) || /bakuchiol/.test(title)) return [WB_IMAGES.bakuchiolNightCream, WB_IMAGES.moisturizer];
+      if (/moisturizer/.test(sub)) return [WB_IMAGES.moisturizer, WB_IMAGES.koreanSet];
       if (/toner/.test(sub)) return [WB_IMAGES.koreanSet, WB_IMAGES.cleanser];
       return [WB_IMAGES.skincare, WB_IMAGES.moisturizer];
     }
     if (wbCat === 'Creams & Facials') {
       if (/facial kits|sets/.test(sub)) return [WB_IMAGES.white4Piece, WB_IMAGES.koreanSet];
       if (/facial masks|peels/.test(sub)) return [WB_IMAGES.koreanSet, WB_IMAGES.pastelSerums];
-      if (/brightening|glow/.test(sub)) return [WB_IMAGES.pastelSerums, WB_IMAGES.moisturizer];
-      if (/under-eye|neck/.test(sub)) return [WB_IMAGES.skincare, WB_IMAGES.moisturizer];
+      if (/brightening|glow/.test(sub)) return [WB_IMAGES.niacinamideBlue, WB_IMAGES.centellaAmpoule];
+      if (/under-eye|neck/.test(sub)) return [WB_IMAGES.pastelSerums, WB_IMAGES.moisturizer];
       if (/sensitive|barrier/.test(sub)) return [WB_IMAGES.cleanser, WB_IMAGES.moisturizer];
       return [WB_IMAGES.moisturizer, WB_IMAGES.white4Piece];
     }
     if (wbCat === 'Hair Care') {
-      if (/hair oil|hair serum|hair growth/.test(sub)) return [WB_IMAGES.hair, WB_IMAGES.shampoo];
+      if (/hair mask|keratin/.test(sub) || /hair mask|keratin/.test(title)) return [WB_IMAGES.keratinHairMask, WB_IMAGES.shampoo];
+      if (/hair growth|redensyl|scalp/.test(sub) || /hair growth|redensyl|scalp/.test(title)) return [WB_IMAGES.scalpSerum, WB_IMAGES.hair];
+      if (/hair oil|hair serum/.test(sub)) return [WB_IMAGES.hair, WB_IMAGES.shampoo];
       return [WB_IMAGES.shampoo, WB_IMAGES.hair];
     }
     if (wbCat === 'Body Care') {
+      if (/body scrub|salt/.test(sub) || /body scrub|salt/.test(title)) return [WB_IMAGES.roseBodyScrub, WB_IMAGES.body];
       if (/body wash/.test(sub)) return [WB_IMAGES.cleanser, WB_IMAGES.body];
       if (/body lotion|hand cream|foot cream/.test(sub)) return [WB_IMAGES.sunscreen, WB_IMAGES.body];
-      if (/body mist|deodorant/.test(sub)) return [WB_IMAGES.fragrance, WB_IMAGES.body];
+      if (/body mist|deodorant/.test(sub)) return [WB_IMAGES.perfumeMist, WB_IMAGES.body];
       return [WB_IMAGES.body, WB_IMAGES.cleanser];
     }
     if (wbCat === 'Fragrances') {
       if (/gift set|coffret|discovery/.test(sub) || /gift set|coffret|4-piece/.test(title)) {
         return [WB_IMAGES.womenPerfumeGiftset, WB_IMAGES.womenRosePerfume];
       }
-      if (/roll-on|parfum oil|body mist/.test(sub) || /roll-on|mist/.test(title)) {
+      if (/roll-on|parfum oil/.test(sub) || /roll-on/.test(title)) {
         return [WB_IMAGES.womenParfumOil, WB_IMAGES.fragrance];
       }
-      if (/rose|floral|peony|petal|lychee/.test(sub) || /rose|peony|lotus/.test(title)) {
+      if (/mist|lavande|lavender/.test(sub) || /mist|lavande|lavender/.test(title)) {
+        return [WB_IMAGES.perfumeMist, WB_IMAGES.perfumePeony];
+      }
+      if (/oud/.test(sub) || /oud/.test(title)) {
+        return [WB_IMAGES.oudVelvet, WB_IMAGES.womenRosePerfume];
+      }
+      if (/amber|saffron|l'or/.test(sub) || /amber|saffron|l'or/.test(title)) {
+        return [WB_IMAGES.perfumeAmber, WB_IMAGES.fragrance];
+      }
+      if (/peony|lychee|lotus/.test(sub) || /peony|lychee|lotus/.test(title)) {
+        return [WB_IMAGES.perfumePeony, WB_IMAGES.womenRosePerfume];
+      }
+      if (/rose|floral/.test(sub) || /rose/.test(title)) {
         return [WB_IMAGES.womenRosePerfume, WB_IMAGES.fragrance];
       }
-      return [WB_IMAGES.fragrance, WB_IMAGES.womenRosePerfume];
+      return [WB_IMAGES.fragrance, WB_IMAGES.perfumeAmber];
     }
     if (wbCat === 'Beauty Tools & Accessories') {
-      if (/organizer|vanity/.test(sub) || /organizer|vanity/.test(title)) return [WB_IMAGES.vanityCase, WB_IMAGES.tools];
+      if (/blender|sponge/.test(sub) || /blender|sponge/.test(title)) return [WB_IMAGES.spongesBrushes, WB_IMAGES.tools];
+      if (/organizer/.test(sub) || /organizer/.test(title)) return [WB_IMAGES.polkaVanity, WB_IMAGES.vanityCase];
+      if (/vanity/.test(sub) || /vanity/.test(title)) return [WB_IMAGES.vanityCase, WB_IMAGES.tools];
       return [WB_IMAGES.tools, WB_IMAGES.vanityCase];
     }
     if (wbCat === 'Premium Beauty Collection') {
+      if (/self-care/.test(sub) || /self-care|sanctuary/.test(title)) return [WB_IMAGES.perfumeCandle, WB_IMAGES.premium];
+      if (/lip & cheek|couture/.test(title)) return [WB_IMAGES.heartGiftBox, WB_IMAGES.bridalKit];
       if (/makeup set|bridal/.test(sub) || /makeup set|bridal/.test(title)) return [WB_IMAGES.bridalKit, WB_IMAGES.premium];
       if (/travel/.test(sub) || /travel/.test(title)) return [WB_IMAGES.vanityCase, WB_IMAGES.premium];
       if (/korean|natural skincare|organic/.test(sub) || /korean|rice/.test(title)) return [WB_IMAGES.koreanSet, WB_IMAGES.premium];
@@ -218,7 +270,7 @@
       'Cool-toned architectural cream contour stick that carves cheekbones and jawline naturally and blends in seconds.',
       'Jojoba Oil, Candelilla Wax, Vitamin E, Ultra-Blendable Mineral Pigments',
       ['True shadow undertone for realistic sculpting', 'Creamy glide with zero tugging', 'Travel-friendly twist-up format'], '2026-10-12'],
-    ['WB-010', 'Face & Makeup', 'Highlighter', 'NAYZORA Glow', 'Champagne Pearl Glass-Glow Liquid Highlighter', 1149, 1399, 4.9, 154, '15 ml', 'Couture Atelier',
+    ['WB-010', 'Face & Makeup', 'Highlighter', 'NAYZORA Glow', 'Champagne Pearl Glass-Glow Liquid Highlighter', 1149, 1399, 4.9, 154, '15 ml', 'Grand Reserve',
       'Micro-shimmer illuminating drops delivering a refined lit-from-within champagne sheen with zero chunky glitter.',
       'Pearl Powder, Rosehip Oil, Squalane, Botanical Glycerin, Fine Synthetic Fluorphlogopite',
       ['Glass-skin sheen without visible glitter', 'Mix into foundation or tap onto cheekbones', 'Weightless hydrating serum base'], '2026-11-27'],
@@ -281,7 +333,7 @@
     ['WB-024', 'Lip Products', 'Liquid Lipstick', 'NAYZORA Lip', 'Velvet Whip 16-Hour Transfer-Proof Liquid Lipstick', 799, 999, 4.8, 194, '5.5 ml', 'Clinical Pro',
       'Mousse-lightweight liquid lipstick that sets to a kiss-proof matte veil while keeping lips supple with avocado oil.',
       'Persea Gratissima Oil, Vitamin E, Flexible Matte Elastomers',
-      ['16-hour mask- and coffee-proof wear', 'Whipped non-cracking formula', 'Sculpted arrow applicator for crisp edges'], '2026-11-20', WB_IMAGES.lipAlt],
+      ['16-hour mask- and coffee-proof wear', 'Whipped non-cracking formula', 'Sculpted arrow applicator for crisp edges'], '2026-11-20', WB_IMAGES.matteLipstickSet],
     ['WB-025', 'Lip Products', 'Liquid Lipstick', 'NAYZORA Lip', 'Blush Berry Cloud Matte Liquid Lip Cream', 749, 949, 4.7, 108, '5 ml', 'Botanical Reserve',
       'Plush berry-rose liquid lip cream delivering buildable romantic pigment from sheer blotted stain to full evening drama.',
       'Jojoba Esters, Raspberry Seed Oil, Tocopherol',
@@ -344,7 +396,7 @@
       'Feather-light whipped gel-cream fortified with five bio-identical ceramides and olive squalane for silky all-day hydration.',
       '5-Ceramide Complex, Squalane, Shea Butter, Centella Asiatica, Glycerin',
       ['Restores compromised lipid barrier', 'Sits smoothly under sunscreen & makeup', 'Non-greasy satin bounce'], '2026-11-22'],
-    ['WB-040', 'Skincare', 'Night Cream', 'NAYZORA Atelier', 'Bakuchiol & Lavender Peptide Overnight Repair Night Cream', 1499, 1849, 4.9, 138, '50 ml', 'Couture Atelier',
+    ['WB-040', 'Skincare', 'Night Cream', 'NAYZORA Atelier', 'Bakuchiol & Lavender Peptide Overnight Repair Night Cream', 1499, 1849, 4.9, 138, '50 ml', 'Grand Reserve',
       'Cocooning plant-retinol night cream uniting 1% bakuchiol, lavender hydrosol, and peptides to firm and renew while you sleep.',
       'Bakuchiol 1%, Lavandula Angustifolia Oil, Matrixyl Peptides, Marula Oil',
       ['Retinol-like smoothing with zero peeling', 'Wakes skin up rested and supple', 'Calming bedtime botanical aroma'], '2026-11-26'],
@@ -378,7 +430,7 @@
       'Feather-light leave-in serum that polishes split ends, locks out monsoon humidity, and imparts glossy salon-blowout shine.',
       'Argania Spinosa Oil, Sugarcane Squalane, Abyssinian Oil, Vitamin E',
       ['Zero greasy weight even on fine hair', 'Smooths flyaways instantly', 'Delicate white-tea floral trail'], '2026-11-21'],
-    ['WB-048', 'Hair Care', 'Hair Mask', 'NAYZORA Botanics', 'Keratin & Hibiscus Deep Bond-Repair Hair Mask', 1149, 1399, 4.9, 143, '200 g', 'Clinical Pro',
+    ['WB-048', 'Hair Care', 'Hair Mask', 'NAYZORA Botanics', 'Keratin & Hibiscus Deep Bond-Repair Hair Mask', 1149, 1399, 4.9, 143, '200 g', 'Grand Reserve',
       'Intensive 10-minute restorative hair masque with plant keratin and hibiscus ceramides to revive heat- and bleach-stressed hair.',
       'Plant Keratin Amino Acids, Hibiscus Flower Extract, Ceramide NG, Mango Butter',
       ['Repairs dry brittle strands in one use', 'Restores elasticity and silky bounce', 'Reduces breakage by up to 68%'], '2026-11-18'],
@@ -408,7 +460,7 @@
       'Soap-free velvety shower cream infused with rose milk, oat amino acids, and hyaluronic acid for petal-soft skin after every shower.',
       'Paeonia Officinalis Extract, Oat Milk, Glycerin, Sweet Almond Oil',
       ['Rich cushiony lather without sulfates', 'Leaves a delicate peony-rose veil', 'Keeps dry skin hydrated post-shower'], '2026-11-03'],
-    ['WB-055', 'Body Care', 'Body Scrub', 'NAYZORA Spa', 'Pink Himalayan Salt & Rosehip Radiance Body Scrub', 799, 999, 4.9, 154, '250 g', 'Botanical Reserve',
+    ['WB-055', 'Body Care', 'Body Scrub', 'NAYZORA Spa', 'Pink Himalayan Salt & Rosehip Radiance Body Scrub', 799, 999, 4.9, 154, '250 g', 'Grand Reserve',
       'Whipped mineral sugar-and-salt polish steeped in rosehip and sweet almond oil to smooth bumps and leave limbs glowing.',
       'Fine Himalayan Pink Salt, Organic Cane Sugar, Rosehip Oil, Shea Butter, Vitamin E',
       ['Polishes rough elbows, knees, and dull skin', 'Rinses into a silky oil glow', 'Helps prevent post-shave ingrowns'], '2026-11-16'],
@@ -491,11 +543,11 @@
     ['WB-074', 'Fragrances', 'Eau de Parfum', 'NAYZORA Parfums', 'Peony Silk & White Jasmine Eau de Parfum', 1999, 2499, 4.8, 163, '50 ml', 'Couture Atelier',
       'Dewy morning bouquet of crushed pink peony, sambac jasmine, pear blossom, and creamy sandalwood.',
       'Top: Pear Blossom · Heart: Pink Peony & Jasmine · Base: Mysore Sandalwood',
-      ['Romantic airy floral signature', '22% concentrated Eau de Parfum oil', 'Travel-friendly 50 ml glass bottle'], '2026-11-17', WB_IMAGES.womenRosePerfume],
+      ['Romantic airy floral signature', '22% concentrated Eau de Parfum oil', 'Travel-friendly 50 ml glass bottle'], '2026-11-17', WB_IMAGES.perfumePeony],
     ['WB-075', 'Fragrances', 'Eau de Parfum', 'NAYZORA Parfums', 'Amber Blush & Saffron Blossom Eau de Parfum', 2199, 2699, 4.9, 138, '50 ml', 'Couture Atelier',
       'Luminous skin-scent weaving Kashmiri saffron, rosewater, golden ambergris accord, and soft spun praline.',
       'Top: Kashmiri Saffron & Pink Pepper · Heart: Rosewater · Base: Golden Amber & Musk',
-      ['Compliment-magnet luminous amber trail', 'Rich 12-hour sillage', 'Crafted with IFRA-certified fine oils'], '2026-11-25'],
+      ['Compliment-magnet luminous amber trail', 'Rich 12-hour sillage', 'Crafted with IFRA-certified fine oils'], '2026-11-25', WB_IMAGES.perfumeAmber],
     ['WB-076', 'Fragrances', 'Eau de Toilette', 'NAYZORA Parfums', 'Neroli Cloud & Mandarin Petal Eau de Toilette', 1499, 1849, 4.8, 112, '75 ml', 'Botanical Reserve',
       'Crisp sun-drenched citrus floral sparkling with sweet mandarin, Tunisian neroli, white tea, and sheer clean musk.',
       'Top: Sweet Mandarin & Bergamot · Heart: Neroli & White Tea · Base: Clean Cotton Musk',
@@ -503,16 +555,16 @@
     ['WB-077', 'Fragrances', 'Eau de Toilette', 'NAYZORA Parfums', 'Rosewater & Lychee Dew Eau de Toilette', 1399, 1749, 4.7, 98, '75 ml', 'Botanical Reserve',
       'Playful translucent floral combining juicy pink lychee, damask rosebuds, and dewy freesia.',
       'Top: Pink Lychee & Grapefruit · Heart: Damask Rose & Freesia · Base: Soft Cedar',
-      ['Light, fresh and effortlessly wearable', 'Never overpowering in close spaces', 'Beautiful everyday signature mist'], '2026-10-13', WB_IMAGES.womenRosePerfume],
+      ['Light, fresh and effortlessly wearable', 'Never overpowering in close spaces', 'Beautiful everyday signature mist'], '2026-10-13', WB_IMAGES.perfumePeony],
     ['WB-078', 'Fragrances', "Women's Body Mist", 'NAYZORA Parfums', "Vanilla Orchid & Pink Sugar Women's Hair & Body Mist", 799, 999, 4.8, 177, '150 ml', 'Daily Essential',
       'All-over scented veil with conditioning aloe and panthenol that wraps hair and skin in dreamy vanilla orchid and rose petals.',
       'Vanilla Orchid Accord, Pink Peony, Aloe Leaf Water, Pro-Vitamin B5',
-      ['Safe for both hair strands and skin', 'Soft sweet-floral comfort veil', 'Zero drying alcohol feel'], '2026-11-15', WB_IMAGES.womenParfumOil],
+      ['Safe for both hair strands and skin', 'Soft sweet-floral comfort veil', 'Zero drying alcohol feel'], '2026-11-15', WB_IMAGES.perfumeMist],
     ['WB-079', 'Fragrances', 'Luxury Fragrances', 'NAYZORA Parfums', "L'Or Éthéré 30% Pure Extrait Luxury Fragrance", 3599, 4399, 5.0, 119, '50 ml Extrait', 'Couture Atelier',
       'Haute parfumerie 30% pure extrait fusing golden honeyed jasmine, Bulgarian rose otto, creamy iris butter, and warm amber.',
       'Top: Bergamot & Saffron · Heart: Rose Otto & Iris Butter · Base: Golden Amber & Benzoin',
       ['16+ hour unforgettable luxury longevity', 'Numbered atelier collector bottle', 'Presented in velvet-lined gift coffret'], '2026-11-30'],
-    ['WB-080', 'Fragrances', 'Luxury Fragrances', 'NAYZORA Parfums', 'Velvet Oud & Damask Rose Reserve Luxury Parfum', 3299, 3999, 4.9, 105, '50 ml Extrait', 'Couture Atelier',
+    ['WB-080', 'Fragrances', 'Luxury Fragrances', 'NAYZORA Parfums', 'Velvet Oud & Damask Rose Reserve Luxury Parfum', 3299, 3999, 4.9, 105, '50 ml Extrait', 'Grand Reserve',
       'Opulent evening masterpiece softening smoky white oud with velvety Damask rose, raspberry nectar, and creamy sandalwood.',
       'Top: Raspberry Nectar · Heart: Damask Rose & Praline · Base: White Oud & Sandalwood',
       ['Sensual festive and gala signature', 'Silky balanced rose-oud harmony', 'High-concentration extrait projection'], '2026-11-26'],
@@ -560,7 +612,7 @@
       ['Pinch-free panoramic lash lift', 'Slant tweezers grab finest stray hairs', 'Balanced ergonomic finger grip'], '2026-10-19'],
 
     // ================= 10. PREMIUM BEAUTY COLLECTION (10) =================
-    ['WB-091', 'Premium Beauty Collection', 'Luxury Skincare Kits', 'NAYZORA Privé', 'Lumière Botanique 5-Piece Luxury Skincare Ritual Coffret', 3999, 4999, 5.0, 164, '5 Full & Deluxe Pieces', 'Couture Atelier',
+    ['WB-091', 'Premium Beauty Collection', 'Luxury Skincare Kits', 'NAYZORA Privé', 'Lumière Botanique 5-Piece Luxury Skincare Ritual Coffret', 3999, 4999, 5.0, 164, '5 Full & Deluxe Pieces', 'Grand Reserve',
       'Our crown-jewel vanity coffret pairing Gentle Cleansing Bar, Restorative Serum, Barrier Moisturizer, Botanical Face Oil, and Jardin Floral Perfume.',
       'Ceramides, Squalane, Kashmiri Saffron, Damask Rose Otto, Cold-Pressed Botanical Oils',
       ['Complete morning-to-evening glow wardrobe', 'Linen-textured gold-foiled keepsake box', 'Saves 20% vs purchasing individually'], '2026-11-30'],
@@ -596,7 +648,7 @@
       'Effortless monochromatic rose glow trio bundling Blossom Cloud Blush, Cashmere Petal Matte Lipstick, and Nectar Glow Lip Oil.',
       'Rosehip Oil, Hyaluronic Spheres, Camellia Seed Oil, Vitamin E',
       ['Three full-size viral pink-nude favorites', 'Coordinated monochromatic glow in 2 minutes', 'Gift-ready embossed blush keepsake box'], '2026-11-23'],
-    ['WB-100', 'Premium Beauty Collection', 'Luxury Skincare Kits', 'NAYZORA Privé', 'Bridal & Festive Radiance 7-Piece Grand Atelier Trunk', 4999, 6299, 5.0, 129, '7 Full-Size Luxury Icons', 'Couture Atelier',
+    ['WB-100', 'Premium Beauty Collection', 'Luxury Skincare Kits', 'NAYZORA Privé', 'Bridal & Festive Radiance 7-Piece Grand Atelier Trunk', 4999, 6299, 5.0, 129, '7 Full-Size Luxury Icons', 'Grand Reserve',
       'Our ultimate celebration coffret uniting Vitamin C Serum, Peptide Night Cream, SPF 50 Dew, Fleur de Rose Perfume, Rose Eyeshadow Palette, Matte Lipstick, and Gua Sha.',
       'Full Clinical + Botanical + Haute Parfumerie Luxury Atelier Wardrobe',
       ['7 full-size hero icons in one keepsake trunk', 'Complete bridal prep skincare, makeup & scent', 'Complimentary handwritten gift card ready'], '2026-11-30'],
@@ -605,7 +657,7 @@
     ['WB-101', 'Creams & Facials', 'Day Creams', 'NAYZORA Youth Glow', 'Dewy Cloud Peach Gel-Cream for Teens & Young Girls', 699, 899, 4.9, 168, '50 ml', 'Botanical Reserve',
       'Feather-light oil-free hydration cream formulated for girls and teen skin to balance shine while keeping cheeks petal-soft all school and college day.',
       'Peach Flower Extract, Niacinamide 2%, Aloe Vera Juice, Panthenol B5',
-      ['Non-greasy breathability for young & teen skin', 'Gentle pore-friendly daily hydration', 'Ideal Girls & Women everyday starter cream'], '2026-12-08', WB_IMAGES.moisturizer],
+      ['Non-greasy breathability for young & teen skin', 'Gentle pore-friendly daily hydration', 'Ideal Girls & Women everyday starter cream'], '2026-12-08', WB_IMAGES.sunscreen],
     ['WB-102', 'Creams & Facials', 'Day Creams', 'NAYZORA Skin', 'Velvet Silk Hydra-Radiance Day Cream SPF 25 (Women\'s Edit)', 1199, 1499, 4.9, 194, '50 ml', 'Couture Atelier',
       'Cushiony daytime facial cream crafted for women to smooth texture, lock in moisture for 16 hours, and create a velvet makeup-ready canvas.',
       'Hyaluronic Tri-Complex, Damask Rose Water, Ceramide NP, Mineral UV Shield',
@@ -617,7 +669,7 @@
     ['WB-104', 'Creams & Facials', 'Night Creams', 'NAYZORA Clinical', 'Bakuchiol & Peptide Age-Renewal Velvet Night Cream', 1549, 1949, 4.9, 143, '50 ml', 'Clinical Pro',
       'Gentle retinol-alternative facial night cream powered by plant bakuchiol and biomimetic peptides to visibly firm and brighten without peeling.',
       'Bakuchiol 1.5%, Matrixyl 3000 Peptides, Niacinamide, Vitamin E',
-      ['Smooths expression lines gently overnight', 'Zero retinoid irritation or redness', 'Refines skin elasticity and tone'], '2026-12-10', WB_IMAGES.moisturizer],
+      ['Smooths expression lines gently overnight', 'Zero retinoid irritation or redness', 'Refines skin elasticity and tone'], '2026-12-10', WB_IMAGES.centellaAmpoule],
     ['WB-105', 'Creams & Facials', 'Facial Kits & Sets', 'NAYZORA Youth Glow', 'Fresh Petal Teen & Girls 4-Step Clear Facial Kit', 1399, 1799, 4.9, 212, '4-Step Boxed Set', 'Botanical Reserve',
       'Complete gentle home facial set designed for girls and teens: Foam Wash, Willow Bark Polish, Soothing Rose Gel Mask, and Matte Dew Day Cream.',
       'White Willow Bark, Rosewater, Niacinamide 3%, Chamomile, Aloe Gel',
@@ -626,26 +678,26 @@
       'Multi-step Korean facial spa set uniting Milk Cleanser, Rice Enzyme Exfoliant, Centella Ampoule, Collagen Massage Cream, and Hydro-Glow Mask.',
       'Fermented Rice Filtrate, Centella Asiatica, Hydrolyzed Collagen, Squalane',
       ['Salon-grade K-beauty facial in 25 minutes', 'Designed for all Girls & Women skin sets', 'Delivers instant mirror glass-skin bounce'], '2026-12-12', WB_IMAGES.koreanSet],
-    ['WB-107', 'Creams & Facials', 'Facial Kits & Sets', 'NAYZORA Privé', 'Royal Saffron & 24K Gold 6-Step Bridal Facial Set', 2899, 3699, 5.0, 189, '6-Step Grand Kit', 'Couture Atelier',
+    ['WB-107', 'Creams & Facials', 'Facial Kits & Sets', 'NAYZORA Privé', 'Royal Saffron & 24K Gold 6-Step Bridal Facial Set', 2899, 3699, 5.0, 189, '6-Step Grand Kit', 'Grand Reserve',
       'Complete festive and bridal facial suite with Gold Cleansing Milk, Saffron Scrub, Firming Massage Cream, Radiance Gel, Peel-Off Gold Mask, and Glow Balm.',
       '24K Colloidal Gold, Kashmiri Saffron, Sweet Almond Oil, Licorice Extract',
       ['All-in-one pre-event & bridal facial ritual', 'Up to 6 complete salon-level sessions per box', 'Leaves skin luminous and camera-ready'], '2026-12-12', WB_IMAGES.premium],
     ['WB-108', 'Creams & Facials', 'Facial Masks & Peels', 'NAYZORA Glow', 'Rose Quartz Hydra-Plump Botanical Sheet Mask Pack (5 Sheets)', 749, 949, 4.8, 161, '5 × 25 ml Sheets', 'Botanical Reserve',
       'Biodegradable silk-cupra facial masks drenched in rose hydrosol, hyaluronic serum, and soothing niacinamide for instant 15-minute radiance.',
       'Rosa Damascena Hydrosol, Triple Hyaluronic Acid, Niacinamide, Allantoin',
-      ['Instant red-carpet hydration boost in 15 mins', 'Fits all face contours comfortably', 'Loved by both girls and women weekly sets'], '2026-12-03', WB_IMAGES.koreanSet],
+      ['Instant red-carpet hydration boost in 15 mins', 'Fits all face contours comfortably', 'Loved by both girls and women weekly sets'], '2026-12-03', WB_IMAGES.roseGelPrimer],
     ['WB-109', 'Creams & Facials', 'Facial Masks & Peels', 'NAYZORA Pure Earth', 'Kashmiri Saffron & Pink Kaolin Radiance Facial Masque', 999, 1299, 4.9, 152, '75 g Jar', 'Botanical Reserve',
       'Whipped non-drying clay and cream facial mask that gently lifts impurities while infusing dull skin with bright saffron and sweet almond warmth.',
       'French Pink Kaolin, Kashmiri Saffron, Sweet Almond Milk, Licorice Root',
-      ['Detoxifies pores without tight dryness', 'Brightens post-sun or fatigued skin', 'Creamy whipped spa texture'], '2026-12-05', WB_IMAGES.moisturizer],
+      ['Detoxifies pores without tight dryness', 'Brightens post-sun or fatigued skin', 'Creamy whipped spa texture'], '2026-12-05', WB_IMAGES.skincare],
     ['WB-110', 'Creams & Facials', 'Brightening & Glow Creams', 'NAYZORA Clinical', 'Vitamin C + Glutathione Spot-Correcting Radiance Cream', 1249, 1549, 4.9, 184, '50 ml', 'Clinical Pro',
       'Fast-absorbing brightening facial cream combining stabilized Vitamin C, Glutathione, and Alpha Arbutin to fade dullness and uneven tone.',
       '3-O-Ethyl Ascorbic Acid, Glutathione, Alpha Arbutin 1%, Ferulic Acid',
-      ['Visibly boosts clarity in 14 days', 'Weightless satin finish for humid weather', 'Non-comedogenic glow care for all tones'], '2026-12-07', WB_IMAGES.pastelSerums],
+      ['Visibly boosts clarity in 14 days', 'Weightless satin finish for humid weather', 'Non-comedogenic glow care for all tones'], '2026-12-07', WB_IMAGES.niacinamideBlue],
     ['WB-111', 'Creams & Facials', 'Brightening & Glow Creams', 'NAYZORA Botanics', 'Kumkumadi & Saffron Silk Illuminating Day-to-Night Cream', 1399, 1749, 4.8, 147, '50 g Jar', 'Botanical Reserve',
       'Heritage botanical cream whipped with saffron threads, lotus extract, and rice ceramides for a soft golden-lit everyday complexion glow.',
       'Kashmiri Saffron Threads, Lotus Flower Extract, Rice Bran Ceramides, Sandalwood',
-      ['Softens dull patches and uneven tan', 'Silky cushion texture melts on contact', 'Inspired by timeless radiant facial rituals'], '2026-12-04', WB_IMAGES.moisturizer],
+      ['Softens dull patches and uneven tan', 'Silky cushion texture melts on contact', 'Inspired by timeless radiant facial rituals'], '2026-12-04', WB_IMAGES.ccPrimerTrio],
     ['WB-112', 'Creams & Facials', 'Sensitive & Barrier Creams', 'NAYZORA Pure Earth', 'Colloidal Oat & Ceramide Gentle Barrier Cream (Girls & Sensitive Skin)', 849, 1099, 4.9, 171, '60 ml', 'Clinical Pro',
       'Fragrance-free soothing cream formulated especially for delicate teen, girl, and reactive women\'s skin to calm redness and rebuild moisture barriers.',
       'Colloidal Oatmeal 2%, 5-Ceramide Matrix, Panthenol, Madecassoside',
@@ -653,11 +705,11 @@
     ['WB-113', 'Creams & Facials', 'Anti-Aging & Firming Creams', 'NAYZORA Clinical', 'Pro-Collagen Sculpt & Lift Facial Massage Cream', 1649, 2049, 4.9, 136, '50 ml Jar', 'Couture Atelier',
       'Rich slip-balanced facial massage and firming cream designed for Gua Sha, facial roller, or upward hand-sculpting rituals for lifted contours.',
       'Vegan Collagen Peptides, Adenosine, Rosehip Oil, Squalane, Shea Butter',
-      ['Ideal cushion glide for Gua Sha & facial yoga', 'Visibly softens fine lines and firms jawline', 'Deeply nourishes mature & dry skin sets'], '2026-12-11', WB_IMAGES.moisturizer],
+      ['Ideal cushion glide for Gua Sha & facial yoga', 'Visibly softens fine lines and firms jawline', 'Deeply nourishes mature & dry skin sets'], '2026-12-11', WB_IMAGES.tools],
     ['WB-114', 'Creams & Facials', 'Under-Eye & Neck Creams', 'NAYZORA Clinical', 'Caffeine & Tri-Peptide Brightening Eye & Neck Contour Cream', 1099, 1399, 4.8, 129, '30 ml', 'Clinical Pro',
       'Targeted brightening cream for delicate under-eye circles and neck lines, cooling puffiness while smoothing skin texture overnight and under concealer.',
       'Green Coffee Caffeine, Tri-Peptide-1, Niacinamide, Hyaluronic Acid, Arnica',
-      ['Reduces morning under-eye puffiness', 'Smooths delicate neck and eye creases', 'Prevents concealer from creasing'], '2026-12-08', WB_IMAGES.skincare],
+      ['Reduces morning under-eye puffiness', 'Smooths delicate neck and eye creases', 'Prevents concealer from creasing'], '2026-12-08', WB_IMAGES.pastelSerums],
 
     // ================= 12. WOMEN'S PERFUME EXPANSION (+6 -> 15 FRAGRANCES) =================
     ['WB-115', 'Fragrances', 'Floral & Rose Perfumes', 'NAYZORA Parfums', "Lumina Damask Rose & Peony Women's Eau de Parfum", 2399, 2999, 4.9, 206, '100 ml', 'Couture Atelier',
@@ -667,15 +719,15 @@
     ['WB-116', 'Fragrances', 'Floral & Rose Perfumes', 'NAYZORA Parfums', "Jardin de Lotus & White Magnolia Women's Perfume", 2099, 2599, 4.8, 151, '50 ml', 'Botanical Reserve',
       'Serene petal-soft women\'s perfume weaving dewy pink lotus, creamy white magnolia, green tea blossom, and airy cedarwood.',
       'Top: Green Tea & Pear · Heart: Pink Lotus & White Magnolia · Base: Blonde Cedar & Musk',
-      ['Crisp clean floral aura for daytime wear', 'Breathable skin-hugging elegance', 'Phthalate-free vegan fine fragrance'], '2026-12-12', WB_IMAGES.womenRosePerfume],
-    ['WB-117', 'Fragrances', "Women's Perfume Gift Sets", 'NAYZORA Parfums', "La Petite Maison 4-Piece Women's Perfume Gift Set", 2999, 3799, 5.0, 219, '4 × 15 ml Coffret', 'Couture Atelier',
+      ['Crisp clean floral aura for daytime wear', 'Breathable skin-hugging elegance', 'Phthalate-free vegan fine fragrance'], '2026-12-12', WB_IMAGES.perfumePeony],
+    ['WB-117', 'Fragrances', "Women's Perfume Gift Sets", 'NAYZORA Parfums', "La Petite Maison 4-Piece Women's Perfume Gift Set", 2999, 3799, 5.0, 219, '4 × 15 ml Coffret', 'Grand Reserve',
       'Silk-lined champagne keepsake coffret housing four bestselling women\'s Eau de Parfums—Rose Cachemire, Neroli Cloud, Lavender Velours, and Jasmine Silk.',
       'Four 15 ml Eau de Parfum Atomizers (Rose, Neroli, Lavender, Jasmine Botanical Absolutes)',
       ['Four signature moods for handbag & gifting', 'Ivory silk-lined presentation coffret', 'Cabin-approved 15 ml crystal sprays'], '2026-12-14', WB_IMAGES.womenPerfumeGiftset],
     ['WB-118', 'Fragrances', "Women's Perfume Gift Sets", 'NAYZORA Parfums', 'Blossom & Silk Bridal Perfume Layering Coffret', 3499, 4299, 4.9, 172, '2 × 30 ml + 15 ml', 'Couture Atelier',
       'Celebratory fragrance wardrobe pairing two floral Eau de Parfums with a conditioning Jasmine Hair & Pulse-Point Mist for unforgettable wedding & festive sillage.',
       'Damask Rose EDP (30 ml), Amber Peony EDP (30 ml), Jasmine Conditioning Mist (15 ml)',
-      ['Designed for custom scent layering longevity', 'Gift-ready gold-trimmed collector box', 'Beloved bridal, birthday & anniversary gift'], '2026-12-14', WB_IMAGES.womenPerfumeGiftset],
+      ['Designed for custom scent layering longevity', 'Gift-ready gold-trimmed collector box', 'Beloved bridal, birthday & anniversary gift'], '2026-12-14', WB_IMAGES.premium],
     ['WB-119', 'Fragrances', 'Roll-On Parfum Oils', 'NAYZORA Parfums', "Vanilla Orchid & Jasmine Women's Roll-On Parfum Oil", 1149, 1449, 4.9, 164, '15 ml Roll-On', 'Botanical Reserve',
       'Alcohol-free concentrated botanical parfum oil in frosted glass gliding silky-smooth onto pulse points with warm Madagascar vanilla, sambac jasmine, and sandalwood.',
       'Fractionated Jojoba Oil, Madagascar Vanilla Absolute, Sambac Jasmine, Santalum Album Oil',
@@ -683,7 +735,7 @@
     ['WB-120', 'Fragrances', "Women's Body Mist", 'NAYZORA Parfums', "Sakura Petal & Cashmere Cloud Women's Scented Mist", 899, 1149, 4.8, 149, '150 ml', 'Daily Essential',
       'Ultra-fine petal-soft hair and body perfume mist enriched with lotus water and panthenol to wrap skin in cherry blossom, soft iris, and clean musk.',
       'Prunus Serrulata Extract, Lotus Flower Water, Panthenol B5, White Iris Accord',
-      ['Leaves hair & skin lightly perfumed and dewy', 'Fresh non-sticky cloud-mist atomizer', 'Ideal everyday pick-me-up for girls & women'], '2026-12-11', WB_IMAGES.womenParfumOil]
+      ['Leaves hair & skin lightly perfumed and dewy', 'Fresh non-sticky cloud-mist atomizer', 'Ideal everyday pick-me-up for girls & women'], '2026-12-11', WB_IMAGES.perfumeMist]
   ];
 
   function buildReviews(id, rating, idx) {
@@ -823,6 +875,13 @@
       });
     }
 
+    if (opts.quality && opts.quality !== 'All') {
+      var targetQuality = String(opts.quality).toLowerCase();
+      list = list.filter(function (p) {
+        return String(p.qualityGrade || '').toLowerCase() === targetQuality;
+      });
+    }
+
     if (opts.search && String(opts.search).trim()) {
       var q = String(opts.search).trim().toLowerCase();
       list = list.filter(function (p) {
@@ -831,6 +890,7 @@
           String(p.name || '').toLowerCase().indexOf(q) !== -1 ||
           String(p.subcategory || '').toLowerCase().indexOf(q) !== -1 ||
           String(p.wbCategory || '').toLowerCase().indexOf(q) !== -1 ||
+          String(p.qualityGrade || '').toLowerCase().indexOf(q) !== -1 ||
           String(p.brand || '').toLowerCase().indexOf(q) !== -1 ||
           String(p.description || '').toLowerCase().indexOf(q) !== -1 ||
           kwText.indexOf(q) !== -1

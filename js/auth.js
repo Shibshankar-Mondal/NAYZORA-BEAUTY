@@ -31,10 +31,16 @@
     { label: 'Makeup — Faux-Mink Lashes, Eyeliner & Contour Edit Photo', value: 'src/assets/images/makeup_lashes_contour_1796443494731.jpg' },
     { label: 'Makeup — Rose-Gold Blush & Compact Photo', value: 'src/assets/images/makeup_blush_compact_1796442178828.jpg' },
     { label: 'Makeup — Emerald Velvet Lipstick & Blush Photo', value: 'src/assets/images/makeup_lipstick_photo_1796184487870.jpg' },
+    { label: 'Skincare — Bakuchiol & Saffron Night Renewal Cream Photo', value: 'src/assets/images/skincare_bakuchiol_cream_1797521983122.jpg' },
+    { label: 'Makeup — Champagne Silk Luminizer Highlighter Photo', value: 'src/assets/images/makeup_champagne_highlighter_1797521984120.jpg' },
     { label: 'Haircare — Botanical Shampoo & Conditioner Set Photo', value: 'src/assets/images/haircare_shampoo_set_1796442177064.jpg' },
+    { label: 'Haircare — Keratin & Silk Peptide Hair Mask Jar Photo', value: 'src/assets/images/haircare_keratin_mask_1797521982862.jpg' },
+    { label: 'Haircare — Rosemary & Redensyl Scalp Dropper Serum Photo', value: 'src/assets/images/haircare_scalp_serum_1797521980205.jpg' },
     { label: 'Haircare — Golden Botanical Elixir Photo', value: 'src/assets/images/haircare_elixir_photo_1796184489600.jpg' },
+    { label: 'Bath & Body — Himalayan Rose & Sugar Body Polish Scrub Photo', value: 'src/assets/images/bath_rose_scrub_1797521983416.jpg' },
     { label: 'Bath & Body — Frosted Whipped Butter Jar Photo', value: 'src/assets/images/bath_body_butter_photo_1796184491091.jpg' },
-    { label: 'Fragrance — Crystal Eau de Parfum Flacon Photo', value: 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg' }
+    { label: 'Fragrance — Crystal Eau de Parfum Flacon Photo', value: 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg' },
+    { label: 'Fragrance — Velvet Oud & Damask Rose Extrait Flacon Photo', value: 'src/assets/images/perfume_oud_velvet_1797521987505.jpg' }
   ];
 
   function getUsers() {
@@ -384,7 +390,7 @@
             '<div class="form-group">' +
               '<label for="spQualityGrade">Product Quality Grade *</label>' +
               '<select id="spQualityGrade" class="form-control">' +
-                ['Daily Essential', 'Botanical Reserve', 'Clinical Pro', 'Couture Atelier'].map(function (q) {
+                ['Daily Essential', 'Botanical Reserve', 'Clinical Pro', 'Couture Atelier', 'Grand Reserve'].map(function (q) {
                   var currQ = editingProd ? (editingProd.qualityGrade || 'Botanical Reserve') : 'Botanical Reserve';
                   return '<option value="' + esc(q) + '"' + (currQ === q ? ' selected' : '') + '>' + esc(q) + '</option>';
                 }).join('') +

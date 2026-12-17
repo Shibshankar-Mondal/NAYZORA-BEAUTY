@@ -128,6 +128,7 @@
     var state = {
       category: 'All',
       subcategory: 'All',
+      quality: 'All',
       search: '',
       sort: 'popularity',
       visibleLimit: PAGE_STEP,
@@ -201,6 +202,17 @@
           '<div class="wb-controls-right">' +
             '<span class="wb-results-count" id="wbResultsCount">Showing ' + Math.min(PAGE_STEP, allProducts.length) + ' of ' + allProducts.length + ' products</span>' +
             '<div class="wb-sort-wrap">' +
+              '<label for="wbQualitySelect">Quality</label>' +
+              '<select id="wbQualitySelect" class="wb-sort-select" aria-label="Filter by product quality grade">' +
+                '<option value="All">All Grades</option>' +
+                '<option value="Grand Reserve">Grand Reserve</option>' +
+                '<option value="Couture Atelier">Couture Atelier</option>' +
+                '<option value="Clinical Pro">Clinical Pro</option>' +
+                '<option value="Botanical Reserve">Botanical Reserve</option>' +
+                '<option value="Daily Essential">Daily Essential</option>' +
+              '</select>' +
+            '</div>' +
+            '<div class="wb-sort-wrap">' +
               '<label for="wbSortSelect">Sort by</label>' +
               '<select id="wbSortSelect" class="wb-sort-select" aria-label="Sort girls and women beauty products">' +
                 '<option value="popularity">Popularity</option>' +
@@ -239,6 +251,7 @@
     var subcatWrap = document.getElementById('wbSubcategoryWrap');
     var searchInput = document.getElementById('wbSearchInput');
     var searchClear = document.getElementById('wbSearchClear');
+    var qualitySelect = document.getElementById('wbQualitySelect');
     var sortSelect = document.getElementById('wbSortSelect');
     var resultsCountEl = document.getElementById('wbResultsCount');
     var gridEl = document.getElementById('wbProductsGrid');
@@ -295,6 +308,7 @@
       var filtered = Data.filterAndSortWomensProducts(allProducts, {
         category: state.category,
         subcategory: state.subcategory,
+        quality: state.quality,
         search: state.search,
         sort: state.sort
       });
@@ -333,10 +347,12 @@
           resetBtn.addEventListener('click', function () {
             state.category = 'All';
             state.subcategory = 'All';
+            state.quality = 'All';
             state.search = '';
             state.sort = 'popularity';
             state.visibleLimit = PAGE_STEP;
             searchInput.value = '';
+            if (qualitySelect) qualitySelect.value = 'All';
             sortSelect.value = 'popularity';
             updateTabStates();
             renderSubcategories();
@@ -365,9 +381,12 @@
             '</div>' +
             '<div class="wb-card-body">' +
               '<div class="wb-card-meta">' +
-                '<span>' + esc(p.wbCategory) + '</span>' +
-                '<span class="wb-card-meta-sep" aria-hidden="true">·</span>' +
-                '<span>' + esc(p.subcategory) + '</span>' +
+                '<span class="wb-card-meta-path">' +
+                  '<span>' + esc(p.wbCategory) + '</span>' +
+                  '<span class="wb-card-meta-sep" aria-hidden="true">·</span>' +
+                  '<span>' + esc(p.subcategory) + '</span>' +
+                '</span>' +
+                '<span class="wb-card-quality">' + esc(p.qualityGrade || 'Botanical Reserve') + '</span>' +
               '</div>' +
               '<button type="button" class="wb-card-title" data-wb-details="' + esc(p.id) + '">' + esc(p.name) + '</button>' +
               '<p class="wb-card-desc">' + esc(p.description) + '</p>' +
@@ -442,6 +461,16 @@
       var reviews = getProductReviews(product);
       var totalCount = getDisplayReviewCount(product);
 
+      var qualityProfile = window.NayzoraLogic && window.NayzoraLogic.getProductQualityProfile
+        ? window.NayzoraLogic.getProductQualityProfile(product)
+        : {
+            grade: product.qualityGrade || 'Botanical Reserve',
+            standardCode: 'Cold-Pressed Reserve',
+            puritySeal: '100% Botanical Actives · Small-Batch · Cruelty-Free',
+            checks: ['Batch Freshness & Seal Verified', '100% Cruelty-Free & Clean Sourced']
+          };
+      var qualitySlug = String(qualityProfile.grade || 'Botanical Reserve').toLowerCase().replace(/\s+/g, '-');
+
       var modalContent = document.getElementById('wbModalContent');
       modalContent.innerHTML =
         '<div class="wb-modal-top">' +
@@ -471,6 +500,16 @@
               (product.benefits || []).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') +
             '</ul>' +
             '<p class="wb-modal-ingredients"><strong>Key Ingredients / Notes:</strong> ' + esc(product.ingredients) + '</p>' +
+            '<div class="wb-quality-assurance" data-testid="wb-quality-assurance">' +
+              '<div class="wb-quality-assurance-head">' +
+                '<span class="quality-badge quality-' + esc(qualitySlug) + '">' + esc(qualityProfile.grade) + '</span>' +
+                '<span class="wb-quality-assurance-code">' + esc(qualityProfile.standardCode) + '</span>' +
+              '</div>' +
+              '<p class="wb-quality-assurance-seal">' + esc(qualityProfile.puritySeal) + '</p>' +
+              '<ul class="wb-quality-assurance-checks">' +
+                (qualityProfile.checks || []).map(function (chk) { return '<li>' + esc(chk) + '</li>'; }).join('') +
+              '</ul>' +
+            '</div>' +
             '<div class="wb-modal-cta-row">' +
               '<button type="button" class="wb-btn-primary" id="wbModalAddCartBtn">Add to Cart</button>' +
               '<button type="button" class="wb-btn-outline" id="wbModalWishBtn">' + (inWish ? 'Saved in Wishlist' : 'Add to Wishlist') + '</button>' +
@@ -626,6 +665,14 @@
       renderGrid();
       searchInput.focus();
     });
+
+    if (qualitySelect) {
+      qualitySelect.addEventListener('change', function () {
+        state.quality = qualitySelect.value || 'All';
+        state.visibleLimit = state.quality === 'All' ? PAGE_STEP : 24;
+        renderGrid();
+      });
+    }
 
     sortSelect.addEventListener('change', function () {
       state.sort = sortSelect.value;

@@ -2,10 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const WB = require('../js/womens-beauty-data.js');
+const Logic = require('../js/core-logic.js');
 
 test('girls & women beauty catalog provides 120 original unique products across all 11 categories including Creams & Facials and Women Perfumes', () => {
   assert.equal(WB.PRODUCTS.length, 120);
@@ -48,20 +50,20 @@ test('all 120 products have valid pricing, discounts, studio images on disk, rat
   }
 
   const distinctImages = new Set(WB.PRODUCTS.map((p: { image: string }) => p.image));
-  assert.ok(distinctImages.size >= 23, `Expected at least 23 distinct studio images across catalog, got ${distinctImages.size}`);
+  assert.ok(distinctImages.size >= 36, `Expected at least 36 distinct studio images across catalog, got ${distinctImages.size}`);
 
   const fragranceProducts = WB.PRODUCTS.filter((p: { wbCategory: string }) => p.wbCategory === 'Fragrances');
   const fragranceDistinct = new Set(fragranceProducts.map((p: { image: string }) => p.image));
-  assert.ok(fragranceDistinct.size >= 4, `Expected at least 4 distinct Women Perfume studio images, got ${fragranceDistinct.size}`);
+  assert.ok(fragranceDistinct.size >= 8, `Expected at least 8 distinct Women Perfume studio images, got ${fragranceDistinct.size}`);
 
   const skincareProducts = WB.PRODUCTS.filter((p: { wbCategory: string }) => p.wbCategory === 'Skincare');
   const skincareDistinct = new Set(skincareProducts.map((p: { image: string }) => p.image));
-  assert.ok(skincareDistinct.size >= 5, `Expected at least 5 distinct Skincare studio images (cleanser, serum, moisturizer, sunscreen, toner), got ${skincareDistinct.size}`);
+  assert.ok(skincareDistinct.size >= 7, `Expected at least 7 distinct Skincare studio images (cleanser, serum, night cream, moisturizer, sunscreen, toner, mask), got ${skincareDistinct.size}`);
 
   const makeupCats = new Set(['Face & Makeup', 'Eye & Brow Makeup', 'Lip Products']);
   const makeupProducts = WB.PRODUCTS.filter((p: { wbCategory: string }) => makeupCats.has(p.wbCategory));
   const makeupDistinct = new Set(makeupProducts.map((p: { image: string }) => p.image));
-  assert.ok(makeupDistinct.size >= 8, `Expected at least 8 distinct Makeup studio images across Face/Eye/Lip, got ${makeupDistinct.size}`);
+  assert.ok(makeupDistinct.size >= 12, `Expected at least 12 distinct Makeup studio images across Face/Eye/Lip, got ${makeupDistinct.size}`);
 });
 
 test('category filtering, subcategory filtering, search, and all sort orders work accurately', () => {
@@ -111,6 +113,10 @@ test('category filtering, subcategory filtering, search, and all sort orders wor
 
   const byNewest = WB.filterAndSortWomensProducts(WB.PRODUCTS, { sort: 'newest' });
   assert.ok(byNewest[0].createdAt >= byNewest[byNewest.length - 1].createdAt);
+
+  const grandReserveWb = WB.filterAndSortWomensProducts(WB.PRODUCTS, { quality: 'Grand Reserve' });
+  assert.ok(grandReserveWb.length >= 9, `Expected at least 9 Grand Reserve products in Girls & Women catalog, got ${grandReserveWb.length}`);
+  assert.ok(grandReserveWb.every((p: { qualityGrade: string }) => p.qualityGrade === 'Grand Reserve'));
 });
 
 test('all storefront HTML and JS image references use relative paths and exist on disk', () => {
@@ -148,3 +154,110 @@ test('all storefront HTML and JS image references use relative paths and exist o
   assert.deepEqual(badLeadingSlash, [], `Found root-relative /src/assets/images/ paths in: ${badLeadingSlash.join(', ')}`);
   assert.deepEqual(missingFiles, [], `Found missing studio image files: ${missingFiles.join(', ')}`);
 });
+
+test('storefront catalog in storage.js serves 50 unique product images, upgrades quality tiers, prunes deprecated clones, and upgrades stale localStorage records', () => {
+  const storageCode = fs.readFileSync(path.join(process.cwd(), 'js/storage.js'), 'utf8');
+  const store: Record<string, string> = {
+    nayzora_products: JSON.stringify([
+      {
+        id: 'NZP-619',
+        name: 'HD Translucent Banana Loose Setting Powder — Golden Banana',
+        category: 'Makeup',
+        subcategory: 'Setting Powder',
+        price: 799,
+        rating: 4.9,
+        reviewCount: 147,
+        bestSeller: true,
+        newArrival: true,
+        image: 'src/assets/images/makeup_banana_compact_1796530070950.jpg',
+        createdAt: '2026-12-05'
+      },
+      {
+        id: 'NZP-516',
+        name: "Fleur de Peony & White Musk Women's Eau de Parfum",
+        category: 'Fragrance',
+        subcategory: "Women's Eau de Parfum",
+        price: 2199,
+        rating: 4.8,
+        reviewCount: 47,
+        bestSeller: true,
+        newArrival: true,
+        image: 'src/assets/images/women_rose_perfume_1797441827959.jpg',
+        createdAt: '2026-12-12'
+      },
+      {
+        id: 'NZP-602',
+        name: 'Deprecated Duplicate Seeded Clone',
+        category: 'Makeup',
+        subcategory: 'Gift Set',
+        price: 999,
+        image: 'src/assets/images/makeup_heart_giftbox_1796530069091.jpg'
+      },
+      {
+        id: 'NZP-999',
+        name: 'Custom User Product',
+        category: 'Skincare',
+        subcategory: 'Serum',
+        price: 1199,
+        userAdded: true,
+        image: 'src/assets/images/skincare_centella_ampoule_1797501688242.jpg'
+      }
+    ])
+  };
+
+  const sandbox = {
+    window: null as unknown as Record<string, unknown>,
+    NayzoraLogic: Logic,
+    localStorage: {
+      getItem: (k: string) => (Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null),
+      setItem: (k: string, v: string) => { store[k] = String(v); },
+      removeItem: (k: string) => { delete store[k]; }
+    },
+    sessionStorage: {
+      getItem: () => null,
+      setItem: () => {},
+      removeItem: () => {}
+    }
+  };
+  sandbox.window = sandbox;
+  vm.runInNewContext(storageCode, sandbox);
+
+  const allProducts = JSON.parse(store.nayzora_products) as Array<{ id: string; image: string; category: string; qualityGrade?: string; featured?: boolean; bestSeller?: boolean; newArrival?: boolean; userAdded?: boolean; rating?: number; reviewCount?: number; createdAt?: string; price: number }>;
+  assert.ok(!allProducts.some((p) => p.id === 'NZP-602'), 'Expected deprecated seeded clone NZP-602 to be pruned');
+  assert.ok(allProducts.some((p) => p.id === 'NZP-999' && p.userAdded), 'Expected userAdded product to be preserved');
+
+  const curatedProducts = allProducts.filter((p) => !p.userAdded);
+  assert.equal(curatedProducts.length, 50, 'Expected exactly 50 curated storefront products matching 1-to-1 with 50 studio photos');
+
+  const uniqueCuratedImages = new Set(curatedProducts.map((p) => p.image));
+  assert.equal(uniqueCuratedImages.size, 50, 'Expected zero duplicate product images across all 50 storefront items');
+
+  for (const newId of ['NZP-195', 'NZP-297', 'NZP-304', 'NZP-305', 'NZP-402', 'NZP-517']) {
+    const found = curatedProducts.find((p) => p.id === newId);
+    assert.ok(found, `Expected newly added flagship product ${newId}`);
+    assert.ok(found?.qualityGrade === 'Grand Reserve' || found?.qualityGrade === 'Clinical Pro', `Expected upgraded quality tier for ${newId}`);
+  }
+
+  const grandReserveCurated = curatedProducts.filter((p) => p.qualityGrade === 'Grand Reserve');
+  assert.ok(grandReserveCurated.length >= 7, `Expected at least 7 Grand Reserve flagship items across catalog, got ${grandReserveCurated.length}`);
+
+  const upgradedPowder = curatedProducts.find((p) => p.id === 'NZP-619');
+  const upgradedPeony = curatedProducts.find((p) => p.id === 'NZP-516');
+  assert.equal(upgradedPowder?.image, 'src/assets/images/makeup_loose_powder_jar_1797498848858.jpg');
+  assert.equal(upgradedPeony?.image, 'src/assets/images/perfume_peony_cristal_1797498846773.jpg');
+
+  const topFrag = Logic.filterAndSortProducts(curatedProducts, { category: 'Fragrance', sort: 'popularity' });
+  const topFragImages = new Set(topFrag.map((p: { image: string }) => p.image));
+  assert.equal(topFrag.length, 9);
+  assert.equal(topFragImages.size, 9, 'Expected all 9 fragrance.html items to have 9 distinct images');
+
+  assert.equal(Logic.filterAndSortProducts(curatedProducts, { category: 'Haircare' }).length, 4);
+  assert.equal(Logic.filterAndSortProducts(curatedProducts, { category: 'Bath & Body' }).length, 2);
+  assert.equal(Logic.filterAndSortProducts(curatedProducts, { category: 'Skincare' }).length, 12);
+  assert.equal(Logic.filterAndSortProducts(curatedProducts, { category: 'Makeup' }).length, 23);
+
+  const wbPage1 = WB.filterAndSortWomensProducts(WB.PRODUCTS, { category: 'All', subcategory: 'All', sort: 'popularity' }).slice(0, 12);
+  const wbPage1Images = new Set(wbPage1.map((p: { image: string }) => p.image));
+  assert.equal(wbPage1Images.size, 12, 'Expected Girls & Women Page 1 (12 items) to have 12 distinct images');
+});
+

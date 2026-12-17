@@ -30,6 +30,7 @@
 .wb-section {
   position: relative;
   padding: 84px 0 92px;
+  scroll-margin-top: 96px;
   background: linear-gradient(180deg, var(--wb-canvas-top) 0%, var(--wb-canvas-mid) 52%, var(--wb-canvas-bot) 100%);
   border-top: 1px solid var(--wb-border);
   border-bottom: 1px solid var(--wb-border);
@@ -511,19 +512,41 @@
 .wb-card-meta {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.73rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 0.72rem;
   font-weight: 500;
   color: var(--wb-lavender-ink);
-  letter-spacing: 0.04em;
-  margin-bottom: 6px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  letter-spacing: 0.03em;
+  margin-bottom: 7px;
+  line-height: 1.35;
+}
+
+.wb-card-meta-path {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
 }
 
 .wb-card-meta-sep {
   opacity: 0.55;
+}
+
+.wb-card-quality {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--wb-rose-deep);
+  background-color: var(--wb-blush);
+  border: 1px solid var(--wb-border);
+  padding: 2px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .wb-card-title {
@@ -830,6 +853,51 @@
   font-size: 0.82rem;
   color: var(--wb-muted);
   line-height: 1.5;
+}
+
+.wb-quality-assurance {
+  padding: 12px 15px;
+  background-color: var(--wb-canvas-top);
+  border: 1px solid var(--wb-border);
+  border-radius: 8px;
+}
+
+.wb-quality-assurance-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+
+.wb-quality-assurance-code {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--wb-rose-deep);
+}
+
+.wb-quality-assurance-seal {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--wb-ink);
+  margin-bottom: 5px;
+}
+
+.wb-quality-assurance-checks {
+  list-style: none;
+  display: grid;
+  gap: 3px;
+  font-size: 0.78rem;
+  color: var(--wb-ink-soft);
+}
+
+.wb-quality-assurance-checks li::before {
+  content: '✓ ';
+  color: var(--wb-rose);
+  font-weight: 600;
 }
 
 .wb-modal-cta-row {

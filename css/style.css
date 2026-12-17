@@ -1217,6 +1217,12 @@ h1, h2, h3, h4 {
   border-color: rgba(196, 154, 90, 0.58);
 }
 
+.quality-grand-reserve {
+  background: linear-gradient(135deg, #2A1D24 0%, #4A2334 100%);
+  color: #F5DEC0;
+  border-color: #C49A5A;
+}
+
 .product-card-title {
   font-family: var(--font-serif);
   font-size: 1.08rem;
@@ -2003,6 +2009,52 @@ h1, h2, h3, h4 {
 .qv-shipping-note {
   font-size: 0.78rem;
   color: var(--espresso-muted);
+}
+
+.quality-assurance-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background-color: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+}
+
+.quality-assurance-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.quality-assurance-code {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.quality-assurance-seal {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--espresso);
+  margin-bottom: 6px;
+}
+
+.quality-assurance-checks {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--espresso-soft);
+}
+
+.quality-assurance-checks li::before {
+  content: '✓ ';
+  color: var(--gold-deep);
+  font-weight: 600;
 }
 
 @media (max-width: 760px) {

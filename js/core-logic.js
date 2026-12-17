@@ -17,7 +17,8 @@
     'Daily Essential',
     'Botanical Reserve',
     'Clinical Pro',
-    'Couture Atelier'
+    'Couture Atelier',
+    'Grand Reserve'
   ];
   var ORDER_STATUSES = [
     'Pending',
@@ -58,6 +59,70 @@
       return 'Daily Essential';
     }
     return 'Botanical Reserve';
+  }
+
+  var QUALITY_PROFILE_META = {
+    'Daily Essential': {
+      tierRank: 1,
+      standardCode: 'Clean Daily Standard',
+      puritySeal: 'pH-Balanced · Paraben & Sulfate-Free · Cruelty-Free',
+      baseNote: 'Gentle everyday clean formula tested for barrier comfort and sensitive daily wear.'
+    },
+    'Botanical Reserve': {
+      tierRank: 2,
+      standardCode: 'Cold-Pressed Reserve',
+      puritySeal: '100% Botanical Actives · Small-Batch · Mineral-Pure',
+      baseNote: 'Small-batch cold-pressed botanical actives harvested at peak potency with clean emollients.'
+    },
+    'Clinical Pro': {
+      tierRank: 3,
+      standardCode: 'Derm-Active Clinical',
+      puritySeal: 'Dermatologist Evaluated · Bio-Active Grade · Non-Comedogenic',
+      baseNote: 'Targeted multi-active concentrations formulated with clinical stability and barrier support.'
+    },
+    'Couture Atelier': {
+      tierRank: 4,
+      standardCode: 'Haute Atelier Edition',
+      puritySeal: 'Fine Botanical Absolutes · Artisan Crafted · Sealed Batch',
+      baseNote: 'Elevated luxury craftsmanship blending rare botanicals, jewel compacts, and fine-fragrance artistry.'
+    },
+    'Grand Reserve': {
+      tierRank: 5,
+      standardCode: 'Grand Cru Pure Lab',
+      puritySeal: 'ISO-22716 Audited · Triple-Purified Actives · Micro-Batch Lot',
+      baseNote: 'Our pinnacle Grand Reserve standard combining maximum active bio-availability with lab-audited purity.'
+    }
+  };
+
+  function getProductQualityProfile(product) {
+    var grade = getProductQualityGrade(product);
+    var meta = QUALITY_PROFILE_META[grade] || QUALITY_PROFILE_META['Botanical Reserve'];
+    var cat = String((product && (product.wbCategory || product.category)) || 'Beauty').toLowerCase();
+    var categoryAssurance = 'Lab-audited clean formulation & cruelty-free guarantee';
+    if (cat.indexOf('fragrance') !== -1 || cat.indexOf('perfum') !== -1) {
+      categoryAssurance = 'IFRA-compliant botanical absolutes · Macerated in small lots';
+    } else if (cat.indexOf('hair') !== -1) {
+      categoryAssurance = 'Zero harsh sulfates, silicones, or mineral oil buildup';
+    } else if (cat.indexOf('bath') !== -1 || cat.indexOf('body') !== -1) {
+      categoryAssurance = 'Cold-whipped organic lipids · Gentle micro-polishing grade';
+    } else if (cat.indexOf('makeup') !== -1 || cat.indexOf('lip') !== -1 || cat.indexOf('eye') !== -1) {
+      categoryAssurance = 'Talc-free micronized mineral pigments · Cushion skin-first wear';
+    } else {
+      categoryAssurance = 'Dermatologist patch-tested · Microbiome & barrier friendly';
+    }
+
+    return {
+      grade: grade,
+      tierRank: meta.tierRank,
+      standardCode: meta.standardCode,
+      puritySeal: meta.puritySeal,
+      summary: meta.baseNote,
+      checks: [
+        'Batch Freshness & Seal Verified',
+        categoryAssurance,
+        '100% Cruelty-Free & Clean Sourced'
+      ]
+    };
   }
 
   function roundMoney(value) {
@@ -252,6 +317,7 @@
           p.category,
           p.subcategory,
           getProductQualityGrade(p),
+          getProductQualityProfile(p).standardCode,
           p.description,
           p.shortDescription,
           p.ingredients,
@@ -1034,6 +1100,7 @@
     WB_CATEGORY_STOREFRONT_MAP: WB_CATEGORY_STOREFRONT_MAP,
     SUBCATEGORY_SUGGESTIONS_BY_WB_CATEGORY: SUBCATEGORY_SUGGESTIONS_BY_WB_CATEGORY,
     getProductQualityGrade: getProductQualityGrade,
+    getProductQualityProfile: getProductQualityProfile,
     formatCurrency: formatCurrency,
     getDiscountPercent: getDiscountPercent,
     calculateShipping: calculateShipping,

@@ -94,6 +94,31 @@
     );
   }
 
+  function renderQualityAssuranceHTML(product) {
+    if (!product) return '';
+    var profile = Logic.getProductQualityProfile
+      ? Logic.getProductQualityProfile(product)
+      : {
+          grade: product.qualityGrade || 'Botanical Reserve',
+          standardCode: 'Cold-Pressed Reserve',
+          puritySeal: '100% Botanical Actives · Small-Batch · Cruelty-Free',
+          checks: ['Batch Freshness & Seal Verified', '100% Cruelty-Free & Clean Sourced']
+        };
+    var slug = String(profile.grade || 'Botanical Reserve').toLowerCase().replace(/\s+/g, '-');
+    return (
+      '<div class="quality-assurance-box" data-testid="quality-assurance">' +
+        '<div class="quality-assurance-head">' +
+          '<span class="quality-badge quality-' + escapeHtml(slug) + '">' + escapeHtml(profile.grade) + '</span>' +
+          '<span class="quality-assurance-code">' + escapeHtml(profile.standardCode) + '</span>' +
+        '</div>' +
+        '<p class="quality-assurance-seal">' + escapeHtml(profile.puritySeal) + '</p>' +
+        '<ul class="quality-assurance-checks">' +
+          (profile.checks || []).map(function (chk) { return '<li>' + escapeHtml(chk) + '</li>'; }).join('') +
+        '</ul>' +
+      '</div>'
+    );
+  }
+
   function createProductCardHTML(product) {
     var wishlist = Storage.getData(Storage.KEYS.WISHLIST, []);
     var inWish = wishlist.indexOf(product.id) !== -1;
@@ -355,6 +380,7 @@
                 '<p class="qv-detail-text">' + escapeHtml(product.usage) + '</p>' +
               '</div>'
             : '') +
+          renderQualityAssuranceHTML(product) +
           '<div class="quick-view-controls">' +
             '<div class="qv-qty-stepper" aria-label="Select quantity">' +
               '<button type="button" class="qv-qty-btn" data-qv-qty-dec aria-label="Decrease quantity"' + (state.quantity <= 1 || outOfStock ? ' disabled' : '') + '>−</button>' +
@@ -392,25 +418,43 @@
 
   var STUDIO_IMAGE_PRESETS = [
     { label: 'Creams & Facials — Velvet Ceramide Jar', path: 'src/assets/images/skincare_moisturizer_jar_1796442174367.jpg', cat: 'Creams & Facials' },
+    { label: 'Creams & Facials — Bakuchiol & Saffron Night Cream', path: 'src/assets/images/skincare_bakuchiol_cream_1797521983122.jpg', cat: 'Creams & Facials' },
     { label: 'Creams & Facials — 4-Step Porcelain Ritual Set', path: 'src/assets/images/skincare_white_4piece_1796530072036.jpg', cat: 'Creams & Facials' },
     { label: 'Skincare — 24K Botanical Radiance Serum', path: 'src/assets/images/skincare_serum_photo_1796184487761.jpg', cat: 'Skincare' },
+    { label: 'Skincare — Centella Honey Dew Ampoule', path: 'src/assets/images/skincare_centella_ampoule_1797501688242.jpg', cat: 'Skincare' },
+    { label: 'Skincare — Blue Sapphire Niacinamide Drops', path: 'src/assets/images/skincare_niacinamide_blue_1797501689593.jpg', cat: 'Skincare' },
     { label: 'Skincare — Pastel Peptide Serum Trio', path: 'src/assets/images/skincare_pastel_serums_1796530075091.jpg', cat: 'Skincare' },
     { label: 'Skincare — Purifying Cleanser Pump', path: 'src/assets/images/skincare_cleanser_pump_1796442172779.jpg', cat: 'Skincare' },
     { label: 'Skincare — Dew-Shield SPF 50+ Tube', path: 'src/assets/images/skincare_sunscreen_tube_1796442175580.jpg', cat: 'Skincare' },
     { label: 'Korean & Gift Sets — Seoul Glass-Skin Kit', path: 'src/assets/images/skincare_korean_set_1796442175234.jpg', cat: 'Premium Beauty Collection' },
+    { label: 'Makeup — Dusty Rose Cashmere Lipstick', path: 'src/assets/images/makeup_dusty_rose_lipstick_1797501691911.jpg', cat: 'Lip Products' },
     { label: 'Makeup — Silk Matte Lipstick', path: 'src/assets/images/makeup_lipstick_photo_1796184487870.jpg', cat: 'Lip Products' },
     { label: 'Makeup — Cashmere Liquid Lipsticks', path: 'src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg', cat: 'Lip Products' },
+    { label: 'Makeup — Burgundy Velvet Matte Lipstick Set', path: 'src/assets/images/makeup_matte_lipstick_set_1797498848840.jpg', cat: 'Lip Products' },
     { label: 'Makeup — Rosewood Blush Compact', path: 'src/assets/images/makeup_blush_compact_1796442178828.jpg', cat: 'Face & Makeup' },
+    { label: 'Makeup — Champagne Silk Luminizer Highlighter', path: 'src/assets/images/makeup_champagne_highlighter_1797521984120.jpg', cat: 'Face & Makeup' },
+    { label: 'Makeup — Rose Quartz Silk Gel Primer', path: 'src/assets/images/makeup_rose_gel_primer_1797501688562.jpg', cat: 'Face & Makeup' },
+    { label: 'Makeup — Color-Correcting CC Primer Trio', path: 'src/assets/images/makeup_cc_primer_trio_1797501692001.jpg', cat: 'Face & Makeup' },
+    { label: 'Makeup — Golden Banana Loose Setting Powder', path: 'src/assets/images/makeup_loose_powder_jar_1797498848858.jpg', cat: 'Face & Makeup' },
     { label: 'Makeup — Luminous Primer & BB Veil', path: 'src/assets/images/makeup_bb_cc_primer_1796443490570.jpg', cat: 'Face & Makeup' },
     { label: 'Makeup — Bridal Trousseau Collection', path: 'src/assets/images/makeup_bridal_kit_1796443489366.jpg', cat: 'Premium Beauty Collection' },
+    { label: 'Makeup — Jardin Botanique 8-Shade Palette', path: 'src/assets/images/makeup_eyeshadow_botanique_1797501694678.jpg', cat: 'Eye & Brow Makeup' },
     { label: 'Makeup — Eye & Brow Couture Palette', path: 'src/assets/images/women_eye_makeup_1796414836004.jpg', cat: 'Eye & Brow Makeup' },
     { label: 'Haircare — Botanical Shampoo & Mask Duo', path: 'src/assets/images/haircare_shampoo_set_1796442177064.jpg', cat: 'Hair Care' },
+    { label: 'Haircare — Keratin & Silk Peptide Hair Mask', path: 'src/assets/images/haircare_keratin_mask_1797521982862.jpg', cat: 'Hair Care' },
+    { label: 'Haircare — Rosemary & Redensyl Scalp Serum', path: 'src/assets/images/haircare_scalp_serum_1797521980205.jpg', cat: 'Hair Care' },
     { label: 'Haircare — Argan Crown Elixir', path: 'src/assets/images/haircare_elixir_photo_1796184489600.jpg', cat: 'Hair Care' },
+    { label: 'Bath & Body — Himalayan Rose Body Polish Scrub', path: 'src/assets/images/bath_rose_scrub_1797521983416.jpg', cat: 'Body Care' },
     { label: 'Bath & Body — Whipped Shea Body Butter', path: 'src/assets/images/bath_body_butter_photo_1796184491091.jpg', cat: 'Body Care' },
     { label: 'Nail Care — Botanical Gloss Atelier', path: 'src/assets/images/women_nail_care_1796414836287.jpg', cat: 'Nail Care' },
     { label: 'Fragrance — Damask Rose & Peony Women Perfume', path: 'src/assets/images/women_rose_perfume_1797441827959.jpg', cat: 'Fragrances' },
+    { label: 'Fragrance — Peony Cristal Oval Women Perfume', path: 'src/assets/images/perfume_peony_cristal_1797498846773.jpg', cat: 'Fragrances' },
+    { label: 'Fragrance — Ambre Doré Sculpted Flacon', path: 'src/assets/images/perfume_amber_velours_1797498846352.jpg', cat: 'Fragrances' },
+    { label: 'Fragrance — Velvet Oud & Damask Rose Extrait', path: 'src/assets/images/perfume_oud_velvet_1797521987505.jpg', cat: 'Fragrances' },
     { label: 'Fragrance — 4-Piece Women Perfume Gift Set', path: 'src/assets/images/women_perfume_giftset_1797441829957.jpg', cat: 'Fragrances' },
     { label: 'Fragrance — Vanilla & Jasmine Roll-On Parfum Oil', path: 'src/assets/images/women_parfum_oil_1797441828596.jpg', cat: 'Fragrances' },
+    { label: 'Fragrance — French Lavender Pillow Mist & Solid Wax', path: 'src/assets/images/perfume_mist_lavender_1797498848048.jpg', cat: 'Fragrances' },
+    { label: 'Fragrance — Santal Emerald Candle & Reed Diffuser', path: 'src/assets/images/perfume_candle_diffuser_1797498846828.jpg', cat: 'Fragrances' },
     { label: 'Fragrance — Santal & Jasmine Eau de Parfum', path: 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg', cat: 'Fragrances' },
     { label: 'Beauty Tools — Rose Quartz & Brush Suite', path: 'src/assets/images/women_beauty_tools_1796414837847.jpg', cat: 'Beauty Tools & Accessories' }
   ];
@@ -533,6 +577,7 @@
                       '<option value="Botanical Reserve" selected>Botanical Reserve</option>' +
                       '<option value="Clinical Pro">Clinical Pro</option>' +
                       '<option value="Couture Atelier">Couture Atelier</option>' +
+                      '<option value="Grand Reserve">Grand Reserve</option>' +
                     '</select>' +
                   '</div>' +
                 '</div>' +
@@ -1071,7 +1116,7 @@
           '<p class="pdp-summary">' + escapeHtml(product.description) + '</p>' +
           '<div class="pdp-meta-list">' +
             (product.colorName && product.colorHex ? '<div><strong>Color Edition</strong><span style="display:inline-flex;align-items:center;gap:7px"><span class="color-edition-dot" style="background-color:' + escapeHtml(product.colorHex) + '" aria-hidden="true"></span>' + escapeHtml(product.colorName) + '</span></div>' : '') +
-            '<div><strong>Quality Grade</strong><span>' + escapeHtml(Logic.getProductQualityGrade ? Logic.getProductQualityGrade(product) : 'Botanical Reserve') + '</span></div>' +
+            '<div><strong>Quality Grade</strong><span>' + escapeHtml(Logic.getProductQualityGrade ? Logic.getProductQualityGrade(product) : 'Botanical Reserve') + (Logic.getProductQualityProfile ? ' · ' + escapeHtml(Logic.getProductQualityProfile(product).standardCode) : '') + '</span></div>' +
             '<div><strong>Size / Volume</strong><span>' + escapeHtml(product.size || 'Standard') + '</span></div>' +
             '<div><strong>Availability</strong><span class="status-label ' + stockClass + '">' + stockStatus + (product.stock > 0 ? ' (' + product.stock + ' left)' : '') + '</span></div>' +
             '<div><strong>Category</strong><span>' + escapeHtml(product.category) + (product.subcategory ? ' / ' + escapeHtml(product.subcategory) : '') + '</span></div>' +
@@ -1110,6 +1155,8 @@
           (Array.isArray(product.benefits) && product.benefits.length
             ? '<h3 style="margin-top:24px">Key Benefits</h3><ul class="benefits-list">' + product.benefits.map(function (b) { return '<li>' + escapeHtml(b) + '</li>'; }).join('') + '</ul>'
             : '') +
+          '<h3 style="margin-top:24px">Quality &amp; Purity Standard</h3>' +
+          renderQualityAssuranceHTML(product) +
         '</div>' +
         '<div class="tab-panel" data-tab-panel="ingredients">' +
           '<h3>Full Ingredient Transparency</h3>' +

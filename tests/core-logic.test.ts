@@ -142,13 +142,14 @@ test('order process status history records Processing, Reached CPD Center, Out f
   assert.ok(legacyBackfill.Delivered);
 });
 
-test('product quality grades classify by explicit tier or price and filter accurately', () => {
+test('product quality grades and getProductQualityProfile classify all 5 tiers and category purity guarantees', () => {
   const gradedProducts = [
     { id: 'Q1', name: 'Essential Mist', brand: 'NAYZORA', category: 'Skincare', price: 599, status: 'Active', stock: 12 },
     { id: 'Q2', name: 'Botanical Cream', brand: 'NAYZORA', category: 'Skincare', price: 999, status: 'Active', stock: 12 },
     { id: 'Q3', name: 'Clinical Ampoule', brand: 'NAYZORA', category: 'Skincare', price: 1599, status: 'Active', stock: 12 },
     { id: 'Q4', name: 'Atelier Extrait', brand: 'NAYZORA', category: 'Fragrance', price: 2499, status: 'Active', stock: 5 },
-    { id: 'Q5', name: 'Custom Tier Balm', brand: 'NAYZORA', category: 'Bath & Body', price: 650, qualityGrade: 'Couture Atelier', status: 'Active', stock: 9 }
+    { id: 'Q5', name: 'Custom Tier Balm', brand: 'NAYZORA', category: 'Bath & Body', price: 650, qualityGrade: 'Couture Atelier', status: 'Active', stock: 9 },
+    { id: 'Q6', name: 'Oud Grand Reserve', brand: 'NAYZORA', category: 'Fragrance', price: 3299, qualityGrade: 'Grand Reserve', status: 'Active', stock: 10 }
   ];
 
   assert.equal(Logic.getProductQualityGrade(gradedProducts[0]), 'Daily Essential');
@@ -156,10 +157,29 @@ test('product quality grades classify by explicit tier or price and filter accur
   assert.equal(Logic.getProductQualityGrade(gradedProducts[2]), 'Clinical Pro');
   assert.equal(Logic.getProductQualityGrade(gradedProducts[3]), 'Couture Atelier');
   assert.equal(Logic.getProductQualityGrade(gradedProducts[4]), 'Couture Atelier');
+  assert.equal(Logic.getProductQualityGrade(gradedProducts[5]), 'Grand Reserve');
+
+  const grandProfile = Logic.getProductQualityProfile(gradedProducts[5]);
+  assert.equal(grandProfile.grade, 'Grand Reserve');
+  assert.equal(grandProfile.tierRank, 5);
+  assert.equal(grandProfile.standardCode, 'Grand Cru Pure Lab');
+  assert.ok(grandProfile.checks.some((c: string) => c.includes('IFRA')));
+
+  const hairProfile = Logic.getProductQualityProfile({ category: 'Haircare', qualityGrade: 'Clinical Pro' });
+  assert.equal(hairProfile.tierRank, 3);
+  assert.ok(hairProfile.checks.some((c: string) => c.includes('sulfates')));
 
   const coutureOnly = Logic.filterAndSortProducts(gradedProducts, { quality: 'Couture Atelier' });
   assert.equal(coutureOnly.length, 2);
   assert.deepEqual(coutureOnly.map((p: { id: string }) => p.id).sort(), ['Q4', 'Q5']);
+
+  const grandOnly = Logic.filterAndSortProducts(gradedProducts, { quality: 'Grand Reserve' });
+  assert.equal(grandOnly.length, 1);
+  assert.equal(grandOnly[0].id, 'Q6');
+
+  const searchByStandard = Logic.filterAndSortProducts(gradedProducts, { search: 'Grand Cru Pure Lab' });
+  assert.equal(searchByStandard.length, 1);
+  assert.equal(searchByStandard[0].id, 'Q6');
 });
 
 test('centralized Quick View store manages open/closed state, quantity clamping, gallery index, and subscribers', () => {
