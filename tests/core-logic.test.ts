@@ -372,12 +372,12 @@ test('getShowcaseChapterForTime maps playback timestamps to product chapters and
   const fs = await import('node:fs');
   const path = await import('node:path');
   assert.equal(Logic.getShowcaseChapterForTime(0.5).key, 'intro');
-  assert.equal(Logic.getShowcaseChapterForTime(10.0).key, 'skincare');
-  assert.equal(Logic.getShowcaseChapterForTime(47.0).key, 'gifts');
-  assert.equal(Logic.getShowcaseChapterForTime(65.0).key, 'makeup');
-  assert.equal(Logic.getShowcaseChapterForTime(96.0).key, 'tools');
-  assert.equal(Logic.getShowcaseChapterForTime(110.0).key, 'rituals');
-  assert.equal(Logic.getShowcaseChapterForTime(124.5).key, 'outro');
+  assert.equal(Logic.getShowcaseChapterForTime(5.0).key, 'skincare');
+  assert.equal(Logic.getShowcaseChapterForTime(18.0).key, 'gifts');
+  assert.equal(Logic.getShowcaseChapterForTime(30.0).key, 'makeup');
+  assert.equal(Logic.getShowcaseChapterForTime(42.0).key, 'tools');
+  assert.equal(Logic.getShowcaseChapterForTime(50.0).key, 'rituals');
+  assert.equal(Logic.getShowcaseChapterForTime(63.0).key, 'outro');
 
   const mp4Path = path.resolve(process.cwd(), 'src/assets/videos/nayzora-collection-showcase.mp4');
   const webmPath = path.resolve(process.cwd(), 'src/assets/videos/nayzora-collection-showcase.webm');

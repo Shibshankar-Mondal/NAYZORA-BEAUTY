@@ -844,13 +844,13 @@
   }
 
   var SHOWCASE_FILM_CHAPTERS = [
-    { key: 'intro', label: 'NAYZORA Atelier', start: 0, end: 2.58 },
-    { key: 'skincare', label: 'Skincare Elixirs', start: 2.58, end: 45.21 },
-    { key: 'gifts', label: 'Korean & Gift Sets', start: 45.21, end: 51.59 },
-    { key: 'makeup', label: 'Velvet Makeup', start: 51.59, end: 93.17 },
-    { key: 'tools', label: 'Tools & Vanities', start: 93.17, end: 101.59 },
-    { key: 'rituals', label: 'Hair · Body · Parfum', start: 101.59, end: 123.55 },
-    { key: 'outro', label: 'Complete Collection', start: 123.55, end: 999 }
+    { key: 'intro', label: 'NAYZORA Atelier', start: 0, end: 2.5 },
+    { key: 'skincare', label: 'Skincare Elixirs', start: 2.5, end: 15.38 },
+    { key: 'gifts', label: 'Korean & Gift Sets', start: 15.38, end: 23.21 },
+    { key: 'makeup', label: 'Velvet Makeup', start: 23.21, end: 39.88 },
+    { key: 'tools', label: 'Tools & Vanities', start: 39.88, end: 45.21 },
+    { key: 'rituals', label: 'Hair · Body · Parfum', start: 45.21, end: 61.88 },
+    { key: 'outro', label: 'Signature Collection', start: 61.88, end: 999 }
   ];
 
   function getShowcaseChapterForTime(seconds) {

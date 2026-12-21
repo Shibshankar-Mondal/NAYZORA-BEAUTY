@@ -599,8 +599,8 @@
     var chips = document.querySelectorAll('.hero-film-chip[data-film-seek]');
 
     var fallbackTimer = null;
-    var fallbackTime = 2.6;
-    var fallbackDuration = 126.13;
+    var fallbackTime = 2.5;
+    var fallbackDuration = 64.38;
     var usingFallback = false;
 
     video.muted = true;
@@ -611,29 +611,27 @@
     video.controls = false;
 
     var fallbackSlides = [
-      { img: 'src/assets/images/nz_caviar_peptide_cream_1797832897118.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Emerald Camellia & Copper Peptide Reserve Cream', start: 2.58 },
-      { img: 'src/assets/images/nz_saffron_eye_serum_1797834169034.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Kashmiri Saffron & Gold Peptide Eye Serum', start: 9.6 },
-      { img: 'src/assets/images/skincare_serum_photo_1796184487761.jpg', kicker: 'SKINCARE ELIXIRS', title: '24K Botanical Radiance Serum', start: 16.7 },
-      { img: 'src/assets/images/skincare_cleanser_pump_1796442172779.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Gentle Purifying Foam Cleanser', start: 23.8 },
-      { img: 'src/assets/images/skincare_moisturizer_jar_1796442174367.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Velvet Ceramide Barrier Cream', start: 30.9 },
-      { img: 'src/assets/images/skincare_sunscreen_tube_1796442175580.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Dew-Shield Botanical SPF 50+', start: 38.0 },
-      { img: 'src/assets/images/skincare_korean_set_1796442175234.jpg', kicker: 'KOREAN & GIFT SETS', title: 'Seoul Glass-Skin Atelier Set', start: 45.21 },
-      { img: 'src/assets/images/women_luxury_giftset_1796414838756.jpg', kicker: 'KOREAN & GIFT SETS', title: 'Imperial Gold Botanical Coffret', start: 47.3 },
-      { img: 'src/assets/images/wb_coffret_parfum_set_1797832898544.jpg', kicker: 'KOREAN & GIFT SETS', title: 'L’Atelier Mini Parfum Discovery Coffret', start: 49.4 },
-      { img: 'src/assets/images/nz_velvet_lip_elixir_1797832952197.jpg', kicker: 'VELVET MAKEUP', title: 'Velour Rosewood Plumping Peptide Lip Elixir', start: 51.59 },
-      { img: 'src/assets/images/nz_silk_cushion_compact_1797834167787.jpg', kicker: 'VELVET MAKEUP', title: 'Porcelain Veil SPF 40 Radiant Cushion Compact', start: 58.5 },
-      { img: 'src/assets/images/makeup_lipstick_photo_1796184487870.jpg', kicker: 'VELVET MAKEUP', title: 'Silk Matte Atelier Lipstick', start: 65.4 },
-      { img: 'src/assets/images/makeup_blush_compact_1796442178828.jpg', kicker: 'VELVET MAKEUP', title: 'Rosewood Velvet Cheek Compact', start: 72.3 },
-      { img: 'src/assets/images/women_eye_makeup_1796414836004.jpg', kicker: 'VELVET MAKEUP', title: 'Gilded Horizon Eye Couture', start: 79.2 },
-      { img: 'src/assets/images/makeup_bridal_kit_1796443489366.jpg', kicker: 'VELVET MAKEUP', title: 'Royal Bridal Trousseau Collection', start: 86.2 },
-      { img: 'src/assets/images/makeup_sponges_brushes_1796530069509.jpg', kicker: 'TOOLS & VANITIES', title: 'Artisan Taklon Brush & Puff Set', start: 93.17 },
-      { img: 'src/assets/images/wb_rose_quartz_roller_1797832897850.jpg', kicker: 'TOOLS & VANITIES', title: 'Rose Quartz Sculpting Ritual Tools', start: 95.9 },
-      { img: 'src/assets/images/makeup_vanity_case_1796443492417.jpg', kicker: 'TOOLS & VANITIES', title: 'Atelier Structured Vanity Case', start: 98.7 },
-      { img: 'src/assets/images/nz_iris_violet_parfum_1797834169584.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Iris Velours & White Tea Extrait de Parfum', start: 101.59 },
-      { img: 'src/assets/images/nz_damask_saffron_extrait_1797832953960.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Safran Rubis & Damask Rose Extrait de Parfum', start: 106.0 },
-      { img: 'src/assets/images/nz_camellia_hair_mist_1797834167786.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'White Camellia & Silk Keratin Hair Perfume Mist', start: 110.4 },
-      { img: 'src/assets/images/nz_neroli_bath_oil_1797832953136.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Amber Neroli & Orange Blossom Bath & Body Oil', start: 114.8 },
-      { img: 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Ambre Doré Signature Eau de Parfum', start: 119.2 }
+      { img: 'src/assets/images/nz_caviar_peptide_cream_1797832897118.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Emerald Camellia & Copper Peptide Reserve Cream', start: 2.5 },
+      { img: 'src/assets/images/nz_saffron_eye_serum_1797834169034.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Kashmiri Saffron & Gold Peptide Eye Serum', start: 5.1 },
+      { img: 'src/assets/images/skincare_serum_photo_1796184487761.jpg', kicker: 'SKINCARE ELIXIRS', title: '24K Botanical Radiance Serum', start: 7.7 },
+      { img: 'src/assets/images/skincare_cleanser_pump_1796442172779.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Gentle Purifying Foam Cleanser', start: 10.3 },
+      { img: 'src/assets/images/skincare_moisturizer_jar_1796442174367.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Velvet Ceramide Barrier Cream', start: 12.9 },
+      { img: 'src/assets/images/skincare_korean_set_1796442175234.jpg', kicker: 'KOREAN & GIFT SETS', title: 'Seoul Glass-Skin Atelier Set', start: 15.38 },
+      { img: 'src/assets/images/women_luxury_giftset_1796414838756.jpg', kicker: 'KOREAN & GIFT SETS', title: 'Imperial Gold Botanical Coffret', start: 18.0 },
+      { img: 'src/assets/images/wb_coffret_parfum_set_1797832898544.jpg', kicker: 'KOREAN & GIFT SETS', title: 'L’Atelier Mini Parfum Discovery Coffret', start: 20.6 },
+      { img: 'src/assets/images/nz_velvet_lip_elixir_1797832952197.jpg', kicker: 'VELVET MAKEUP', title: 'Velour Rosewood Plumping Peptide Lip Elixir', start: 23.21 },
+      { img: 'src/assets/images/nz_silk_cushion_compact_1797834167787.jpg', kicker: 'VELVET MAKEUP', title: 'Porcelain Veil SPF 40 Radiant Cushion Compact', start: 26.5 },
+      { img: 'src/assets/images/makeup_lipstick_photo_1796184487870.jpg', kicker: 'VELVET MAKEUP', title: 'Silk Matte Atelier Lipstick', start: 29.8 },
+      { img: 'src/assets/images/makeup_blush_compact_1796442178828.jpg', kicker: 'VELVET MAKEUP', title: 'Rosewood Velvet Cheek Compact', start: 33.1 },
+      { img: 'src/assets/images/women_eye_makeup_1796414836004.jpg', kicker: 'VELVET MAKEUP', title: 'Gilded Horizon Eye Couture', start: 36.4 },
+      { img: 'src/assets/images/makeup_sponges_brushes_1796530069509.jpg', kicker: 'TOOLS & VANITIES', title: 'Artisan Taklon Brush & Puff Set', start: 39.88 },
+      { img: 'src/assets/images/wb_rose_quartz_roller_1797832897850.jpg', kicker: 'TOOLS & VANITIES', title: 'Rose Quartz Sculpting Ritual Tools', start: 41.6 },
+      { img: 'src/assets/images/makeup_vanity_case_1796443492417.jpg', kicker: 'TOOLS & VANITIES', title: 'Atelier Structured Vanity Case', start: 43.4 },
+      { img: 'src/assets/images/nz_iris_violet_parfum_1797834169584.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Iris Velours & White Tea Extrait de Parfum', start: 45.21 },
+      { img: 'src/assets/images/nz_damask_saffron_extrait_1797832953960.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Safran Rubis & Damask Rose Extrait de Parfum', start: 48.5 },
+      { img: 'src/assets/images/nz_camellia_hair_mist_1797834167786.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'White Camellia & Silk Keratin Hair Perfume Mist', start: 51.8 },
+      { img: 'src/assets/images/nz_neroli_bath_oil_1797832953136.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Amber Neroli & Orange Blossom Bath & Body Oil', start: 55.1 },
+      { img: 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Ambre Doré Signature Eau de Parfum', start: 58.4 }
     ];
 
     function startPlayback() {
