@@ -497,10 +497,17 @@
       trustStrip.classList.add('is-trust-visible');
     }
 
+    function ensureAboveFoldVisible() {
+      var vh = window.innerHeight || document.documentElement.clientHeight || 900;
+      if (film && film.getBoundingClientRect().top < vh * 1.15) markFilmInView();
+      if (trustStrip && trustStrip.getBoundingClientRect().top < vh * 1.15) markTrustVisible();
+    }
+
     if (!('IntersectionObserver' in window)) {
       markFilmInView();
       markTrustVisible();
     } else {
+      ensureAboveFoldVisible();
       var heroRevealObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
@@ -509,12 +516,16 @@
           heroRevealObserver.unobserve(entry.target);
         });
       }, {
-        threshold: 0.08,
-        rootMargin: '0px 0px -20px 0px'
+        threshold: 0.01,
+        rootMargin: '0px 0px 0px 0px'
       });
 
-      if (film) heroRevealObserver.observe(film);
-      if (trustStrip) heroRevealObserver.observe(trustStrip);
+      if (film && !film.classList.contains('is-in-view')) heroRevealObserver.observe(film);
+      if (trustStrip && !trustStrip.classList.contains('is-trust-visible')) heroRevealObserver.observe(trustStrip);
+      window.setTimeout(function () {
+        markFilmInView();
+        markTrustVisible();
+      }, 450);
     }
 
     var ticking = false;
@@ -719,6 +730,14 @@
       sources[sources.length - 1].addEventListener('error', activateFallbackReel);
     }
     video.addEventListener('error', activateFallbackReel);
+
+    // If a VS Code webview or strict environment cannot decode either video stream, switch to the built-in reel cleanly
+    window.setTimeout(function () {
+      if (usingFallback) return;
+      if (video.readyState === 0 && (video.networkState === 3 || video.error)) {
+        activateFallbackReel();
+      }
+    }, 2500);
 
     startPlayback();
     syncProgressAndChapter();
