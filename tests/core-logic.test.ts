@@ -372,12 +372,12 @@ test('getShowcaseChapterForTime maps playback timestamps to product chapters and
   const fs = await import('node:fs');
   const path = await import('node:path');
   assert.equal(Logic.getShowcaseChapterForTime(0.5).key, 'intro');
-  assert.equal(Logic.getShowcaseChapterForTime(4.0).key, 'skincare');
-  assert.equal(Logic.getShowcaseChapterForTime(15.0).key, 'gifts');
-  assert.equal(Logic.getShowcaseChapterForTime(25.0).key, 'makeup');
-  assert.equal(Logic.getShowcaseChapterForTime(42.0).key, 'tools');
-  assert.equal(Logic.getShowcaseChapterForTime(50.0).key, 'rituals');
-  assert.equal(Logic.getShowcaseChapterForTime(57.5).key, 'outro');
+  assert.equal(Logic.getShowcaseChapterForTime(10.0).key, 'skincare');
+  assert.equal(Logic.getShowcaseChapterForTime(47.0).key, 'gifts');
+  assert.equal(Logic.getShowcaseChapterForTime(65.0).key, 'makeup');
+  assert.equal(Logic.getShowcaseChapterForTime(96.0).key, 'tools');
+  assert.equal(Logic.getShowcaseChapterForTime(110.0).key, 'rituals');
+  assert.equal(Logic.getShowcaseChapterForTime(124.5).key, 'outro');
 
   const mp4Path = path.resolve(process.cwd(), 'src/assets/videos/nayzora-collection-showcase.mp4');
   const webmPath = path.resolve(process.cwd(), 'src/assets/videos/nayzora-collection-showcase.webm');
@@ -447,4 +447,129 @@ test('buildNewProductRecord normalizes fields, parses benefits, maps Creams & Fa
   assert.ok(record.keywords.includes('cream & fascias'));
   assert.equal(Logic.WB_CATEGORY_STOREFRONT_MAP['Creams & Facials'], 'Skincare');
   assert.ok(Logic.SUBCATEGORY_SUGGESTIONS_BY_WB_CATEGORY['Creams & Facials'].includes('Facial Kits & Sets'));
+});
+
+test('toggleCompareId toggles IDs, prevents duplicates, and enforces 4-item maximum', () => {
+  assert.equal(Logic.MAX_COMPARE_ITEMS, 4);
+  let state = Logic.toggleCompareId([], 'A');
+  assert.equal(state.added, true);
+  assert.deepEqual(state.ids, ['A']);
+
+  state = Logic.toggleCompareId(state.ids, 'B');
+  state = Logic.toggleCompareId(state.ids, 'C');
+  state = Logic.toggleCompareId(state.ids, 'D');
+  assert.deepEqual(state.ids, ['A', 'B', 'C', 'D']);
+
+  const capped = Logic.toggleCompareId(state.ids, 'E');
+  assert.equal(capped.limitReached, true);
+  assert.equal(capped.added, false);
+  assert.deepEqual(capped.ids, ['A', 'B', 'C', 'D']);
+
+  const removed = Logic.toggleCompareId(capped.ids, 'B');
+  assert.equal(removed.removed, true);
+  assert.deepEqual(removed.ids, ['A', 'C', 'D']);
+
+  const ignored = Logic.toggleCompareId(removed.ids, '');
+  assert.equal(ignored.added, false);
+  assert.equal(ignored.removed, false);
+  assert.deepEqual(ignored.ids, ['A', 'C', 'D']);
+});
+
+test('buildProductComparisonMatrix matches shared ingredients, price spread, benefits, and tied winners', () => {
+  assert.equal(Logic.normalizeIngredientKey('Niacinamide (5%)'), 'niacinamide');
+  assert.equal(Logic.normalizeIngredientKey('Niacinamide 10%'), 'niacinamide');
+  assert.equal(Logic.normalizeIngredientKey('Hyaluronic Acid'), 'hyaluronic acid');
+
+  const matrix = Logic.buildProductComparisonMatrix([
+    {
+      id: 'CMP-1',
+      name: 'Glow Serum',
+      brand: 'NAYZORA Atelier',
+      category: 'Skincare',
+      price: 999,
+      originalPrice: 1299,
+      rating: 4.7,
+      reviewCount: 42,
+      size: '30 ml',
+      stock: 15,
+      qualityGrade: 'Clinical Pro',
+      ingredients: 'Niacinamide (5%), Hyaluronic Acid, Saffron Extract',
+      benefits: ['Brightens skin tone', 'Deeply hydrates']
+    },
+    {
+      id: 'CMP-2',
+      name: 'Grand Reserve Elixir A',
+      brand: 'NAYZORA Atelier',
+      category: 'Skincare',
+      price: 2199,
+      originalPrice: 2499,
+      rating: 5.0,
+      reviewCount: 88,
+      size: '50 ml',
+      stock: 6,
+      qualityGrade: 'Grand Reserve',
+      ingredients: 'Niacinamide 10%, Hyaluronic Acid, Bakuchiol',
+      benefits: ['Firms visibly', 'Triple-purified botanical actives']
+    },
+    {
+      id: 'CMP-3',
+      name: 'Grand Reserve Elixir B',
+      brand: 'NAYZORA Atelier',
+      category: 'Skincare',
+      price: 2399,
+      originalPrice: 2799,
+      rating: 5.0,
+      reviewCount: 64,
+      size: '50 ml',
+      stock: 18,
+      qualityGrade: 'Grand Reserve',
+      ingredients: 'Hyaluronic Acid, Ceramide NP',
+      benefits: ['Restores barrier']
+    }
+  ]);
+
+  assert.equal(matrix.count, 3);
+  assert.equal(matrix.priceSpread.min, 999);
+  assert.equal(matrix.priceSpread.max, 2399);
+  assert.equal(matrix.priceSpread.diff, 1400);
+  assert.equal(matrix.highlights.lowestPriceId, 'CMP-1');
+  assert.deepEqual(matrix.highlights.highestRatedIds, ['CMP-2', 'CMP-3']);
+  assert.deepEqual(matrix.highlights.topQualityIds, ['CMP-2', 'CMP-3']);
+  assert.equal(matrix.highlights.hasPriceDiff, true);
+  assert.equal(matrix.highlights.hasSizeDiff, true);
+  assert.equal(matrix.highlights.hasCategoryDiff, false);
+
+  const sharedKeys = matrix.sharedIngredients.map((r: { key: string }) => r.key).sort();
+  assert.deepEqual(sharedKeys, ['hyaluronic acid', 'niacinamide']);
+  assert.equal(matrix.items[0].benefits.length, 2);
+  assert.equal(matrix.items[1].stockStatus, 'Low Stock');
+});
+
+test('computeHeroParallaxOffsets computes clamped multi-plane parallax transforms and subtle opacity fade', () => {
+  const top = Logic.computeHeroParallaxOffsets(0, 700);
+  assert.equal(top.progress, 0);
+  assert.equal(top.filmY, 0);
+  assert.equal(top.videoY, 0);
+  assert.equal(top.videoScale, 1);
+  assert.equal(top.trustY, 0);
+  assert.equal(top.filmOpacity, 1);
+
+  const negative = Logic.computeHeroParallaxOffsets(-120, 700);
+  assert.deepEqual(negative, top);
+
+  const mid = Logic.computeHeroParallaxOffsets(350, 700);
+  assert.equal(mid.progress, 0.5);
+  assert.ok(mid.filmY > 0 && mid.videoY < 0, 'Film frame and inner video should move in opposing parallax depth');
+  assert.ok(mid.videoScale > 1 && mid.videoScale <= 1.08);
+  assert.ok(mid.trustY > 0 && mid.chipsY > 0);
+  assert.ok(mid.heroImgY > mid.filmY, 'Hero editorial image should travel deeper than foreground film card');
+  assert.equal(mid.filmOpacity, 1, 'Film should stay fully opaque through mid-hero scroll');
+
+  const past = Logic.computeHeroParallaxOffsets(1600, 700);
+  assert.equal(past.progress, 1);
+  assert.equal(past.videoScale, 1.08);
+  assert.equal(past.heroImgScale, 1.11);
+  assert.ok(Math.abs(past.videoY) <= 6, 'Inner video parallax must stay inside its scale bleed margin');
+  assert.ok(past.filmY + past.chipsY <= 20, 'Combined film and chips shift must stay clear of hero action buttons');
+  assert.ok(past.filmOpacity >= 0.75 && past.filmOpacity < 1);
 });

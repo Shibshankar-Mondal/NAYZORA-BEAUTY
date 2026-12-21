@@ -143,7 +143,10 @@ test('all storefront HTML and JS image references use relative paths and exist o
     if (text.includes('/src/assets/images/')) {
       badLeadingSlash.push(path.relative(rootDir, filePath));
     }
-    const matches = text.match(/src\/assets\/images\/[a-zA-Z0-9_.-]+\.(?:jpg|jpeg|png|webp|svg)/g) || [];
+    const matches = [
+      ...(text.match(/src\/assets\/images\/[a-zA-Z0-9_.-]+\.(?:jpg|jpeg|png|webp|svg)/g) || []),
+      ...(text.match(/assets\/images\/winter-products\/[a-zA-Z0-9_.-]+\.(?:jpg|jpeg|png|webp|svg)/g) || [])
+    ];
     for (const rel of matches) {
       if (!fs.existsSync(path.join(rootDir, rel))) {
         missingFiles.push(`${path.relative(rootDir, filePath)} -> ${rel}`);
@@ -227,19 +230,36 @@ test('storefront catalog in storage.js serves 50 unique product images, upgrades
   assert.ok(allProducts.some((p) => p.id === 'NZP-999' && p.userAdded), 'Expected userAdded product to be preserved');
 
   const curatedProducts = allProducts.filter((p) => !p.userAdded);
-  assert.equal(curatedProducts.length, 50, 'Expected exactly 50 curated storefront products matching 1-to-1 with 50 studio photos');
+  assert.equal(curatedProducts.length, 109, 'Expected 109 curated storefront products (58 core + 51 user-provided winter products)');
 
   const uniqueCuratedImages = new Set(curatedProducts.map((p) => p.image));
-  assert.equal(uniqueCuratedImages.size, 50, 'Expected zero duplicate product images across all 50 storefront items');
+  assert.equal(uniqueCuratedImages.size, 109, 'Expected zero duplicate product images across all 109 curated storefront items');
 
-  for (const newId of ['NZP-195', 'NZP-297', 'NZP-304', 'NZP-305', 'NZP-402', 'NZP-517']) {
+  // Verify zero exact cross-catalog product name duplicates between storage.js and womens-beauty-data.js
+  const storeNameSet = new Set(curatedProducts.map((p) => String((p as { name?: string }).name || '').trim().toLowerCase()));
+  const crossDupes = WB.PRODUCTS.filter((wp: { name: string }) => storeNameSet.has(wp.name.trim().toLowerCase()));
+  assert.equal(crossDupes.length, 0, `Expected zero cross-catalog duplicate product names, found: ${crossDupes.map((d: { name: string }) => d.name).join(', ')}`);
+
+  const wbDistinctImages = new Set(WB.PRODUCTS.map((p: { image: string }) => p.image));
+  assert.ok(wbDistinctImages.size >= 50, `Expected at least 50 distinct studio images in Girls & Women catalog, got ${wbDistinctImages.size}`);
+
+  for (const winterId of ['NZP-701', 'NZP-706', 'NZP-718', 'NZP-719', 'NZP-726', 'NZP-727', 'NZP-734', 'NZP-735', 'NZP-746', 'NZP-747', 'NZP-751']) {
+    const found = curatedProducts.find((p) => p.id === winterId);
+    assert.ok(found, `Expected winter product ${winterId}`);
+    assert.ok(found?.image.startsWith('assets/images/winter-products/'), `Expected cropped uploaded image preserved for ${winterId}, got ${found?.image}`);
+  }
+
+  for (const newId of ['NZP-195', 'NZP-196', 'NZP-197', 'NZP-297', 'NZP-298', 'NZP-299', 'NZP-304', 'NZP-305', 'NZP-306', 'NZP-402', 'NZP-403', 'NZP-517', 'NZP-518', 'NZP-519']) {
     const found = curatedProducts.find((p) => p.id === newId);
     assert.ok(found, `Expected newly added flagship product ${newId}`);
-    assert.ok(found?.qualityGrade === 'Grand Reserve' || found?.qualityGrade === 'Clinical Pro', `Expected upgraded quality tier for ${newId}`);
+    assert.ok(
+      found?.qualityGrade === 'Grand Reserve' || found?.qualityGrade === 'Clinical Pro' || found?.qualityGrade === 'Couture Atelier' || found?.qualityGrade === 'Botanical Reserve',
+      `Expected upgraded quality tier for ${newId}`
+    );
   }
 
   const grandReserveCurated = curatedProducts.filter((p) => p.qualityGrade === 'Grand Reserve');
-  assert.ok(grandReserveCurated.length >= 7, `Expected at least 7 Grand Reserve flagship items across catalog, got ${grandReserveCurated.length}`);
+  assert.ok(grandReserveCurated.length >= 12, `Expected at least 12 Grand Reserve flagship items across catalog, got ${grandReserveCurated.length}`);
 
   const upgradedPowder = curatedProducts.find((p) => p.id === 'NZP-619');
   const upgradedPeony = curatedProducts.find((p) => p.id === 'NZP-516');
@@ -248,13 +268,13 @@ test('storefront catalog in storage.js serves 50 unique product images, upgrades
 
   const topFrag = Logic.filterAndSortProducts(curatedProducts, { category: 'Fragrance', sort: 'popularity' });
   const topFragImages = new Set(topFrag.map((p: { image: string }) => p.image));
-  assert.equal(topFrag.length, 9);
-  assert.equal(topFragImages.size, 9, 'Expected all 9 fragrance.html items to have 9 distinct images');
+  assert.equal(topFrag.length, 11);
+  assert.equal(topFragImages.size, 11, 'Expected all 11 fragrance.html items to have 11 distinct images');
 
-  assert.equal(Logic.filterAndSortProducts(curatedProducts, { category: 'Haircare' }).length, 4);
-  assert.equal(Logic.filterAndSortProducts(curatedProducts, { category: 'Bath & Body' }).length, 2);
-  assert.equal(Logic.filterAndSortProducts(curatedProducts, { category: 'Skincare' }).length, 12);
-  assert.equal(Logic.filterAndSortProducts(curatedProducts, { category: 'Makeup' }).length, 23);
+  assert.equal(Logic.filterAndSortProducts(curatedProducts, { category: 'Haircare' }).length, 5);
+  assert.equal(Logic.filterAndSortProducts(curatedProducts, { category: 'Bath & Body' }).length, 3);
+  assert.equal(Logic.filterAndSortProducts(curatedProducts, { category: 'Skincare' }).length, 44);
+  assert.equal(Logic.filterAndSortProducts(curatedProducts, { category: 'Makeup' }).length, 46);
 
   const wbPage1 = WB.filterAndSortWomensProducts(WB.PRODUCTS, { category: 'All', subcategory: 'All', sort: 'popularity' }).slice(0, 12);
   const wbPage1Images = new Set(wbPage1.map((p: { image: string }) => p.image));

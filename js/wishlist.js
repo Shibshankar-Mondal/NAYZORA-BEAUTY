@@ -106,7 +106,10 @@
             '</div>' +
             '<div style="display:grid;gap:8px">' +
               '<button type="button" class="btn btn-primary btn-sm btn-full" data-move-to-cart="' + esc(p.id) + '"' + (outOfStock ? ' disabled' : '') + '>' + (outOfStock ? 'Out of Stock' : 'Move to Cart') + '</button>' +
-              '<button type="button" class="btn btn-outline btn-sm btn-full" data-wishlist-remove="' + esc(p.id) + '">Remove</button>' +
+              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+                '<button type="button" class="btn btn-outline btn-sm btn-full' + (window.NayzoraCompare && window.NayzoraCompare.isInCompare(p.id) ? ' active' : '') + '" data-compare-toggle="' + esc(p.id) + '" data-compare-label>' + (window.NayzoraCompare && window.NayzoraCompare.isInCompare(p.id) ? 'Comparing ✓' : 'Compare') + '</button>' +
+                '<button type="button" class="btn btn-outline btn-sm btn-full" data-wishlist-remove="' + esc(p.id) + '">Remove</button>' +
+              '</div>' +
             '</div>' +
           '</div>' +
         '</article>'

@@ -844,13 +844,13 @@
   }
 
   var SHOWCASE_FILM_CHAPTERS = [
-    { key: 'intro', label: 'NAYZORA Atelier', start: 0, end: 2.6 },
-    { key: 'skincare', label: 'Skincare Elixirs', start: 2.6, end: 13.7 },
-    { key: 'gifts', label: 'Korean & Gift Sets', start: 13.7, end: 19.25 },
-    { key: 'makeup', label: 'Velvet Makeup', start: 19.25, end: 39.6 },
-    { key: 'tools', label: 'Tools & Vanities', start: 39.6, end: 47.0 },
-    { key: 'rituals', label: 'Hair · Body · Parfum', start: 47.0, end: 56.25 },
-    { key: 'outro', label: 'Complete Collection', start: 56.25, end: 999 }
+    { key: 'intro', label: 'NAYZORA Atelier', start: 0, end: 2.58 },
+    { key: 'skincare', label: 'Skincare Elixirs', start: 2.58, end: 45.21 },
+    { key: 'gifts', label: 'Korean & Gift Sets', start: 45.21, end: 51.59 },
+    { key: 'makeup', label: 'Velvet Makeup', start: 51.59, end: 93.17 },
+    { key: 'tools', label: 'Tools & Vanities', start: 93.17, end: 101.59 },
+    { key: 'rituals', label: 'Hair · Body · Parfum', start: 101.59, end: 123.55 },
+    { key: 'outro', label: 'Complete Collection', start: 123.55, end: 999 }
   ];
 
   function getShowcaseChapterForTime(seconds) {
@@ -1091,8 +1091,242 @@
     };
   }
 
+  var MAX_COMPARE_ITEMS = 4;
+
+  function normalizeIngredientKey(token) {
+    var raw = String(token || '').toLowerCase();
+    // Remove parenthetical notes, percentages, and extra punctuation for cross-product matching
+    raw = raw.replace(/\([^)]*\)/g, ' ');
+    raw = raw.replace(/\b\d+(?:\.\d+)?%\b/g, ' ');
+    raw = raw.replace(/\b\d+(?:\.\d+)?\b/g, ' ');
+    raw = raw.replace(/[^a-z\s+-]/g, ' ');
+    raw = raw.replace(/\s+/g, ' ').trim();
+    return raw;
+  }
+
+  function toggleCompareId(currentIds, productId, maxItems) {
+    var max = Number(maxItems) > 0 ? Number(maxItems) : MAX_COMPARE_ITEMS;
+    var list = Array.isArray(currentIds) ? currentIds.filter(Boolean).map(String) : [];
+    var id = String(productId || '').trim();
+    if (!id) {
+      return { ids: list, added: false, removed: false, limitReached: false, maxItems: max };
+    }
+    var idx = list.indexOf(id);
+    if (idx !== -1) {
+      var next = list.slice(0, idx).concat(list.slice(idx + 1));
+      return { ids: next, added: false, removed: true, limitReached: false, maxItems: max };
+    }
+    if (list.length >= max) {
+      return { ids: list.slice(), added: false, removed: false, limitReached: true, maxItems: max };
+    }
+    return { ids: list.concat([id]), added: true, removed: false, limitReached: false, maxItems: max };
+  }
+
+  function buildProductComparisonMatrix(products) {
+    var input = Array.isArray(products) ? products.filter(Boolean) : [];
+    var seenIds = {};
+    var unique = [];
+    input.forEach(function (p) {
+      if (!p || !p.id) return;
+      var pid = String(p.id);
+      if (seenIds[pid] || unique.length >= MAX_COMPARE_ITEMS) return;
+      seenIds[pid] = true;
+      unique.push(p);
+    });
+
+    var items = unique.map(function (p) {
+      var price = roundMoney(Number(p.price) || 0);
+      var orig = roundMoney(Math.max(price, Number(p.originalPrice) || price));
+      var ingList = parseIngredientList(p.ingredients);
+      var ingKeyMap = {};
+      ingList.forEach(function (label) {
+        var k = normalizeIngredientKey(label) || label.toLowerCase();
+        if (k && !ingKeyMap[k]) ingKeyMap[k] = label;
+      });
+      var benefits = Array.isArray(p.benefits)
+        ? p.benefits.map(function (b) { return String(b || '').trim(); }).filter(Boolean)
+        : (typeof p.benefits === 'string' && p.benefits.trim()
+            ? p.benefits.split(/\r?\n|;/).map(function (b) { return b.trim(); }).filter(Boolean)
+            : []);
+      var profile = getProductQualityProfile(p);
+      var stock = Number(p.stock);
+      if (isNaN(stock)) stock = 20;
+
+      return {
+        id: String(p.id),
+        name: String(p.name || 'Beauty Product'),
+        brand: String(p.brand || 'NAYZORA BEAUTY'),
+        category: String(p.wbCategory || p.category || 'Beauty'),
+        storefrontCategory: String(p.category || 'Beauty'),
+        subcategory: String(p.subcategory || ''),
+        image: String(p.image || ''),
+        price: price,
+        originalPrice: orig,
+        discountPercent: getDiscountPercent(price, orig),
+        rating: Number(p.rating) || 0,
+        reviewCount: Number(p.reviewCount) || 0,
+        size: String(p.size || 'Standard'),
+        stock: stock,
+        stockStatus: getInventoryStatus(stock),
+        colorName: String(p.colorName || ''),
+        colorHex: String(p.colorHex || ''),
+        qualityProfile: profile,
+        ingredients: ingList,
+        ingredientKeyMap: ingKeyMap,
+        benefits: benefits,
+        usage: String(p.usage || ''),
+        description: String(p.description || '')
+      };
+    });
+
+    var minPrice = Infinity;
+    var maxPrice = -Infinity;
+    var highestRating = -Infinity;
+    var highestDiscount = 0;
+    var highestDiscountId = null;
+    var topRank = -Infinity;
+
+    var priceSet = {};
+    var ratingSet = {};
+    var qualitySet = {};
+    var sizeSet = {};
+    var catSet = {};
+
+    items.forEach(function (it) {
+      if (it.price > 0 && it.price < minPrice) minPrice = it.price;
+      if (it.price > maxPrice) maxPrice = it.price;
+      if (it.rating > highestRating) highestRating = it.rating;
+      if (it.discountPercent > highestDiscount) {
+        highestDiscount = it.discountPercent;
+        highestDiscountId = it.id;
+      }
+      if (it.qualityProfile && it.qualityProfile.tierRank > topRank) {
+        topRank = it.qualityProfile.tierRank;
+      }
+      priceSet[String(it.price)] = true;
+      ratingSet[String(it.rating.toFixed(1))] = true;
+      qualitySet[it.qualityProfile.grade] = true;
+      sizeSet[it.size.toLowerCase()] = true;
+      catSet[it.category.toLowerCase()] = true;
+    });
+
+    var hasMultiple = items.length >= 2;
+    var hasPriceDiff = hasMultiple && Object.keys(priceSet).length > 1;
+    var hasRatingDiff = hasMultiple && Object.keys(ratingSet).length > 1;
+    var hasQualityDiff = hasMultiple && Object.keys(qualitySet).length > 1;
+
+    var lowestPriceIds = hasPriceDiff
+      ? items.filter(function (it) { return it.price === minPrice; }).map(function (it) { return it.id; })
+      : [];
+    var highestRatedIds = hasRatingDiff
+      ? items.filter(function (it) { return it.rating.toFixed(1) === highestRating.toFixed(1); }).map(function (it) { return it.id; })
+      : [];
+    var topQualityIds = hasQualityDiff
+      ? items.filter(function (it) { return it.qualityProfile && it.qualityProfile.tierRank === topRank; }).map(function (it) { return it.id; })
+      : [];
+
+    var highlights = {
+      lowestPriceId: lowestPriceIds.length ? lowestPriceIds[0] : null,
+      lowestPriceIds: lowestPriceIds,
+      highestRatedId: highestRatedIds.length ? highestRatedIds[0] : null,
+      highestRatedIds: highestRatedIds,
+      highestDiscountId: hasMultiple && highestDiscount > 0 ? highestDiscountId : null,
+      topQualityId: topQualityIds.length ? topQualityIds[0] : null,
+      topQualityIds: topQualityIds,
+      hasPriceDiff: hasPriceDiff,
+      hasRatingDiff: hasRatingDiff,
+      hasQualityDiff: hasQualityDiff,
+      hasSizeDiff: hasMultiple && Object.keys(sizeSet).length > 1,
+      hasCategoryDiff: hasMultiple && Object.keys(catSet).length > 1
+    };
+
+    var priceSpread = {
+      min: isFinite(minPrice) ? minPrice : 0,
+      max: isFinite(maxPrice) ? maxPrice : 0,
+      diff: isFinite(minPrice) && isFinite(maxPrice) ? roundMoney(maxPrice - minPrice) : 0
+    };
+
+    var ingBuckets = {};
+    var ingOrder = [];
+    items.forEach(function (it) {
+      Object.keys(it.ingredientKeyMap).forEach(function (key) {
+        if (!ingBuckets[key]) {
+          ingBuckets[key] = {
+            key: key,
+            label: it.ingredientKeyMap[key],
+            presence: {},
+            count: 0
+          };
+          ingOrder.push(key);
+        }
+        if (!ingBuckets[key].presence[it.id]) {
+          ingBuckets[key].presence[it.id] = it.ingredientKeyMap[key];
+          ingBuckets[key].count += 1;
+        }
+      });
+    });
+
+    var ingredientMatrix = ingOrder.map(function (key) {
+      var bucket = ingBuckets[key];
+      return {
+        key: bucket.key,
+        label: bucket.label,
+        presence: bucket.presence,
+        count: bucket.count,
+        isShared: hasMultiple && bucket.count >= 2,
+        isSharedByAll: hasMultiple && bucket.count === items.length,
+        isUnique: bucket.count === 1
+      };
+    });
+
+    ingredientMatrix.sort(function (a, b) {
+      if (b.count !== a.count) return b.count - a.count;
+      return a.label.localeCompare(b.label);
+    });
+
+    var sharedIngredients = ingredientMatrix.filter(function (row) { return row.isShared; });
+    var uniqueIngredientCount = ingredientMatrix.filter(function (row) { return row.isUnique; }).length;
+
+    return {
+      items: items,
+      count: items.length,
+      maxItems: MAX_COMPARE_ITEMS,
+      highlights: highlights,
+      priceSpread: priceSpread,
+      ingredientMatrix: ingredientMatrix,
+      sharedIngredients: sharedIngredients,
+      uniqueIngredientCount: uniqueIngredientCount
+    };
+  }
+
+  function computeHeroParallaxOffsets(scrollY, heroHeight) {
+    var h = Number(heroHeight);
+    var safeHeight = (!isNaN(h) && h > 0) ? h : 720;
+    var sy = Number(scrollY);
+    var clampedScroll = (!isNaN(sy) && sy > 0) ? sy : 0;
+    var rawProgress = clampedScroll / safeHeight;
+    var progress = Math.min(Math.max(rawProgress, 0), 1);
+    var extended = Math.min(Math.max(rawProgress, 0), 1.25);
+
+    var round2 = function (n) { var r = Math.round(n * 100) / 100; return r === 0 ? 0 : r; };
+    var filmOpacity = round2(1 - Math.max(0, (extended - 0.55) / 0.7) * 0.25);
+
+    return {
+      progress: round2(progress),
+      filmY: round2(extended * 10),
+      videoY: round2(progress * -5),
+      videoScale: round2(1 + progress * 0.08),
+      chipsY: round2(extended * 2),
+      trustY: round2(extended * 12),
+      heroImgY: round2(progress * 26),
+      heroImgScale: round2(1.05 + progress * 0.06),
+      filmOpacity: Math.min(1, Math.max(0.75, filmOpacity))
+    };
+  }
+
   return {
     LOW_STOCK_THRESHOLD: LOW_STOCK_THRESHOLD,
+    MAX_COMPARE_ITEMS: MAX_COMPARE_ITEMS,
     QUALITY_GRADES: QUALITY_GRADES,
     ORDER_STATUSES: ORDER_STATUSES,
     ORDER_STAGE_DESCRIPTIONS: ORDER_STAGE_DESCRIPTIONS,
@@ -1114,8 +1348,12 @@
     estimateOrderDelivery: estimateOrderDelivery,
     lookupOrderByIdAndEmail: lookupOrderByIdAndEmail,
     parseIngredientList: parseIngredientList,
+    normalizeIngredientKey: normalizeIngredientKey,
+    toggleCompareId: toggleCompareId,
+    buildProductComparisonMatrix: buildProductComparisonMatrix,
     SHOWCASE_FILM_CHAPTERS: SHOWCASE_FILM_CHAPTERS,
     getShowcaseChapterForTime: getShowcaseChapterForTime,
+    computeHeroParallaxOffsets: computeHeroParallaxOffsets,
     getDeliveryProcessGuide: getDeliveryProcessGuide,
     createQuickViewStore: createQuickViewStore,
     ensureDistinctProductColors: ensureDistinctProductColors,

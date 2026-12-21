@@ -73,7 +73,14 @@
     roseBodyScrub: 'src/assets/images/bath_rose_scrub_1797521983416.jpg',
     bakuchiolNightCream: 'src/assets/images/skincare_bakuchiol_cream_1797521983122.jpg',
     champagneHighlighter: 'src/assets/images/makeup_champagne_highlighter_1797521984120.jpg',
-    oudVelvet: 'src/assets/images/perfume_oud_velvet_1797521987505.jpg'
+    oudVelvet: 'src/assets/images/perfume_oud_velvet_1797521987505.jpg',
+    wbRoseQuartzRoller: 'src/assets/images/wb_rose_quartz_roller_1797832897850.jpg',
+    wbPastelNailLacquers: 'src/assets/images/wb_pastel_nail_lacquers_1797832906851.jpg',
+    wbPeonyPerfumeFlacon: 'src/assets/images/wb_peony_perfume_flacon_1797832896999.jpg',
+    wbCoffretParfumSet: 'src/assets/images/wb_coffret_parfum_set_1797832898544.jpg',
+    wbVanillaRollonOil: 'src/assets/images/wb_vanilla_rollon_oil_1797832895463.jpg',
+    wbSilkCleanserDuo: 'src/assets/images/wb_silk_cleanser_duo_1797832954557.jpg',
+    wbVelvetMascaraBrow: 'src/assets/images/wb_velvet_mascara_brow_1797832954167.jpg'
   };
 
   var WB_CATEGORIES = [
@@ -112,9 +119,9 @@
     'Creams & Facials': [WB_IMAGES.moisturizer, WB_IMAGES.white4Piece],
     'Hair Care': [WB_IMAGES.shampoo, WB_IMAGES.hair],
     'Body Care': [WB_IMAGES.body, WB_IMAGES.cleanser],
-    'Nail Care': [WB_IMAGES.nail, WB_IMAGES.lip],
-    'Fragrances': [WB_IMAGES.fragrance, WB_IMAGES.premium],
-    'Beauty Tools & Accessories': [WB_IMAGES.tools, WB_IMAGES.vanityCase],
+    'Nail Care': [WB_IMAGES.wbPastelNailLacquers, WB_IMAGES.nail],
+    'Fragrances': [WB_IMAGES.wbPeonyPerfumeFlacon, WB_IMAGES.fragrance],
+    'Beauty Tools & Accessories': [WB_IMAGES.wbRoseQuartzRoller, WB_IMAGES.vanityCase],
     'Premium Beauty Collection': [WB_IMAGES.bridalKit, WB_IMAGES.premium]
   };
 
@@ -135,6 +142,7 @@
     }
     if (wbCat === 'Eye & Brow Makeup') {
       if (/eyeshadow/.test(sub) && /12-shade|rosewater/.test(title)) return [WB_IMAGES.eyeshadowBotanique, WB_IMAGES.eye];
+      if (/mascara|eyebrow|brow/.test(sub)) return [WB_IMAGES.wbVelvetMascaraBrow, WB_IMAGES.eye];
       if (/false eyelashes|eyeliner|kajal/.test(sub)) return [WB_IMAGES.lashesContour, WB_IMAGES.eye];
       return [WB_IMAGES.eye, WB_IMAGES.eyeshadowBotanique];
     }
@@ -145,7 +153,7 @@
       return [WB_IMAGES.lip, WB_IMAGES.lipAlt];
     }
     if (wbCat === 'Skincare') {
-      if (/face wash|cleanser|makeup remover/.test(sub)) return [WB_IMAGES.cleanser, WB_IMAGES.koreanSet];
+      if (/face wash|cleanser|makeup remover/.test(sub)) return [WB_IMAGES.wbSilkCleanserDuo, WB_IMAGES.cleanser];
       if (/sunscreen/.test(sub)) return [WB_IMAGES.sunscreen, WB_IMAGES.moisturizer];
       if (/niacinamide/.test(sub)) return [WB_IMAGES.niacinamideBlue, WB_IMAGES.pastelSerums];
       if (/face serum/.test(sub)) return [WB_IMAGES.centellaAmpoule, WB_IMAGES.skincare];
@@ -201,11 +209,16 @@
       }
       return [WB_IMAGES.fragrance, WB_IMAGES.perfumeAmber];
     }
+    if (wbCat === 'Nail Care') {
+      if (/pastel|ballet|lavender|lilac|opaline/.test(title)) return [WB_IMAGES.wbPastelNailLacquers, WB_IMAGES.nail];
+      return [WB_IMAGES.nail, WB_IMAGES.wbPastelNailLacquers];
+    }
     if (wbCat === 'Beauty Tools & Accessories') {
+      if (/roller|gua sha|sculpt/.test(sub) || /roller|gua sha|sculpt/.test(title)) return [WB_IMAGES.wbRoseQuartzRoller, WB_IMAGES.tools];
       if (/blender|sponge/.test(sub) || /blender|sponge/.test(title)) return [WB_IMAGES.spongesBrushes, WB_IMAGES.tools];
       if (/organizer/.test(sub) || /organizer/.test(title)) return [WB_IMAGES.polkaVanity, WB_IMAGES.vanityCase];
       if (/vanity/.test(sub) || /vanity/.test(title)) return [WB_IMAGES.vanityCase, WB_IMAGES.tools];
-      return [WB_IMAGES.tools, WB_IMAGES.vanityCase];
+      return [WB_IMAGES.tools, WB_IMAGES.wbRoseQuartzRoller];
     }
     if (wbCat === 'Premium Beauty Collection') {
       if (/self-care/.test(sub) || /self-care|sanctuary/.test(title)) return [WB_IMAGES.perfumeCandle, WB_IMAGES.premium];
@@ -712,26 +725,26 @@
       ['Reduces morning under-eye puffiness', 'Smooths delicate neck and eye creases', 'Prevents concealer from creasing'], '2026-12-08', WB_IMAGES.pastelSerums],
 
     // ================= 12. WOMEN'S PERFUME EXPANSION (+6 -> 15 FRAGRANCES) =================
-    ['WB-115', 'Fragrances', 'Floral & Rose Perfumes', 'NAYZORA Parfums', "Lumina Damask Rose & Peony Women's Eau de Parfum", 2399, 2999, 4.9, 206, '100 ml', 'Couture Atelier',
-      'Luminous jewel-faceted women\'s floral perfume blooming with Grasse centifolia rose, blush peony petals, white peach, and soft silk musk.',
-      'Top: White Peach & Pink Pepper · Heart: Damask Rose & Peony · Base: Cashmere Musk & Amber',
-      ['Radiant 12-hour romantic floral trail', 'Hand-faceted blush crystal glass flacon', 'Crafted with pure rose petal absolutes'], '2026-12-13', WB_IMAGES.womenRosePerfume],
+    ['WB-115', 'Fragrances', 'Floral & Rose Perfumes', 'NAYZORA Parfums', "Fleur de Camélia & White Jasmine Women's Eau de Parfum", 2499, 3099, 4.9, 214, '100 ml', 'Grand Reserve',
+      'Luminescent faceted blush-crystal women\'s fine fragrance uniting night-blooming white jasmine, blush camellia petals, crisp pear blossom, and silk cashmeran.',
+      'Top: Pear Blossom & Bergamot · Heart: White Jasmine & Blush Camellia · Base: Silk Cashmeran & White Musk',
+      ['Radiant 14-hour petal-soft floral trail', 'Sculpted blush-crystal glass flacon with gold cap', 'Crafted with pure cold-enfleurage floral absolutes'], '2026-12-18', WB_IMAGES.wbPeonyPerfumeFlacon],
     ['WB-116', 'Fragrances', 'Floral & Rose Perfumes', 'NAYZORA Parfums', "Jardin de Lotus & White Magnolia Women's Perfume", 2099, 2599, 4.8, 151, '50 ml', 'Botanical Reserve',
       'Serene petal-soft women\'s perfume weaving dewy pink lotus, creamy white magnolia, green tea blossom, and airy cedarwood.',
       'Top: Green Tea & Pear · Heart: Pink Lotus & White Magnolia · Base: Blonde Cedar & Musk',
       ['Crisp clean floral aura for daytime wear', 'Breathable skin-hugging elegance', 'Phthalate-free vegan fine fragrance'], '2026-12-12', WB_IMAGES.perfumePeony],
-    ['WB-117', 'Fragrances', "Women's Perfume Gift Sets", 'NAYZORA Parfums', "La Petite Maison 4-Piece Women's Perfume Gift Set", 2999, 3799, 5.0, 219, '4 × 15 ml Coffret', 'Grand Reserve',
-      'Silk-lined champagne keepsake coffret housing four bestselling women\'s Eau de Parfums—Rose Cachemire, Neroli Cloud, Lavender Velours, and Jasmine Silk.',
-      'Four 15 ml Eau de Parfum Atomizers (Rose, Neroli, Lavender, Jasmine Botanical Absolutes)',
-      ['Four signature moods for handbag & gifting', 'Ivory silk-lined presentation coffret', 'Cabin-approved 15 ml crystal sprays'], '2026-12-14', WB_IMAGES.womenPerfumeGiftset],
+    ['WB-117', 'Fragrances', "Women's Perfume Gift Sets", 'NAYZORA Parfums', "Maison des Fleurs 4-Piece Women's Crystal Discovery Coffret", 3199, 3999, 5.0, 228, '4 × 15 ml Velvet Coffret', 'Grand Reserve',
+      'Heirloom ivory velvet jewelry coffret cradling four miniature faceted crystal women\'s Eau de Parfums—Champagne Neroli, Blush Peony, Golden Amber, and Iris Lilas.',
+      'Four 15 ml Extrait-Grade Miniatures (Neroli, Peony, Amber, Iris Botanical Absolutes)',
+      ['Four signature moods inside a keepsake velvet box', 'Gold-clasp presentation coffret ready for gifting', 'Travel-approved faceted crystal miniatures'], '2026-12-18', WB_IMAGES.wbCoffretParfumSet],
     ['WB-118', 'Fragrances', "Women's Perfume Gift Sets", 'NAYZORA Parfums', 'Blossom & Silk Bridal Perfume Layering Coffret', 3499, 4299, 4.9, 172, '2 × 30 ml + 15 ml', 'Couture Atelier',
       'Celebratory fragrance wardrobe pairing two floral Eau de Parfums with a conditioning Jasmine Hair & Pulse-Point Mist for unforgettable wedding & festive sillage.',
       'Damask Rose EDP (30 ml), Amber Peony EDP (30 ml), Jasmine Conditioning Mist (15 ml)',
       ['Designed for custom scent layering longevity', 'Gift-ready gold-trimmed collector box', 'Beloved bridal, birthday & anniversary gift'], '2026-12-14', WB_IMAGES.premium],
-    ['WB-119', 'Fragrances', 'Roll-On Parfum Oils', 'NAYZORA Parfums', "Vanilla Orchid & Jasmine Women's Roll-On Parfum Oil", 1149, 1449, 4.9, 164, '15 ml Roll-On', 'Botanical Reserve',
-      'Alcohol-free concentrated botanical parfum oil in frosted glass gliding silky-smooth onto pulse points with warm Madagascar vanilla, sambac jasmine, and sandalwood.',
-      'Fractionated Jojoba Oil, Madagascar Vanilla Absolute, Sambac Jasmine, Santalum Album Oil',
-      ['100% alcohol-free—gentle on sensitive skin', 'Intimate all-day skin-melting scent', 'Spill-proof clutch & handbag roll-on'], '2026-12-13', WB_IMAGES.womenParfumOil],
+    ['WB-119', 'Fragrances', 'Roll-On Parfum Oils', 'NAYZORA Parfums', "Tahitian Vanilla Orchid & Golden Amber Women's Roll-On Elixir", 1249, 1549, 4.9, 178, '15 ml Crystal Roll-On', 'Couture Atelier',
+      'Alcohol-free botanical parfum oil infused with golden Tahitian vanilla bean, creamy white orchid petals, and warm amber resin inside a crystal roller flacon.',
+      'Cold-Pressed Jojoba Oil, Tahitian Vanilla Bean Absolute, White Orchid, Golden Amber Resin',
+      ['100% alcohol-free—safe for sensitive skin & hair', 'Warm skin-melting 12-hour intimate trail', 'Spill-proof brushed gold handbag roll-on'], '2026-12-18', WB_IMAGES.wbVanillaRollonOil],
     ['WB-120', 'Fragrances', "Women's Body Mist", 'NAYZORA Parfums', "Sakura Petal & Cashmere Cloud Women's Scented Mist", 899, 1149, 4.8, 149, '150 ml', 'Daily Essential',
       'Ultra-fine petal-soft hair and body perfume mist enriched with lotus water and panthenol to wrap skin in cherry blossom, soft iris, and clean musk.',
       'Prunus Serrulata Extract, Lotus Flower Water, Panthenol B5, White Iris Accord',

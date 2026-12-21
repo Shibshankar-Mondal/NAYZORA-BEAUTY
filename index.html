@@ -26,7 +26,7 @@
           <span class="hero-kicker animate-hero" id="heroKicker">Botanical Luxury Atelier</span>
           <h1 class="hero-title animate-hero" id="heroHeading">Discover Your Beauty Ritual</h1>
           <p class="hero-desc animate-hero-delay-1" id="heroDescription">Elevate your everyday routine with beauty essentials designed to make you feel confident, radiant, and uniquely you.</p>
-          <div class="hero-showcase-film animate-hero-delay-1" id="heroProductFilm" aria-label="NAYZORA BEAUTY Complete Product Collection Film">
+          <div class="hero-showcase-film" id="heroProductFilm" data-scroll-parallax="film" aria-label="NAYZORA BEAUTY Complete Product Collection Film">
             <div class="hero-film-stage">
               <video
                 id="heroShowcaseVideo"
@@ -48,18 +48,18 @@
               </div>
             </div>
             <div class="hero-film-chapters" role="tablist" aria-label="Jump to product collection in film">
-              <button type="button" class="hero-film-chip is-active" data-film-key="skincare" data-film-seek="2.6">Skincare</button>
-              <button type="button" class="hero-film-chip" data-film-key="gifts" data-film-seek="13.7">Korean &amp; Gifts</button>
-              <button type="button" class="hero-film-chip" data-film-key="makeup" data-film-seek="19.25">Makeup</button>
-              <button type="button" class="hero-film-chip" data-film-key="tools" data-film-seek="39.6">Tools &amp; Vanities</button>
-              <button type="button" class="hero-film-chip" data-film-key="rituals" data-film-seek="47.0">Hair · Body · Parfum</button>
+              <button type="button" class="hero-film-chip is-active" data-film-key="skincare" data-film-seek="2.58">Skincare</button>
+              <button type="button" class="hero-film-chip" data-film-key="gifts" data-film-seek="45.21">Korean &amp; Gifts</button>
+              <button type="button" class="hero-film-chip" data-film-key="makeup" data-film-seek="51.59">Makeup</button>
+              <button type="button" class="hero-film-chip" data-film-key="tools" data-film-seek="93.17">Tools &amp; Vanities</button>
+              <button type="button" class="hero-film-chip" data-film-key="rituals" data-film-seek="101.59">Hair · Body · Parfum</button>
             </div>
           </div>
           <div class="hero-actions animate-hero-delay-2">
             <a href="shop.html" class="btn btn-primary btn-lg">Shop Collection</a>
             <a href="about.html" class="btn btn-outline btn-lg">Discover More</a>
           </div>
-          <div class="hero-trust-strip animate-hero-delay-2">
+          <div class="hero-trust-strip" id="heroTrustStrip" data-scroll-parallax="trust">
             <div class="hero-trust-item">
               <strong>Clean Botanicals</strong>
               <span>Dermatologically tested</span>
@@ -74,7 +74,7 @@
             </div>
           </div>
         </div>
-        <div class="hero-media animate-hero-delay-1">
+        <div class="hero-media" data-scroll-parallax="media">
           <img id="heroImage" src="src/assets/images/skincare_serum_photo_1796184487761.jpg" alt="NAYZORA BEAUTY signature botanical elixir serum on polished travertine stone" referrerpolicy="no-referrer" onerror="window.NayzoraApp.handleImgError(this)">
         </div>
       </div>
@@ -260,6 +260,7 @@
   <script src="js/products.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/wishlist.js"></script>
+  <script src="js/compare.js"></script>
   <script src="js/reviews.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/orders.js"></script>

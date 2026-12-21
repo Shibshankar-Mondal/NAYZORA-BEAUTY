@@ -132,6 +132,9 @@
     var qualitySlug = qualityGrade.toLowerCase().replace(/\s+/g, '-');
     var colorEditionHTML = renderColorEditionHTML(product);
 
+    var compareIds = window.NayzoraCompare ? window.NayzoraCompare.getCompareIds() : Storage.getData(Storage.KEYS.COMPARE || 'nayzora_compare', []);
+    var inCompare = Array.isArray(compareIds) && compareIds.indexOf(String(product.id)) !== -1;
+
     return (
       '<article class="product-card" data-product-id="' + escapeHtml(product.id) + '">' +
         '<div class="product-card-media">' +
@@ -141,6 +144,9 @@
           (tagText ? '<span class="product-card-tag">' + escapeHtml(tagText) + '</span>' : '') +
           '<button type="button" class="product-card-wishlist ' + (inWish ? 'active' : '') + '" data-wishlist-toggle="' + escapeHtml(product.id) + '" aria-label="' + (inWish ? 'Remove ' : 'Add ') + escapeHtml(product.name) + (inWish ? ' from wishlist' : ' to wishlist') + '">' +
             '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.5-9.1C1.1 8.3 2.9 5 6.3 5c2 0 3.5 1.1 4.4 2.4L12 9l1.3-1.6C14.2 6.1 15.7 5 17.7 5c3.4 0 5.2 3.3 3.8 6.4-2 4.5-9.5 9.1-9.5 9.1z"/></svg>' +
+          '</button>' +
+          '<button type="button" class="product-card-compare ' + (inCompare ? 'active' : '') + '" data-compare-toggle="' + escapeHtml(product.id) + '" data-product-name="' + escapeHtml(product.name) + '" aria-pressed="' + (inCompare ? 'true' : 'false') + '" aria-label="' + (inCompare ? 'Remove ' : 'Add ') + escapeHtml(product.name) + (inCompare ? ' from comparison' : ' to comparison') + '" title="' + (inCompare ? 'Remove from comparison' : 'Compare product') + '">' +
+            '<svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="6" y2="18"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="18" y1="9" x2="18" y2="18"/></svg>' +
           '</button>' +
         '</div>' +
         '<div class="product-card-body">' +
@@ -182,6 +188,9 @@
       return;
     }
     container.innerHTML = products.map(createProductCardHTML).join('');
+    if (window.NayzoraCompare && window.NayzoraCompare.syncAllUI) {
+      window.NayzoraCompare.syncAllUI();
+    }
   }
 
   // Centralized Quick View Modal State Store
@@ -311,6 +320,8 @@
     var qualityGrade = Logic.getProductQualityGrade ? Logic.getProductQualityGrade(product) : (product.qualityGrade || 'Botanical Reserve');
     var wishlist = Storage.getData(Storage.KEYS.WISHLIST, []);
     var inWish = wishlist.indexOf(product.id) !== -1;
+    var compareList = window.NayzoraCompare ? window.NayzoraCompare.getCompareIds() : Storage.getData(Storage.KEYS.COMPARE || 'nayzora_compare', []);
+    var inCompare = Array.isArray(compareList) && compareList.indexOf(String(product.id)) !== -1;
     var benefits = Array.isArray(product.benefits) ? product.benefits.slice(0, 4) : [];
     var stockLabel = Logic.getInventoryStatus(isNaN(stockCount) ? 25 : stockCount);
     var stockClass = stockLabel.toLowerCase().replace(/\s+/g, '-');
@@ -394,6 +405,7 @@
           '</div>' +
           '<div class="quick-view-footer-links">' +
             '<a href="product-details.html?id=' + encodeURIComponent(product.id) + '" class="btn btn-outline btn-sm" data-qv-full-details>View Full Product Page</a>' +
+            '<button type="button" class="btn btn-outline btn-sm qv-compare-btn' + (inCompare ? ' active' : '') + '" data-compare-toggle="' + escapeHtml(product.id) + '" aria-pressed="' + (inCompare ? 'true' : 'false') + '">' + (inCompare ? 'Comparing ✓' : 'Compare') + '</button>' +
             '<span class="qv-shipping-note">Complimentary shipping above ₹999</span>' +
           '</div>' +
         '</div>' +
@@ -1079,6 +1091,8 @@
     var outOfStock = Number(product.stock) <= 0;
     var wishlist = Storage.getData(Storage.KEYS.WISHLIST, []);
     var inWish = wishlist.indexOf(product.id) !== -1;
+    var compareIdsPdp = window.NayzoraCompare ? window.NayzoraCompare.getCompareIds() : Storage.getData(Storage.KEYS.COMPARE || 'nayzora_compare', []);
+    var inComparePdp = Array.isArray(compareIdsPdp) && compareIdsPdp.indexOf(String(product.id)) !== -1;
 
     var approvedReviews = window.NayzoraReviews ? window.NayzoraReviews.getProductReviews(product.id) : [];
 
@@ -1136,9 +1150,14 @@
             '<button type="button" class="btn btn-primary btn-lg" id="pdpAddCartBtn"' + (outOfStock ? ' disabled' : '') + '>' + (outOfStock ? 'Out of Stock' : 'Add to Cart') + '</button>' +
             '<button type="button" class="btn btn-gold btn-lg" id="pdpBuyNowBtn"' + (outOfStock ? ' disabled' : '') + '>Buy Now</button>' +
           '</div>' +
-          '<button type="button" class="btn btn-outline btn-full" id="pdpWishlistBtn" data-wishlist-toggle="' + escapeHtml(product.id) + '">' +
-            (inWish ? 'Saved in Wishlist' : 'Add to Wishlist') +
-          '</button>' +
+          '<div class="pdp-secondary-actions">' +
+            '<button type="button" class="btn btn-outline" id="pdpWishlistBtn" data-wishlist-toggle="' + escapeHtml(product.id) + '">' +
+              (inWish ? 'Saved in Wishlist' : 'Add to Wishlist') +
+            '</button>' +
+            '<button type="button" class="btn btn-outline' + (inComparePdp ? ' active' : '') + '" id="pdpCompareBtn" data-compare-toggle="' + escapeHtml(product.id) + '" data-compare-label aria-pressed="' + (inComparePdp ? 'true' : 'false') + '">' +
+              (inComparePdp ? 'Comparing ✓' : 'Compare') +
+            '</button>' +
+          '</div>' +
         '</div>' +
       '</div>' +
 

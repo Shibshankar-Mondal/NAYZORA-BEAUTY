@@ -471,6 +471,92 @@
     });
   }
 
+  function initHeroScrollParallax() {
+    var heroSection = document.querySelector('.hero-section');
+    var film = document.getElementById('heroProductFilm');
+    var trustStrip = document.getElementById('heroTrustStrip');
+    if (!heroSection || (!film && !trustStrip)) return;
+
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      if (film) film.classList.add('is-in-view', 'is-parallax-ready');
+      if (trustStrip) trustStrip.classList.add('is-trust-visible');
+      return;
+    }
+
+    function markFilmInView() {
+      if (!film || film.classList.contains('is-in-view')) return;
+      film.classList.add('is-in-view');
+      window.setTimeout(function () {
+        if (film) film.classList.add('is-parallax-ready');
+      }, 820);
+    }
+
+    function markTrustVisible() {
+      if (!trustStrip || trustStrip.classList.contains('is-trust-visible')) return;
+      trustStrip.classList.add('is-trust-visible');
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      markFilmInView();
+      markTrustVisible();
+    } else {
+      var heroRevealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          if (entry.target === film) markFilmInView();
+          if (entry.target === trustStrip) markTrustVisible();
+          heroRevealObserver.unobserve(entry.target);
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -20px 0px'
+      });
+
+      if (film) heroRevealObserver.observe(film);
+      if (trustStrip) heroRevealObserver.observe(trustStrip);
+    }
+
+    var ticking = false;
+    function applyParallaxFrame() {
+      ticking = false;
+      var scrollY = window.scrollY || window.pageYOffset || 0;
+      var heroHeight = heroSection.offsetHeight || 720;
+      var offsets = Logic && Logic.computeHeroParallaxOffsets
+        ? Logic.computeHeroParallaxOffsets(scrollY, heroHeight)
+        : {
+            filmY: Math.min(scrollY * 0.02, 12.5),
+            videoY: Math.max(scrollY * -0.008, -5),
+            videoScale: 1 + Math.min(scrollY / heroHeight, 1) * 0.08,
+            chipsY: Math.min(scrollY * 0.004, 2.5),
+            trustY: Math.min(scrollY * 0.02, 15),
+            heroImgY: Math.min(scrollY * 0.04, 26),
+            heroImgScale: 1.05 + Math.min(scrollY / heroHeight, 1) * 0.06,
+            filmOpacity: 1
+          };
+
+      heroSection.style.setProperty('--film-parallax-y', offsets.filmY + 'px');
+      heroSection.style.setProperty('--film-video-y', offsets.videoY + 'px');
+      heroSection.style.setProperty('--film-video-scale', String(offsets.videoScale));
+      heroSection.style.setProperty('--film-chips-y', offsets.chipsY + 'px');
+      heroSection.style.setProperty('--trust-parallax-y', offsets.trustY + 'px');
+      heroSection.style.setProperty('--hero-img-y', offsets.heroImgY + 'px');
+      heroSection.style.setProperty('--hero-img-scale', String(offsets.heroImgScale));
+      heroSection.style.setProperty('--film-opacity', String(offsets.filmOpacity));
+    }
+
+    function onScrollOrResize() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(applyParallaxFrame);
+      }
+    }
+
+    applyParallaxFrame();
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+  }
+
   function initScrollAnimations() {
     var els = document.querySelectorAll('.reveal');
     if (els.length) {
@@ -489,6 +575,7 @@
       }
     }
 
+    initHeroScrollParallax();
     initSectionHeaderReveals(document);
   }
 
@@ -502,7 +589,7 @@
 
     var fallbackTimer = null;
     var fallbackTime = 2.6;
-    var fallbackDuration = 58.77;
+    var fallbackDuration = 126.13;
     var usingFallback = false;
 
     video.muted = true;
@@ -513,35 +600,29 @@
     video.controls = false;
 
     var fallbackSlides = [
-      { img: 'src/assets/images/skincare_serum_photo_1796184487761.jpg', kicker: 'SKINCARE ELIXIRS', title: '24K Botanical Radiance Serum', start: 2.6 },
-      { img: 'src/assets/images/skincare_cleanser_pump_1796442172779.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Gentle Purifying Foam Cleanser', start: 4.45 },
-      { img: 'src/assets/images/skincare_moisturizer_jar_1796442174367.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Velvet Ceramide Barrier Cream', start: 6.3 },
-      { img: 'src/assets/images/skincare_sunscreen_tube_1796442175580.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Dew-Shield Botanical SPF 50+', start: 8.15 },
-      { img: 'src/assets/images/skincare_pastel_serums_1796530075091.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Pastel Peptide Serum Trio', start: 10.0 },
-      { img: 'src/assets/images/skincare_white_4piece_1796530072036.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Porcelain 4-Step Glow Ritual', start: 11.85 },
-      { img: 'src/assets/images/skincare_korean_set_1796442175234.jpg', kicker: 'KOREAN & GIFT SETS', title: 'Seoul Glass-Skin Atelier Set', start: 13.7 },
-      { img: 'src/assets/images/women_luxury_giftset_1796414838756.jpg', kicker: 'KOREAN & GIFT SETS', title: 'Imperial Gold Botanical Coffret', start: 15.55 },
-      { img: 'src/assets/images/makeup_heart_giftbox_1796530069091.jpg', kicker: 'KOREAN & GIFT SETS', title: 'Velvet Heart Collector Edition', start: 17.4 },
-      { img: 'src/assets/images/makeup_lipstick_photo_1796184487870.jpg', kicker: 'VELVET MAKEUP', title: 'Silk Matte Atelier Lipstick', start: 19.25 },
-      { img: 'src/assets/images/makeup_liquid_lipsticks_1796443489477.jpg', kicker: 'VELVET MAKEUP', title: 'Cashmere Liquid Lip Collection', start: 21.1 },
-      { img: 'src/assets/images/women_lip_products_1796414835234.jpg', kicker: 'VELVET MAKEUP', title: 'Botanical Lip Tint & Balm Wardrobe', start: 22.95 },
-      { img: 'src/assets/images/makeup_blush_compact_1796442178828.jpg', kicker: 'VELVET MAKEUP', title: 'Rosewood Velvet Cheek Compact', start: 24.8 },
-      { img: 'src/assets/images/makeup_banana_compact_1796530070950.jpg', kicker: 'VELVET MAKEUP', title: 'Silk Blur Illuminating Powder', start: 26.65 },
-      { img: 'src/assets/images/makeup_bb_cc_primer_1796443490570.jpg', kicker: 'VELVET MAKEUP', title: 'Luminous Silk Primer & BB Veil', start: 28.5 },
-      { img: 'src/assets/images/makeup_fixer_spray_1796443489889.jpg', kicker: 'VELVET MAKEUP', title: 'Botanical Mist Setting Elixir', start: 30.35 },
-      { img: 'src/assets/images/makeup_lashes_contour_1796443494731.jpg', kicker: 'VELVET MAKEUP', title: 'Sculpt & Define Lash + Contour', start: 32.2 },
-      { img: 'src/assets/images/women_eye_makeup_1796414836004.jpg', kicker: 'VELVET MAKEUP', title: 'Gilded Horizon Eye Couture', start: 34.05 },
-      { img: 'src/assets/images/women_face_makeup_1796414833473.jpg', kicker: 'VELVET MAKEUP', title: 'Soft-Focus Complexion Palette', start: 35.9 },
-      { img: 'src/assets/images/makeup_bridal_kit_1796443489366.jpg', kicker: 'VELVET MAKEUP', title: 'Royal Bridal Trousseau Collection', start: 37.75 },
-      { img: 'src/assets/images/makeup_sponges_brushes_1796530069509.jpg', kicker: 'TOOLS & VANITIES', title: 'Artisan Taklon Brush & Puff Set', start: 39.6 },
-      { img: 'src/assets/images/women_beauty_tools_1796414837847.jpg', kicker: 'TOOLS & VANITIES', title: 'Rose Quartz Sculpting Ritual Tools', start: 41.45 },
-      { img: 'src/assets/images/makeup_vanity_case_1796443492417.jpg', kicker: 'TOOLS & VANITIES', title: 'Atelier Structured Vanity Case', start: 43.3 },
-      { img: 'src/assets/images/makeup_polka_vanity_1796530072011.jpg', kicker: 'TOOLS & VANITIES', title: 'Signature Travel Train Case', start: 45.15 },
-      { img: 'src/assets/images/haircare_elixir_photo_1796184489600.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Argan & Hibiscus Crown Elixir', start: 47.0 },
-      { img: 'src/assets/images/haircare_shampoo_set_1796442177064.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Botanical Silk Cleanse & Mask Duo', start: 48.85 },
-      { img: 'src/assets/images/bath_body_butter_photo_1796184491091.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Whipped Shea & Neroli Body Butter', start: 50.7 },
-      { img: 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Santal & White Jasmine Eau de Parfum', start: 52.55 },
-      { img: 'src/assets/images/women_nail_care_1796414836287.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Botanical Gloss Nail Atelier', start: 54.4 }
+      { img: 'src/assets/images/nz_caviar_peptide_cream_1797832897118.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Emerald Camellia & Copper Peptide Reserve Cream', start: 2.58 },
+      { img: 'src/assets/images/nz_saffron_eye_serum_1797834169034.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Kashmiri Saffron & Gold Peptide Eye Serum', start: 9.6 },
+      { img: 'src/assets/images/skincare_serum_photo_1796184487761.jpg', kicker: 'SKINCARE ELIXIRS', title: '24K Botanical Radiance Serum', start: 16.7 },
+      { img: 'src/assets/images/skincare_cleanser_pump_1796442172779.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Gentle Purifying Foam Cleanser', start: 23.8 },
+      { img: 'src/assets/images/skincare_moisturizer_jar_1796442174367.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Velvet Ceramide Barrier Cream', start: 30.9 },
+      { img: 'src/assets/images/skincare_sunscreen_tube_1796442175580.jpg', kicker: 'SKINCARE ELIXIRS', title: 'Dew-Shield Botanical SPF 50+', start: 38.0 },
+      { img: 'src/assets/images/skincare_korean_set_1796442175234.jpg', kicker: 'KOREAN & GIFT SETS', title: 'Seoul Glass-Skin Atelier Set', start: 45.21 },
+      { img: 'src/assets/images/women_luxury_giftset_1796414838756.jpg', kicker: 'KOREAN & GIFT SETS', title: 'Imperial Gold Botanical Coffret', start: 47.3 },
+      { img: 'src/assets/images/wb_coffret_parfum_set_1797832898544.jpg', kicker: 'KOREAN & GIFT SETS', title: 'L’Atelier Mini Parfum Discovery Coffret', start: 49.4 },
+      { img: 'src/assets/images/nz_velvet_lip_elixir_1797832952197.jpg', kicker: 'VELVET MAKEUP', title: 'Velour Rosewood Plumping Peptide Lip Elixir', start: 51.59 },
+      { img: 'src/assets/images/nz_silk_cushion_compact_1797834167787.jpg', kicker: 'VELVET MAKEUP', title: 'Porcelain Veil SPF 40 Radiant Cushion Compact', start: 58.5 },
+      { img: 'src/assets/images/makeup_lipstick_photo_1796184487870.jpg', kicker: 'VELVET MAKEUP', title: 'Silk Matte Atelier Lipstick', start: 65.4 },
+      { img: 'src/assets/images/makeup_blush_compact_1796442178828.jpg', kicker: 'VELVET MAKEUP', title: 'Rosewood Velvet Cheek Compact', start: 72.3 },
+      { img: 'src/assets/images/women_eye_makeup_1796414836004.jpg', kicker: 'VELVET MAKEUP', title: 'Gilded Horizon Eye Couture', start: 79.2 },
+      { img: 'src/assets/images/makeup_bridal_kit_1796443489366.jpg', kicker: 'VELVET MAKEUP', title: 'Royal Bridal Trousseau Collection', start: 86.2 },
+      { img: 'src/assets/images/makeup_sponges_brushes_1796530069509.jpg', kicker: 'TOOLS & VANITIES', title: 'Artisan Taklon Brush & Puff Set', start: 93.17 },
+      { img: 'src/assets/images/wb_rose_quartz_roller_1797832897850.jpg', kicker: 'TOOLS & VANITIES', title: 'Rose Quartz Sculpting Ritual Tools', start: 95.9 },
+      { img: 'src/assets/images/makeup_vanity_case_1796443492417.jpg', kicker: 'TOOLS & VANITIES', title: 'Atelier Structured Vanity Case', start: 98.7 },
+      { img: 'src/assets/images/nz_iris_violet_parfum_1797834169584.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Iris Velours & White Tea Extrait de Parfum', start: 101.59 },
+      { img: 'src/assets/images/nz_damask_saffron_extrait_1797832953960.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Safran Rubis & Damask Rose Extrait de Parfum', start: 106.0 },
+      { img: 'src/assets/images/nz_camellia_hair_mist_1797834167786.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'White Camellia & Silk Keratin Hair Perfume Mist', start: 110.4 },
+      { img: 'src/assets/images/nz_neroli_bath_oil_1797832953136.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Amber Neroli & Orange Blossom Bath & Body Oil', start: 114.8 },
+      { img: 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Ambre Doré Signature Eau de Parfum', start: 119.2 }
     ];
 
     function startPlayback() {

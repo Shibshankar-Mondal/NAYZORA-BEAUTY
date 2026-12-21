@@ -367,6 +367,9 @@
         var inWish = wishlist.indexOf(p.id) !== -1;
         var revCount = getDisplayReviewCount(p);
 
+        var compareIdsWb = window.NayzoraCompare ? window.NayzoraCompare.getCompareIds() : [];
+        var inCompareWb = compareIdsWb.indexOf(String(p.id)) !== -1;
+
         return (
           '<article class="wb-card" data-wb-product-id="' + esc(p.id) + '">' +
             '<div class="wb-card-media">' +
@@ -376,6 +379,9 @@
               (discount > 0 ? '<span class="wb-card-discount">Save ' + discount + '%</span>' : '') +
               '<button type="button" class="wb-card-wish' + (inWish ? ' active' : '') + '" data-wb-wish="' + esc(p.id) + '" aria-label="' + (inWish ? 'Remove ' : 'Add ') + esc(p.name) + (inWish ? ' from wishlist' : ' to wishlist') + '">' +
                 '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.5-9.1C1.1 8.3 2.9 5 6.3 5c2 0 3.5 1.1 4.4 2.4L12 9l1.3-1.6C14.2 6.1 15.7 5 17.7 5c3.4 0 5.2 3.3 3.8 6.4-2 4.5-9.5 9.1-9.5 9.1z"/></svg>' +
+              '</button>' +
+              '<button type="button" class="wb-card-compare' + (inCompareWb ? ' active' : '') + '" data-compare-toggle="' + esc(p.id) + '" data-product-name="' + esc(p.name) + '" aria-pressed="' + (inCompareWb ? 'true' : 'false') + '" aria-label="' + (inCompareWb ? 'Remove ' : 'Add ') + esc(p.name) + (inCompareWb ? ' from comparison' : ' to comparison') + '" title="' + (inCompareWb ? 'Remove from comparison' : 'Compare product') + '">' +
+                '<svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="6" y2="18"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="18" y1="9" x2="18" y2="18"/></svg>' +
               '</button>' +
               '<button type="button" class="wb-card-quick-btn" data-quick-view="' + esc(p.id) + '" aria-label="Quick view ' + esc(p.name) + '">Quick View</button>' +
             '</div>' +
@@ -407,6 +413,10 @@
           '</article>'
         );
       }).join('');
+
+      if (window.NayzoraCompare && window.NayzoraCompare.syncAllUI) {
+        window.NayzoraCompare.syncAllUI();
+      }
 
       // Pagination controls
       if (shownItems.length < totalMatches) {
@@ -513,6 +523,7 @@
             '<div class="wb-modal-cta-row">' +
               '<button type="button" class="wb-btn-primary" id="wbModalAddCartBtn">Add to Cart</button>' +
               '<button type="button" class="wb-btn-outline" id="wbModalWishBtn">' + (inWish ? 'Saved in Wishlist' : 'Add to Wishlist') + '</button>' +
+              '<button type="button" class="wb-btn-outline' + (window.NayzoraCompare && window.NayzoraCompare.isInCompare(product.id) ? ' active' : '') + '" data-compare-toggle="' + esc(product.id) + '" data-compare-label>' + (window.NayzoraCompare && window.NayzoraCompare.isInCompare(product.id) ? 'Comparing ✓' : 'Compare') + '</button>' +
               '<a href="product-details.html?id=' + encodeURIComponent(product.id) + '" class="wb-btn-outline">Full Product Page</a>' +
             '</div>' +
           '</div>' +
