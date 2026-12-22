@@ -573,3 +573,35 @@ test('computeHeroParallaxOffsets computes clamped multi-plane parallax transform
   assert.ok(past.filmY + past.chipsY <= 20, 'Combined film and chips shift must stay clear of hero action buttons');
   assert.ok(past.filmOpacity >= 0.75 && past.filmOpacity < 1);
 });
+
+test('resolveHeroFilmAction selects retry, fallback reel, play button, play, or wait deterministically', () => {
+  assert.equal(
+    Logic.resolveHeroFilmAction({ readyState: 4, networkState: 1, hasError: false, paused: false, autoplayBlocked: false, timedOut: false, triedAllSources: false }),
+    'play'
+  );
+  assert.equal(
+    Logic.resolveHeroFilmAction({ readyState: 4, networkState: 1, hasError: false, paused: true, autoplayBlocked: true, timedOut: false, triedAllSources: false }),
+    'show-play-button'
+  );
+  assert.equal(
+    Logic.resolveHeroFilmAction({ readyState: 0, networkState: 3, hasError: false, paused: true, autoplayBlocked: false, timedOut: false, triedAllSources: false }),
+    'retry-alt-source'
+  );
+  assert.equal(
+    Logic.resolveHeroFilmAction({ readyState: 0, networkState: 3, hasError: true, paused: true, autoplayBlocked: false, timedOut: false, triedAllSources: true }),
+    'fallback-reel'
+  );
+  assert.equal(
+    Logic.resolveHeroFilmAction({ readyState: 0, networkState: 2, hasError: false, paused: true, autoplayBlocked: false, timedOut: true, triedAllSources: false }),
+    'retry-alt-source'
+  );
+  assert.equal(
+    Logic.resolveHeroFilmAction({ readyState: 1, networkState: 2, hasError: false, paused: true, autoplayBlocked: false, timedOut: true, triedAllSources: true }),
+    'fallback-reel'
+  );
+  assert.equal(
+    Logic.resolveHeroFilmAction({ readyState: 0, networkState: 2, hasError: false, paused: true, autoplayBlocked: false, timedOut: false, triedAllSources: false }),
+    'wait'
+  );
+});
+

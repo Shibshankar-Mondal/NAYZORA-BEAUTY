@@ -39,10 +39,15 @@
                 disablepictureinpicture
                 controlslist="nodownload nofullscreen noremoteplayback"
                 preload="auto"
+                onerror="this.dataset.filmError='true'"
               >
-                <source src="src/assets/videos/nayzora-collection-showcase.webm" type="video/webm">
-                <source src="src/assets/videos/nayzora-collection-showcase.mp4" type="video/mp4">
+                <source src="src/assets/videos/nayzora-collection-showcase.webm" type="video/webm" onerror="this.dataset.filmError='true';if(this.parentElement)this.parentElement.dataset.sourceError='true'">
+                <source src="src/assets/videos/nayzora-collection-showcase.mp4" type="video/mp4" onerror="this.dataset.filmError='true';if(this.parentElement)this.parentElement.dataset.sourceError='true'">
               </video>
+              <button type="button" class="hero-film-play-btn" id="heroFilmPlayBtn" hidden aria-label="Play product showcase film">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg>
+                <span>Play Film</span>
+              </button>
               <div class="hero-film-progress" aria-hidden="true">
                 <div class="hero-film-progress-fill" id="heroFilmProgressFill"></div>
               </div>

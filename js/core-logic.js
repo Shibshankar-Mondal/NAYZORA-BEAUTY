@@ -1324,6 +1324,29 @@
     };
   }
 
+  function resolveHeroFilmAction(state) {
+    var s = state || {};
+    var readyState = Number(s.readyState) || 0;
+    var networkState = Number(s.networkState) || 0;
+    var hasError = Boolean(s.hasError) || networkState === 3;
+    var paused = Boolean(s.paused);
+    var autoplayBlocked = Boolean(s.autoplayBlocked);
+    var timedOut = Boolean(s.timedOut);
+    var triedAllSources = Boolean(s.triedAllSources);
+
+    if (hasError) {
+      return triedAllSources ? 'fallback-reel' : 'retry-alt-source';
+    }
+    if (readyState >= 2) {
+      if (autoplayBlocked && paused) return 'show-play-button';
+      return 'play';
+    }
+    if (timedOut) {
+      return triedAllSources ? 'fallback-reel' : 'retry-alt-source';
+    }
+    return 'wait';
+  }
+
   return {
     LOW_STOCK_THRESHOLD: LOW_STOCK_THRESHOLD,
     MAX_COMPARE_ITEMS: MAX_COMPARE_ITEMS,
@@ -1353,6 +1376,7 @@
     buildProductComparisonMatrix: buildProductComparisonMatrix,
     SHOWCASE_FILM_CHAPTERS: SHOWCASE_FILM_CHAPTERS,
     getShowcaseChapterForTime: getShowcaseChapterForTime,
+    resolveHeroFilmAction: resolveHeroFilmAction,
     computeHeroParallaxOffsets: computeHeroParallaxOffsets,
     getDeliveryProcessGuide: getDeliveryProcessGuide,
     createQuickViewStore: createQuickViewStore,

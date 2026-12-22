@@ -595,8 +595,20 @@
     if (!video) return;
 
     var stage = video.closest('.hero-film-stage');
+    var playBtn = document.getElementById('heroFilmPlayBtn');
     var progressFill = document.getElementById('heroFilmProgressFill');
     var chips = document.querySelectorAll('.hero-film-chip[data-film-seek]');
+
+    var sourceEls = Array.prototype.slice.call(video.querySelectorAll('source'));
+    var sourceUrls = sourceEls
+      .map(function (el) { return el.getAttribute('src'); })
+      .filter(Boolean);
+    var activeSourceIndex = 0;
+    var hardSourceError = false;
+    var autoplayBlocked = false;
+    var playInFlight = false;
+    var pendingSeek = null;
+    var watchdogTimer = null;
 
     var fallbackTimer = null;
     var fallbackTime = 2.5;
@@ -634,11 +646,136 @@
       { img: 'src/assets/images/fragrance_parfum_photo_1796184492773.jpg', kicker: 'HAIR · BODY · PARFUM', title: 'Ambre Doré Signature Eau de Parfum', start: 58.4 }
     ];
 
-    function startPlayback() {
+    function setPlayButtonVisible(visible) {
+      if (!playBtn) return;
+      playBtn.hidden = !visible;
+    }
+
+    function clearWatchdog() {
+      if (watchdogTimer) {
+        window.clearTimeout(watchdogTimer);
+        watchdogTimer = null;
+      }
+    }
+
+    function decideAction(hasErr, timedOut) {
+      var state = {
+        readyState: video.readyState,
+        networkState: video.networkState,
+        hasError: hasErr,
+        paused: video.paused,
+        autoplayBlocked: autoplayBlocked,
+        timedOut: timedOut,
+        triedAllSources: activeSourceIndex >= sourceUrls.length - 1
+      };
+      if (Logic && Logic.resolveHeroFilmAction) {
+        return Logic.resolveHeroFilmAction(state);
+      }
+      if (hasErr || state.networkState === 3) {
+        return state.triedAllSources ? 'fallback-reel' : 'retry-alt-source';
+      }
+      if (state.readyState >= 2) {
+        return (state.autoplayBlocked && state.paused) ? 'show-play-button' : 'play';
+      }
+      if (timedOut) {
+        return state.triedAllSources ? 'fallback-reel' : 'retry-alt-source';
+      }
+      return 'wait';
+    }
+
+    function scheduleWatchdog() {
+      clearWatchdog();
+      watchdogTimer = window.setTimeout(function () {
+        if (usingFallback) return;
+        var action = decideAction(Boolean(video.error), true);
+        handleFilmAction(action);
+      }, 2600);
+    }
+
+    function applyPendingSeek() {
+      if (pendingSeek === null || video.readyState < 1) return;
+      var target = pendingSeek;
+      pendingSeek = null;
+      try {
+        video.currentTime = target;
+      } catch (e) {
+        // Ignore seek errors on streams without random access
+      }
+    }
+
+    function startPlayback(fromUserGesture) {
       if (usingFallback) return;
+      if (playInFlight && !fromUserGesture) return;
+      if (autoplayBlocked && !fromUserGesture) {
+        setPlayButtonVisible(true);
+        return;
+      }
       video.muted = true;
-      var p = video.play();
-      if (p && typeof p.catch === 'function') p.catch(function () {});
+      var playPromise;
+      try {
+        playPromise = video.play();
+      } catch (e) {
+        return;
+      }
+      if (playPromise && typeof playPromise.then === 'function') {
+        playInFlight = true;
+        playPromise
+          .then(function () {
+            playInFlight = false;
+            autoplayBlocked = false;
+            setPlayButtonVisible(false);
+            clearWatchdog();
+          })
+          .catch(function (err) {
+            playInFlight = false;
+            var errName = err && err.name ? String(err.name) : '';
+            if (errName === 'NotAllowedError') {
+              autoplayBlocked = true;
+              setPlayButtonVisible(true);
+              clearWatchdog();
+            } else if (errName === 'NotSupportedError') {
+              handleFilmAction(decideAction(true, false));
+            }
+          });
+      }
+    }
+
+    function tryAlternateSource() {
+      var failingUrl = video.currentSrc || '';
+      while (activeSourceIndex < sourceUrls.length - 1) {
+        activeSourceIndex += 1;
+        var candidate = sourceUrls[activeSourceIndex];
+        if (!candidate) continue;
+        if (failingUrl && failingUrl.indexOf(candidate) !== -1) continue;
+        autoplayBlocked = false;
+        setPlayButtonVisible(false);
+        video.removeAttribute('data-film-error');
+        video.removeAttribute('data-source-error');
+        video.setAttribute('src', candidate);
+        try {
+          video.load();
+        } catch (e) {
+          activateFallbackReel(true);
+          return;
+        }
+        scheduleWatchdog();
+        startPlayback(false);
+        return;
+      }
+      activateFallbackReel(true);
+    }
+
+    function handleFilmAction(action) {
+      if (action === 'retry-alt-source') {
+        tryAlternateSource();
+      } else if (action === 'fallback-reel') {
+        activateFallbackReel(true);
+      } else if (action === 'show-play-button') {
+        setPlayButtonVisible(true);
+      } else if (action === 'play') {
+        setPlayButtonVisible(false);
+        startPlayback(false);
+      }
     }
 
     function syncProgressAndChapter() {
@@ -647,7 +784,7 @@
       if (progressFill && dur > 0) {
         progressFill.style.width = Math.min(100, Math.max(0, (cur / dur) * 100)).toFixed(2) + '%';
       }
-      if (Logic.getShowcaseChapterForTime) {
+      if (Logic && Logic.getShowcaseChapterForTime) {
         var ch = Logic.getShowcaseChapterForTime(cur);
         chips.forEach(function (chip) {
           chip.classList.toggle('is-active', ch && chip.getAttribute('data-film-key') === ch.key);
@@ -676,7 +813,21 @@
       syncProgressAndChapter();
     }
 
-    function activateFallbackReel() {
+    function deactivateFallbackReel() {
+      if (!usingFallback || hardSourceError || !stage) return;
+      usingFallback = false;
+      stage.classList.remove('is-fallback');
+      if (fallbackTimer) {
+        window.clearInterval(fallbackTimer);
+        fallbackTimer = null;
+      }
+      syncProgressAndChapter();
+    }
+
+    function activateFallbackReel(isHardError) {
+      if (isHardError) hardSourceError = true;
+      clearWatchdog();
+      setPlayButtonVisible(false);
       if (usingFallback || !stage) return;
       usingFallback = true;
       stage.classList.add('is-fallback');
@@ -696,7 +847,7 @@
       if (!fallbackTimer) {
         fallbackTimer = window.setInterval(function () {
           fallbackTime += 0.25;
-          if (fallbackTime >= fallbackDuration) fallbackTime = 2.6;
+          if (fallbackTime >= fallbackDuration) fallbackTime = 2.5;
           renderFallbackFrame();
         }, 250);
       }
@@ -705,39 +856,101 @@
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
         var seekSec = parseFloat(chip.getAttribute('data-film-seek'));
-        if (!isNaN(seekSec)) {
-          if (usingFallback) {
-            fallbackTime = seekSec;
-            renderFallbackFrame();
-            return;
+        if (isNaN(seekSec)) return;
+        if (usingFallback) {
+          fallbackTime = seekSec;
+          renderFallbackFrame();
+          return;
+        }
+        if (video.readyState >= 1) {
+          try {
+            video.currentTime = seekSec;
+          } catch (e) {
+            pendingSeek = seekSec;
           }
-          video.currentTime = seekSec;
-          if (video.paused) startPlayback();
-          syncProgressAndChapter();
+        } else {
+          pendingSeek = seekSec;
+        }
+        if (video.paused) startPlayback(true);
+        syncProgressAndChapter();
+      });
+    });
+
+    if (playBtn) {
+      playBtn.addEventListener('click', function () {
+        autoplayBlocked = false;
+        setPlayButtonVisible(false);
+        startPlayback(true);
+      });
+    }
+
+    video.addEventListener('click', function () {
+      if (usingFallback) return;
+      if (video.paused) {
+        autoplayBlocked = false;
+        setPlayButtonVisible(false);
+        startPlayback(true);
+      }
+    });
+
+    video.addEventListener('timeupdate', syncProgressAndChapter);
+    video.addEventListener('loadedmetadata', applyPendingSeek);
+    video.addEventListener('loadeddata', function () {
+      if (!hardSourceError) {
+        clearWatchdog();
+        applyPendingSeek();
+        startPlayback(false);
+      }
+    });
+    video.addEventListener('canplay', function () {
+      if (!hardSourceError) {
+        clearWatchdog();
+        deactivateFallbackReel();
+        applyPendingSeek();
+        startPlayback(false);
+      }
+    });
+    video.addEventListener('playing', function () {
+      clearWatchdog();
+      autoplayBlocked = false;
+      setPlayButtonVisible(false);
+      deactivateFallbackReel();
+    });
+
+    sourceEls.forEach(function (srcEl, idx) {
+      srcEl.addEventListener('error', function () {
+        if (idx === sourceEls.length - 1 && (video.error || video.networkState === 3 || video.readyState === 0)) {
+          handleFilmAction(decideAction(true, false));
+        } else if (idx === activeSourceIndex && video.networkState === 3) {
+          handleFilmAction(decideAction(true, false));
         }
       });
     });
 
-    video.addEventListener('timeupdate', syncProgressAndChapter);
-    video.addEventListener('loadeddata', startPlayback);
-    video.addEventListener('canplay', startPlayback);
-    video.addEventListener('pause', startPlayback);
+    video.addEventListener('error', function () {
+      handleFilmAction(decideAction(true, false));
+    });
 
-    var sources = video.querySelectorAll('source');
-    if (sources.length) {
-      sources[sources.length - 1].addEventListener('error', activateFallbackReel);
-    }
-    video.addEventListener('error', activateFallbackReel);
-
-    // If a VS Code webview or strict environment cannot decode either video stream, switch to the built-in reel cleanly
-    window.setTimeout(function () {
-      if (usingFallback) return;
-      if (video.readyState === 0 && (video.networkState === 3 || video.error)) {
-        activateFallbackReel();
+    // Catch errors that already fired before DOMContentLoaded ran (ignore skipped source if alternate is healthy/loading)
+    var earlyVideoError = video.dataset.filmError === 'true' || Boolean(video.error);
+    var allSourcesErrored = sourceEls.length > 0 && sourceEls.every(function (el) { return el.dataset.filmError === 'true'; });
+    var currentSrcHealthy = Boolean(video.currentSrc) && !earlyVideoError && video.networkState !== 3;
+    if (allSourcesErrored || earlyVideoError || video.networkState === 3) {
+      if (allSourcesErrored) {
+        activateFallbackReel(true);
+        return;
       }
-    }, 2500);
+      if (video.error || video.networkState === 3) {
+        handleFilmAction(decideAction(true, false));
+        return;
+      }
+    } else if (video.dataset.sourceError === 'true' && !currentSrcHealthy && video.readyState === 0) {
+      handleFilmAction(decideAction(true, false));
+      return;
+    }
 
-    startPlayback();
+    scheduleWatchdog();
+    startPlayback(false);
     syncProgressAndChapter();
   }
 
